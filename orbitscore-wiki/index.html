@@ -227,24 +227,13 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 :root[data-view="classic"] svg.flow image{filter:grayscale(1)}
 :root[data-view="classic"] .status,:root[data-view="classic"] .credit{letter-spacing:0;font-size:9px}
 :root[data-view="classic"] ::selection{background:var(--ink);color:var(--bg)}
-/* overview illustration: a warm room, a listener with headphones, sound objects with little faces drifting round, moved from a laptop */
+/* overview illustration: a warm room, a listener with headphones, sound objects with little faces round them, moved from a laptop */
 .ov-illo{position:relative;width:100%;max-width:480px;aspect-ratio:1000/700;margin:0 auto 22px}
 .ov-illo .il-layer{position:absolute;height:auto;overflow:visible}
 .ov-illo .il-bg{left:0;top:0;width:100%}
-/* each moving part is its own layer, so the browser slides it without redrawing the blurs */
-.ov-illo .il-obj,.ov-illo .il-me{will-change:transform;backface-visibility:hidden}
 .ov-illo .il-trail{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
 .ov-illo .il-face{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
-.ov-illo .il-obj{animation:ildrift 6.4s ease-in-out infinite;transform-origin:50% 50%}
-.ov-illo .il-o2{animation-duration:7.6s;animation-delay:-2s}
-.ov-illo .il-o3{animation-duration:7s;animation-delay:-4s}
-.ov-illo .il-o4{animation-duration:6s;animation-delay:-1s}
-.ov-illo .il-me{animation:ilbreathe 4s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes ildrift{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(12px,-14px) rotate(4deg)}66%{transform:translate(-10px,-6px) rotate(-3deg)}}
-@keyframes ilbreathe{50%{transform:scale(1.02,.985)}}
-@media (prefers-reduced-motion: reduce){.ov-illo .il-obj,.ov-illo .il-me{animation:none}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ov-illo .il-roomg{opacity:.32}:root:not([data-theme="light"]) .ov-illo .il-sh{opacity:.6}}
-:root[data-view="classic"] .ov-illo .il-obj,:root[data-view="classic"] .ov-illo .il-me{animation:none}
 :root[data-view="classic"] .ov-illo{filter:grayscale(1)}
 </style>
 <script>try{if(localStorage.getItem('orbit-score-view')==='classic')document.documentElement.dataset.view='classic';}catch(e){}</script>
@@ -295,14 +284,14 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <svg class="il-layer il-bg" viewBox="0 0 1000 700"><defs><filter id="il-room" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="20"/></filter>
   <filter id="il-f8" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
   <filter id="il-f5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <filter id="il-f3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
   <filter id="il-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="34"/></filter>
   <radialGradient id="il-vig" cx="50%" cy="52%" r="62%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <mask id="il-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="700"><rect width="1000" height="700" fill="url(#il-vig)"/></mask>
   <linearGradient id="il-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f7f4"/><stop offset="1" stop-color="#ebe7df"/></linearGradient>
   <linearGradient id="il-wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8e3da"/><stop offset="1" stop-color="#f3f0ea"/></linearGradient>
   <linearGradient id="il-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe4d6"/><stop offset="1" stop-color="#ddd2bd"/></linearGradient>
-  <linearGradient id="il-spkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bac0"/><stop offset="1" stop-color="#94959c"/></linearGradient></defs>
+  <linearGradient id="il-spkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bac0"/><stop offset="1" stop-color="#94959c"/></linearGradient>
+  <filter id="il-shf" x="-30%" y="-80%" width="160%" height="260%"><feColorMatrix type="matrix" values="0 0 0 0 .58  0 0 0 0 .5  0 0 0 0 .38  0 0 0 .75 0"/><feGaussianBlur stdDeviation="5"/></filter></defs>
   <!-- the room: a warm box whose walls melt into the page -->
   <g class="il-roomg" mask="url(#il-mask)"><g filter="url(#il-room)">
     <rect x="190" y="60" width="640" height="490" fill="url(#il-wall)"/>
@@ -314,12 +303,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <rect x="190" y="540" width="640" height="10" fill="#e2d6c0" opacity=".7"/>
   </g></g>
   <!-- floor shadows -->
-  <g class="il-sh" filter="url(#il-f8)" fill="#bba57e">
-    <ellipse cx="470" cy="635" rx="105" ry="22" opacity=".55"/>
-    <ellipse cx="290" cy="655" rx="95" ry="16" opacity=".45"/>
-    <ellipse cx="690" cy="655" rx="52" ry="20" opacity=".45"/>
-    <path d="M640 560 q20 -20 40 -6 q24 -14 30 8 q26 4 12 22 q8 22 -18 20 q-12 18 -30 4 q-26 8 -26 -14 q-22 -10 -8 -34z" opacity=".4"/>
-  </g>
+  <g class="il-sh"><image href="media/illo-blue.png?v=2" x="135" y="330" width="210" height="130" filter="url(#il-shf)" transform="translate(240.0 662.0) scale(1.05 0.26) translate(-240.0 -395.0)"/><image href="media/illo-cube.png?v=2" x="330" y="145" width="145" height="140" filter="url(#il-shf)" transform="translate(402.5 604.0) scale(1.05 0.26) translate(-402.5 -215.0)"/><image href="media/illo-x.png?v=2" x="580" y="140" width="150" height="165" filter="url(#il-shf)" transform="translate(655.0 590.0) scale(1.05 0.26) translate(-655.0 -222.5)"/><image href="media/illo-red.png?v=2" x="595" y="305" width="135" height="130" filter="url(#il-shf)" transform="translate(662.5 656.0) scale(1.05 0.26) translate(-662.5 -370.0)"/><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247" filter="url(#il-shf)" transform="translate(475.0 650.0) scale(1.05 0.16) translate(-475.0 -548.5)"/></g>
   <!-- a few soft speakers round the room -->
   <g class="il-spk"><g transform="translate(236 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(784 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(236 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(784 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(120 660)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g><g transform="translate(900 668)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g></g>
   <!-- glows behind two objects -->
@@ -328,65 +312,13 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <!-- the listener -->
   <!-- sound objects with little faces and doodled trails -->
   <!-- the laptop screen, seen at an angle -->
-  <g class="il-scrg" transform="translate(808 465) skewY(4)">
-    <rect x="0" y="0" width="156" height="106" rx="4" fill="#d8d8dc" filter="url(#il-f3)"/>
-    <rect x="5" y="4" width="146" height="98" rx="3" fill="#25232d"/>
-    <ellipse cx="78" cy="60" rx="56" ry="17" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-dasharray=".5 4" stroke-linecap="round"/>
-    <circle cx="44" cy="36" r="6" fill="#b4a4ec"/>
-    <rect x="96" y="24" width="16" height="5" rx="2.5" fill="#ee8f9a" transform="rotate(-18 104 26)"/>
-    <rect x="113" y="48" width="9" height="10" rx="3" fill="#bfd889"/>
-    <rect x="50" y="72" width="16" height="6" rx="3" fill="#8fb3e2"/>
-    <circle cx="78" cy="58" r="4.5" fill="#fff"/>
-    <path d="M114 66 l0 15 l4 -3.6 l3 6.2 l2.6 -1.2 l-3 -6.1 l5.4 -.4 z" fill="#fff"/>
-  </g>
+  <image href="media/illo-screen.png?v=1" x="795" y="450" width="185" height="140"/>
   </svg>
-  <svg class="il-layer il-me" viewBox="370 425 200 215" style="left:37.000%;top:60.714%;width:20.000%"><defs><filter id="il-f5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <filter id="il-f3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <linearGradient id="il-meg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fdfefd"/><stop offset="1" stop-color="#e6efe8"/></linearGradient></defs><g>
-    <path d="M470 446 c-30 0 -52 26 -54 62 c-2 22 -10 38 -12 62 c-2 44 26 74 66 74 s68 -30 66 -74 c-2 -24 -10 -40 -12 -62 c-2 -36 -24 -62 -54 -62z" fill="url(#il-meg)" filter="url(#il-f5)"/>
-    <path d="M432 478 c4 -24 20 -36 38 -36 s34 12 38 36" fill="none" stroke="#9c9c9c" stroke-width="9" stroke-linecap="round" filter="url(#il-f3)"/>
-    <rect x="418" y="470" width="20" height="34" rx="10" fill="#9a9a9a" filter="url(#il-f3)"/>
-    <rect x="502" y="470" width="20" height="34" rx="10" fill="#9a9a9a" filter="url(#il-f3)"/>
-    <path d="M452 483 q6 6 12 0 M476 483 q6 6 12 0" fill="none" stroke="#3a3a3e" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M465 495 l5 -4 l5 4" fill="none" stroke="#3a3a3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o1" viewBox="178 82 306 350" style="left:17.800%;top:11.714%;width:30.600%"><defs><filter id="il-f5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <linearGradient id="il-cube-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ad57c"/><stop offset="1" stop-color="#58c66d"/></linearGradient>
-  <linearGradient id="il-cube-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb072"/><stop offset="1" stop-color="#6f9f66"/></linearGradient></defs><g>
-    <path d="M320 232 c-40 0 -85 -20 -85 -55 c0 -30 45 -50 80 -47 c35 2 60 10 75 22" class="il-trail"/>
-    <path d="M421 268 c-12 40 -34 88 -31 128 c1 14 5 22 10 28" class="il-trail"/>
-    <g filter="url(#il-f5)">
-      <path d="M352 210 c4 -14 16 -26 32 -34 l24 -12 c10 -4 20 -3 30 2 l14 8 c10 6 14 16 14 28 l0 30 c0 12 -6 22 -16 28 l-28 16 c-10 6 -22 6 -32 1 l-20 -10 c-12 -6 -20 -18 -20 -32 z" fill="url(#il-cube-r)"/>
-      <path d="M352 212 c2 -16 14 -28 32 -36 l24 -12 c10 -4 20 -3 30 2 l14 8 c6 4 8 10 6 14 l-60 28 c-14 6 -32 6 -46 -4z" fill="#82d58a" opacity=".85"/>
-      <path d="M352 214 c14 10 32 10 46 4 l0 0 c0 18 2 34 4 50 c-10 4 -20 2 -28 -2 l-12 -6 c-12 -6 -18 -18 -18 -32 z" fill="url(#il-cube-l)" opacity=".95"/>
-    </g>
-    <circle cx="432" cy="220" r="2" fill="#fff"/><circle cx="442" cy="222" r="2" fill="#fff"/>
-    <path d="M432 231 q6 5 12 -1" class="il-face"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o2" viewBox="518 124 226 190" style="left:51.800%;top:17.714%;width:22.600%"><defs><filter id="il-f5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <radialGradient id="il-x" cx="55%" cy="58%" r="60%"><stop offset="0" stop-color="#dd99f2"/><stop offset=".6" stop-color="#c993e3"/><stop offset="1" stop-color="#a383d6"/></radialGradient></defs><g>
-    <path d="M537 290 c30 -4 50 4 62 3 c14 -1 20 -8 24 -12" class="il-trail"/>
-    <g transform="rotate(14 655 222)" filter="url(#il-f5)" fill="url(#il-x)">
-      <rect x="629" y="160" width="52" height="124" rx="26"/><rect x="593" y="196" width="124" height="52" rx="26"/>
-      <circle cx="655" cy="168" r="30"/><circle cx="655" cy="276" r="30"/><circle cx="601" cy="222" r="30"/><circle cx="709" cy="222" r="30"/>
-    </g>
-    <circle cx="650" cy="216" r="1.9" fill="#fff"/><circle cx="659" cy="216" r="1.9" fill="#fff"/>
-    <path d="M652 228 q3 -3.5 6 0" class="il-face"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o3" viewBox="118 322 236 206" style="left:11.800%;top:46.000%;width:23.600%"><defs><filter id="il-f5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <linearGradient id="il-blueg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55b9e5"/><stop offset=".55" stop-color="#6fc3ea"/><stop offset="1" stop-color="#8aa9a3"/></linearGradient></defs><g>
-    <path d="M188 425 c-28 -2 -40 14 -24 36 c22 28 64 42 92 44 c32 2 40 -14 8 -20 c-40 -8 -80 4 -66 30 c10 18 34 24 58 26 c20 2 22 -10 6 -14 c-22 -6 -48 2 -42 22" class="il-trail"/>
-    <ellipse cx="238" cy="395" rx="90" ry="40" transform="rotate(18 238 395)" fill="url(#il-blueg)" filter="url(#il-f5)"/>
-    <circle cx="242" cy="386" r="2" fill="#fff"/><circle cx="256" cy="388" r="2" fill="#fff"/>
-    <ellipse cx="249" cy="397" rx="4.4" ry="3.6" fill="#fff"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o4" viewBox="582 300 222 198" style="left:58.200%;top:42.857%;width:22.200%"><defs><filter id="il-f5" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <radialGradient id="il-redg" cx="62%" cy="58%" r="65%"><stop offset="0" stop-color="#f3686a"/><stop offset="1" stop-color="#e08283"/></radialGradient></defs><g>
-    <path d="M730 362 c10 16 34 22 46 10 c12 -12 2 -28 -10 -20 c-12 8 -2 30 0 50 c2 26 -6 40 -18 50" class="il-trail"/>
-    <path d="M660 322 c34 0 50 30 50 66 c0 34 -20 50 -50 50 c-34 0 -48 -18 -48 -48 c0 -40 16 -68 48 -68z" fill="url(#il-redg)" filter="url(#il-f5)"/>
-    <circle cx="646" cy="386" r="2.4" fill="#fff"/><circle cx="662" cy="383" r="2.4" fill="#fff"/>
-    <path d="M644 400 l28 -5" class="il-face"/>
-  </g></svg>
+  <svg class="il-layer il-me" viewBox="380 420 190 256" style="left:38.000%;top:60.000%;width:19.000%"><defs></defs><g><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247"/></g></svg>
+  <svg class="il-layer il-obj il-o1" viewBox="178 82 306 350" style="left:17.800%;top:11.714%;width:30.600%"><defs></defs><g><path d="M320 232 c-40 0 -85 -20 -85 -55 c0 -30 45 -50 80 -47 c35 2 60 10 75 22" class="il-trail"/><path d="M421 268 c-12 40 -34 88 -31 128 c1 14 5 22 10 28" class="il-trail"/><image href="media/illo-cube.png?v=1" x="330" y="145" width="145" height="140"/></g></svg>
+  <svg class="il-layer il-obj il-o2" viewBox="518 124 226 190" style="left:51.800%;top:17.714%;width:22.600%"><defs></defs><g><path d="M537 290 c30 -4 50 4 62 3 c14 -1 20 -8 24 -12" class="il-trail"/><image href="media/illo-x.png?v=1" x="580" y="140" width="150" height="165"/></g></svg>
+  <svg class="il-layer il-obj il-o3" viewBox="118 322 236 206" style="left:11.800%;top:46.000%;width:23.600%"><defs></defs><g><path d="M188 425 c-28 -2 -40 14 -24 36 c22 28 64 42 92 44 c32 2 40 -14 8 -20 c-40 -8 -80 4 -66 30 c10 18 34 24 58 26 c20 2 22 -10 6 -14 c-22 -6 -48 2 -42 22" class="il-trail"/><image href="media/illo-blue.png?v=1" x="135" y="330" width="210" height="130"/></g></svg>
+  <svg class="il-layer il-obj il-o4" viewBox="582 300 222 198" style="left:58.200%;top:42.857%;width:22.200%"><defs></defs><g><path d="M730 362 c10 16 34 22 46 10 c12 -12 2 -28 -10 -20 c-12 8 -2 30 0 50 c2 26 -6 40 -18 50" class="il-trail"/><image href="media/illo-red.png?v=1" x="595" y="305" width="135" height="130"/></g></svg>
   </div><!--/ov-illo-->
   
   
@@ -923,14 +855,14 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <svg class="il-layer il-bg" viewBox="0 0 1000 700"><defs><filter id="il-room-ko" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="20"/></filter>
   <filter id="il-f8-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
   <filter id="il-f5-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <filter id="il-f3-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
   <filter id="il-glow-ko" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="34"/></filter>
   <radialGradient id="il-vig-ko" cx="50%" cy="52%" r="62%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <mask id="il-mask-ko" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="700"><rect width="1000" height="700" fill="url(#il-vig-ko)"/></mask>
   <linearGradient id="il-wall-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f7f4"/><stop offset="1" stop-color="#ebe7df"/></linearGradient>
   <linearGradient id="il-wallL-ko" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8e3da"/><stop offset="1" stop-color="#f3f0ea"/></linearGradient>
   <linearGradient id="il-floor-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe4d6"/><stop offset="1" stop-color="#ddd2bd"/></linearGradient>
-  <linearGradient id="il-spkg-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bac0"/><stop offset="1" stop-color="#94959c"/></linearGradient></defs>
+  <linearGradient id="il-spkg-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bac0"/><stop offset="1" stop-color="#94959c"/></linearGradient>
+  <filter id="il-shf-ko" x="-30%" y="-80%" width="160%" height="260%"><feColorMatrix type="matrix" values="0 0 0 0 .58  0 0 0 0 .5  0 0 0 0 .38  0 0 0 .75 0"/><feGaussianBlur stdDeviation="5"/></filter></defs>
   <!-- the room: a warm box whose walls melt into the page -->
   <g class="il-roomg" mask="url(#il-mask-ko)"><g filter="url(#il-room-ko)">
     <rect x="190" y="60" width="640" height="490" fill="url(#il-wall-ko)"/>
@@ -942,12 +874,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <rect x="190" y="540" width="640" height="10" fill="#e2d6c0" opacity=".7"/>
   </g></g>
   <!-- floor shadows -->
-  <g class="il-sh" filter="url(#il-f8-ko)" fill="#bba57e">
-    <ellipse cx="470" cy="635" rx="105" ry="22" opacity=".55"/>
-    <ellipse cx="290" cy="655" rx="95" ry="16" opacity=".45"/>
-    <ellipse cx="690" cy="655" rx="52" ry="20" opacity=".45"/>
-    <path d="M640 560 q20 -20 40 -6 q24 -14 30 8 q26 4 12 22 q8 22 -18 20 q-12 18 -30 4 q-26 8 -26 -14 q-22 -10 -8 -34z" opacity=".4"/>
-  </g>
+  <g class="il-sh"><image href="media/illo-blue.png?v=2" x="135" y="330" width="210" height="130" filter="url(#il-shf-ko)" transform="translate(240.0 662.0) scale(1.05 0.26) translate(-240.0 -395.0)"/><image href="media/illo-cube.png?v=2" x="330" y="145" width="145" height="140" filter="url(#il-shf-ko)" transform="translate(402.5 604.0) scale(1.05 0.26) translate(-402.5 -215.0)"/><image href="media/illo-x.png?v=2" x="580" y="140" width="150" height="165" filter="url(#il-shf-ko)" transform="translate(655.0 590.0) scale(1.05 0.26) translate(-655.0 -222.5)"/><image href="media/illo-red.png?v=2" x="595" y="305" width="135" height="130" filter="url(#il-shf-ko)" transform="translate(662.5 656.0) scale(1.05 0.26) translate(-662.5 -370.0)"/><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247" filter="url(#il-shf-ko)" transform="translate(475.0 650.0) scale(1.05 0.16) translate(-475.0 -548.5)"/></g>
   <!-- a few soft speakers round the room -->
   <g class="il-spk"><g transform="translate(236 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg-ko)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(784 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg-ko)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(236 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg-ko)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(784 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg-ko)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(120 660)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg-ko)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g><g transform="translate(900 668)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg-ko)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g></g>
   <!-- glows behind two objects -->
@@ -956,65 +883,13 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <!-- the listener -->
   <!-- sound objects with little faces and doodled trails -->
   <!-- the laptop screen, seen at an angle -->
-  <g class="il-scrg" transform="translate(808 465) skewY(4)">
-    <rect x="0" y="0" width="156" height="106" rx="4" fill="#d8d8dc" filter="url(#il-f3-ko)"/>
-    <rect x="5" y="4" width="146" height="98" rx="3" fill="#25232d"/>
-    <ellipse cx="78" cy="60" rx="56" ry="17" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-dasharray=".5 4" stroke-linecap="round"/>
-    <circle cx="44" cy="36" r="6" fill="#b4a4ec"/>
-    <rect x="96" y="24" width="16" height="5" rx="2.5" fill="#ee8f9a" transform="rotate(-18 104 26)"/>
-    <rect x="113" y="48" width="9" height="10" rx="3" fill="#bfd889"/>
-    <rect x="50" y="72" width="16" height="6" rx="3" fill="#8fb3e2"/>
-    <circle cx="78" cy="58" r="4.5" fill="#fff"/>
-    <path d="M114 66 l0 15 l4 -3.6 l3 6.2 l2.6 -1.2 l-3 -6.1 l5.4 -.4 z" fill="#fff"/>
-  </g>
+  <image href="media/illo-screen.png?v=1" x="795" y="450" width="185" height="140"/>
   </svg>
-  <svg class="il-layer il-me" viewBox="370 425 200 215" style="left:37.000%;top:60.714%;width:20.000%"><defs><filter id="il-f5-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <filter id="il-f3-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
-  <linearGradient id="il-meg-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fdfefd"/><stop offset="1" stop-color="#e6efe8"/></linearGradient></defs><g>
-    <path d="M470 446 c-30 0 -52 26 -54 62 c-2 22 -10 38 -12 62 c-2 44 26 74 66 74 s68 -30 66 -74 c-2 -24 -10 -40 -12 -62 c-2 -36 -24 -62 -54 -62z" fill="url(#il-meg-ko)" filter="url(#il-f5-ko)"/>
-    <path d="M432 478 c4 -24 20 -36 38 -36 s34 12 38 36" fill="none" stroke="#9c9c9c" stroke-width="9" stroke-linecap="round" filter="url(#il-f3-ko)"/>
-    <rect x="418" y="470" width="20" height="34" rx="10" fill="#9a9a9a" filter="url(#il-f3-ko)"/>
-    <rect x="502" y="470" width="20" height="34" rx="10" fill="#9a9a9a" filter="url(#il-f3-ko)"/>
-    <path d="M452 483 q6 6 12 0 M476 483 q6 6 12 0" fill="none" stroke="#3a3a3e" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M465 495 l5 -4 l5 4" fill="none" stroke="#3a3a3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o1" viewBox="178 82 306 350" style="left:17.800%;top:11.714%;width:30.600%"><defs><filter id="il-f5-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <linearGradient id="il-cube-r-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ad57c"/><stop offset="1" stop-color="#58c66d"/></linearGradient>
-  <linearGradient id="il-cube-l-ko" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb072"/><stop offset="1" stop-color="#6f9f66"/></linearGradient></defs><g>
-    <path d="M320 232 c-40 0 -85 -20 -85 -55 c0 -30 45 -50 80 -47 c35 2 60 10 75 22" class="il-trail"/>
-    <path d="M421 268 c-12 40 -34 88 -31 128 c1 14 5 22 10 28" class="il-trail"/>
-    <g filter="url(#il-f5-ko)">
-      <path d="M352 210 c4 -14 16 -26 32 -34 l24 -12 c10 -4 20 -3 30 2 l14 8 c10 6 14 16 14 28 l0 30 c0 12 -6 22 -16 28 l-28 16 c-10 6 -22 6 -32 1 l-20 -10 c-12 -6 -20 -18 -20 -32 z" fill="url(#il-cube-r-ko)"/>
-      <path d="M352 212 c2 -16 14 -28 32 -36 l24 -12 c10 -4 20 -3 30 2 l14 8 c6 4 8 10 6 14 l-60 28 c-14 6 -32 6 -46 -4z" fill="#82d58a" opacity=".85"/>
-      <path d="M352 214 c14 10 32 10 46 4 l0 0 c0 18 2 34 4 50 c-10 4 -20 2 -28 -2 l-12 -6 c-12 -6 -18 -18 -18 -32 z" fill="url(#il-cube-l-ko)" opacity=".95"/>
-    </g>
-    <circle cx="432" cy="220" r="2" fill="#fff"/><circle cx="442" cy="222" r="2" fill="#fff"/>
-    <path d="M432 231 q6 5 12 -1" class="il-face"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o2" viewBox="518 124 226 190" style="left:51.800%;top:17.714%;width:22.600%"><defs><filter id="il-f5-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <radialGradient id="il-x-ko" cx="55%" cy="58%" r="60%"><stop offset="0" stop-color="#dd99f2"/><stop offset=".6" stop-color="#c993e3"/><stop offset="1" stop-color="#a383d6"/></radialGradient></defs><g>
-    <path d="M537 290 c30 -4 50 4 62 3 c14 -1 20 -8 24 -12" class="il-trail"/>
-    <g transform="rotate(14 655 222)" filter="url(#il-f5-ko)" fill="url(#il-x-ko)">
-      <rect x="629" y="160" width="52" height="124" rx="26"/><rect x="593" y="196" width="124" height="52" rx="26"/>
-      <circle cx="655" cy="168" r="30"/><circle cx="655" cy="276" r="30"/><circle cx="601" cy="222" r="30"/><circle cx="709" cy="222" r="30"/>
-    </g>
-    <circle cx="650" cy="216" r="1.9" fill="#fff"/><circle cx="659" cy="216" r="1.9" fill="#fff"/>
-    <path d="M652 228 q3 -3.5 6 0" class="il-face"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o3" viewBox="118 322 236 206" style="left:11.800%;top:46.000%;width:23.600%"><defs><filter id="il-f5-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <linearGradient id="il-blueg-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55b9e5"/><stop offset=".55" stop-color="#6fc3ea"/><stop offset="1" stop-color="#8aa9a3"/></linearGradient></defs><g>
-    <path d="M188 425 c-28 -2 -40 14 -24 36 c22 28 64 42 92 44 c32 2 40 -14 8 -20 c-40 -8 -80 4 -66 30 c10 18 34 24 58 26 c20 2 22 -10 6 -14 c-22 -6 -48 2 -42 22" class="il-trail"/>
-    <ellipse cx="238" cy="395" rx="90" ry="40" transform="rotate(18 238 395)" fill="url(#il-blueg-ko)" filter="url(#il-f5-ko)"/>
-    <circle cx="242" cy="386" r="2" fill="#fff"/><circle cx="256" cy="388" r="2" fill="#fff"/>
-    <ellipse cx="249" cy="397" rx="4.4" ry="3.6" fill="#fff"/>
-  </g></svg>
-  <svg class="il-layer il-obj il-o4" viewBox="582 300 222 198" style="left:58.200%;top:42.857%;width:22.200%"><defs><filter id="il-f5-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <radialGradient id="il-redg-ko" cx="62%" cy="58%" r="65%"><stop offset="0" stop-color="#f3686a"/><stop offset="1" stop-color="#e08283"/></radialGradient></defs><g>
-    <path d="M730 362 c10 16 34 22 46 10 c12 -12 2 -28 -10 -20 c-12 8 -2 30 0 50 c2 26 -6 40 -18 50" class="il-trail"/>
-    <path d="M660 322 c34 0 50 30 50 66 c0 34 -20 50 -50 50 c-34 0 -48 -18 -48 -48 c0 -40 16 -68 48 -68z" fill="url(#il-redg-ko)" filter="url(#il-f5-ko)"/>
-    <circle cx="646" cy="386" r="2.4" fill="#fff"/><circle cx="662" cy="383" r="2.4" fill="#fff"/>
-    <path d="M644 400 l28 -5" class="il-face"/>
-  </g></svg>
+  <svg class="il-layer il-me" viewBox="380 420 190 256" style="left:38.000%;top:60.000%;width:19.000%"><defs></defs><g><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247"/></g></svg>
+  <svg class="il-layer il-obj il-o1" viewBox="178 82 306 350" style="left:17.800%;top:11.714%;width:30.600%"><defs></defs><g><path d="M320 232 c-40 0 -85 -20 -85 -55 c0 -30 45 -50 80 -47 c35 2 60 10 75 22" class="il-trail"/><path d="M421 268 c-12 40 -34 88 -31 128 c1 14 5 22 10 28" class="il-trail"/><image href="media/illo-cube.png?v=1" x="330" y="145" width="145" height="140"/></g></svg>
+  <svg class="il-layer il-obj il-o2" viewBox="518 124 226 190" style="left:51.800%;top:17.714%;width:22.600%"><defs></defs><g><path d="M537 290 c30 -4 50 4 62 3 c14 -1 20 -8 24 -12" class="il-trail"/><image href="media/illo-x.png?v=1" x="580" y="140" width="150" height="165"/></g></svg>
+  <svg class="il-layer il-obj il-o3" viewBox="118 322 236 206" style="left:11.800%;top:46.000%;width:23.600%"><defs></defs><g><path d="M188 425 c-28 -2 -40 14 -24 36 c22 28 64 42 92 44 c32 2 40 -14 8 -20 c-40 -8 -80 4 -66 30 c10 18 34 24 58 26 c20 2 22 -10 6 -14 c-22 -6 -48 2 -42 22" class="il-trail"/><image href="media/illo-blue.png?v=1" x="135" y="330" width="210" height="130"/></g></svg>
+  <svg class="il-layer il-obj il-o4" viewBox="582 300 222 198" style="left:58.200%;top:42.857%;width:22.200%"><defs></defs><g><path d="M730 362 c10 16 34 22 46 10 c12 -12 2 -28 -10 -20 c-12 8 -2 30 0 50 c2 26 -6 40 -18 50" class="il-trail"/><image href="media/illo-red.png?v=1" x="595" y="305" width="135" height="130"/></g></svg>
   </div><!--/ov-illo-->
   
   
