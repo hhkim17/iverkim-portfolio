@@ -146,14 +146,16 @@ section.sub{margin-top:44px;padding-top:22px;border-top:1px solid var(--hair)}
 h3.subh{font-size:14px;margin-top:4px}
 h5{font:500 11.5px/1.5 var(--f-body);margin:18px 0 6px;color:var(--mid)}
 h3 .mono{font-weight:400}
-p{margin:0 0 12px;max-width:720px}
-ul,ol{max-width:720px;padding-left:20px;margin:0 0 14px}
+p{margin:0 0 12px}
+/* one measure for everything in a section, so text, pictures, tables and cards share the same right edge */
+main section{max-width:860px}
+ul,ol{padding-left:20px;margin:0 0 14px}
 li{margin:3px 0}
-figure{margin:22px 0 28px;padding:14px;position:relative}
+figure{margin:22px 0 28px;padding:14px 0;position:relative}
 figcaption{font:400 11px/1.5 var(--f-title);letter-spacing:.04em;color:var(--mid);margin-top:10px}
 figure img{border:1px solid var(--hair);border-radius:8px}
 
-table{border-collapse:collapse;width:100%;max-width:900px;margin:12px 0 20px;font-size:11.5px;line-height:1.6}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:11.5px;line-height:1.6}
 th,td{text-align:left;vertical-align:top;padding:7px 16px 7px 0;border-bottom:1px solid var(--hair)}
 th{font:400 10.5px/1.4 var(--f-title);color:var(--mid);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--ink)}
 td:first-child{font-family:var(--f-mono);font-size:11px;width:27%}
@@ -162,17 +164,17 @@ th:nth-child(2):not(:last-child){width:24%}   /* three columns: name · range ·
 td:last-child{padding-right:0}
 .tw{overflow-x:auto}
 
-.note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;max-width:780px;font-size:11.5px}
+.note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:11.5px}
 .note b{font:500 10.5px var(--f-title);display:block;color:var(--mid);letter-spacing:.08em;margin-bottom:4px}
 .pill{display:inline-block;font:400 10.5px/1 var(--f-title);letter-spacing:.04em;background:var(--btn);border-radius:999px;padding:4px 9px;margin-right:4px;vertical-align:1px}
 .pill.on{background:var(--on);color:var(--bg)}
 .L{color:var(--l)} .R{color:var(--r)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:900px;margin:12px 0 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0 20px}
 .card{background:var(--card);border-radius:10px;padding:14px 16px}
 .card .k{font:400 10.5px var(--f-title);color:var(--mid);text-transform:uppercase;letter-spacing:.08em}
 .card .v{font:400 14px/1.4 var(--f-title);margin:4px 0 6px}
 .card p{font-size:11.5px;margin:0}
-svg.flow{width:100%;max-width:760px;height:auto;display:block}
+svg.flow{width:100%;height:auto;display:block}
 svg.flow text{font-family:var(--f-mono);fill:var(--ink)}
 svg.flow .m{fill:var(--mid)}
 svg.flow .box{fill:var(--bg);stroke:var(--ink)}
@@ -292,7 +294,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <linearGradient id="il-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe4d6"/><stop offset="1" stop-color="#ddd2bd"/></linearGradient>
   <linearGradient id="il-spkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bac0"/><stop offset="1" stop-color="#94959c"/></linearGradient>
   <filter id="il-shf" x="-30%" y="-80%" width="160%" height="260%"><feColorMatrix type="matrix" values="0 0 0 0 .58  0 0 0 0 .5  0 0 0 0 .38  0 0 0 .75 0"/><feGaussianBlur stdDeviation="5"/></filter>
-  <filter id="il-f2s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+  <filter id="il-f2s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <linearGradient id="il-kbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd0d5"/><stop offset="1" stop-color="#e4e4e8"/></linearGradient></defs>
   <!-- the room: a warm box whose walls melt into the page -->
   <g class="il-roomg" mask="url(#il-mask)"><g filter="url(#il-room)">
     <rect x="190" y="60" width="640" height="490" fill="url(#il-wall)"/>
@@ -306,14 +309,14 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <!-- floor shadows -->
   <g class="il-sh"><image href="media/illo-blue.png?v=2" x="135" y="330" width="210" height="130" filter="url(#il-shf)" transform="translate(240.0 662.0) scale(1.05 0.26) translate(-240.0 -395.0)"/><image href="media/illo-cube.png?v=2" x="330" y="145" width="145" height="140" filter="url(#il-shf)" transform="translate(402.5 604.0) scale(1.05 0.26) translate(-402.5 -215.0)"/><image href="media/illo-x.png?v=2" x="580" y="140" width="150" height="165" filter="url(#il-shf)" transform="translate(655.0 590.0) scale(1.05 0.26) translate(-655.0 -222.5)"/><image href="media/illo-red.png?v=2" x="595" y="305" width="135" height="130" filter="url(#il-shf)" transform="translate(662.5 656.0) scale(1.05 0.26) translate(-662.5 -370.0)"/><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247" filter="url(#il-shf)" transform="translate(475.0 650.0) scale(1.05 0.16) translate(-475.0 -548.5)"/></g>
   <!-- a few soft speakers round the room -->
-  <g class="il-spk"><g transform="translate(236 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(784 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(236 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(784 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(120 660)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f2s)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g><g transform="translate(900 668)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f2s)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g></g>
+  <g class="il-spk"><g transform="translate(236 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(784 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(236 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(784 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f5)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(120 660) skewY(5)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f2s)"><rect x="-30.5" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="#8e8f96"/><rect x="-23.1" y="-67.2" width="39.9" height="67.2" rx="13.7" fill="url(#il-spkg)"/><rect x="-12.9" y="-48.4" width="23.1" height="14.8" rx="3" fill="#a5a6ad"/><circle cx="0" cy="-18.8" r="5.2" fill="#7d7e85"/></g></g><g transform="translate(900 668) skewY(-5)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8)"/><g filter="url(#il-f2s)"><rect x="-15.8" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="#8e8f96"/><rect x="-23.1" y="-67.2" width="39.9" height="67.2" rx="13.7" fill="url(#il-spkg)"/><rect x="-12.9" y="-48.4" width="23.1" height="14.8" rx="3" fill="#a5a6ad"/><circle cx="0" cy="-18.8" r="5.2" fill="#7d7e85"/></g></g></g>
   <!-- glows behind two objects -->
   <circle cx="250" cy="390" r="80" fill="#f7c6e8" opacity=".55" filter="url(#il-glow)"/>
   <circle cx="640" cy="370" r="90" fill="#f4ef8f" opacity=".5" filter="url(#il-glow)"/>
   <!-- the listener -->
   <!-- sound objects with little faces and doodled trails -->
   <!-- the laptop screen, seen at an angle -->
-  <image href="media/illo-screen.png?v=1" x="795" y="450" width="185" height="140"/>
+  <g class="il-laptop"><ellipse cx="812" cy="658" rx="88" ry="13" fill="#a39a8a" opacity=".38" filter="url(#il-f8)"/><polygon points="746,618 884,630 866,660 720,646" fill="url(#il-kbd)" filter="url(#il-f2s)"/><polygon points="770,630 860,640 850,654 752,644" fill="#9c9ca4" opacity=".55" filter="url(#il-f2s)"/><image href="media/illo-screen.png?v=1" x="742" y="520" width="148" height="112"/></g>
   </svg>
   <svg class="il-layer il-me" viewBox="380 420 190 256" style="left:38.000%;top:60.000%;width:19.000%"><defs></defs><g><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247"/></g></svg>
   <svg class="il-layer il-obj il-o1" viewBox="178 82 306 350" style="left:17.800%;top:11.714%;width:30.600%"><defs></defs><g><path d="M320 232 c-40 0 -85 -20 -85 -55 c0 -30 45 -50 80 -47 c35 2 60 10 75 22" class="il-trail"/><path d="M421 268 c-12 40 -34 88 -31 128 c1 14 5 22 10 28" class="il-trail"/><image href="media/illo-cube.png?v=1" x="330" y="145" width="145" height="140"/></g></svg>
@@ -864,7 +867,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <linearGradient id="il-floor-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe4d6"/><stop offset="1" stop-color="#ddd2bd"/></linearGradient>
   <linearGradient id="il-spkg-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bac0"/><stop offset="1" stop-color="#94959c"/></linearGradient>
   <filter id="il-shf-ko" x="-30%" y="-80%" width="160%" height="260%"><feColorMatrix type="matrix" values="0 0 0 0 .58  0 0 0 0 .5  0 0 0 0 .38  0 0 0 .75 0"/><feGaussianBlur stdDeviation="5"/></filter>
-  <filter id="il-f2s-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+  <filter id="il-f2s-ko" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <linearGradient id="il-kbd-ko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd0d5"/><stop offset="1" stop-color="#e4e4e8"/></linearGradient></defs>
   <!-- the room: a warm box whose walls melt into the page -->
   <g class="il-roomg" mask="url(#il-mask-ko)"><g filter="url(#il-room-ko)">
     <rect x="190" y="60" width="640" height="490" fill="url(#il-wall-ko)"/>
@@ -878,14 +882,14 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <!-- floor shadows -->
   <g class="il-sh"><image href="media/illo-blue.png?v=2" x="135" y="330" width="210" height="130" filter="url(#il-shf-ko)" transform="translate(240.0 662.0) scale(1.05 0.26) translate(-240.0 -395.0)"/><image href="media/illo-cube.png?v=2" x="330" y="145" width="145" height="140" filter="url(#il-shf-ko)" transform="translate(402.5 604.0) scale(1.05 0.26) translate(-402.5 -215.0)"/><image href="media/illo-x.png?v=2" x="580" y="140" width="150" height="165" filter="url(#il-shf-ko)" transform="translate(655.0 590.0) scale(1.05 0.26) translate(-655.0 -222.5)"/><image href="media/illo-red.png?v=2" x="595" y="305" width="135" height="130" filter="url(#il-shf-ko)" transform="translate(662.5 656.0) scale(1.05 0.26) translate(-662.5 -370.0)"/><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247" filter="url(#il-shf-ko)" transform="translate(475.0 650.0) scale(1.05 0.16) translate(-475.0 -548.5)"/></g>
   <!-- a few soft speakers round the room -->
-  <g class="il-spk"><g transform="translate(236 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg-ko)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(784 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg-ko)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(236 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg-ko)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(784 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg-ko)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(120 660)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f2s-ko)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg-ko)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g><g transform="translate(900 668)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f2s-ko)"><rect x="-23.1" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="url(#il-spkg-ko)"/><circle cy="-22.8" r="13.7" fill="#d3d4d8"/><circle cy="-51.1" r="5.8" fill="#d3d4d8"/></g></g></g>
+  <g class="il-spk"><g transform="translate(236 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg-ko)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(784 540)"><ellipse cy="3.2" rx="24.0" ry="5.6" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-17.6" y="-51.2" width="35.2" height="51.2" rx="11.2" fill="url(#il-spkg-ko)"/><circle cy="-17.4" r="10.4" fill="#d3d4d8"/><circle cy="-38.9" r="4.4" fill="#d3d4d8"/></g></g><g transform="translate(236 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg-ko)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(784 170)"><ellipse cy="2.5" rx="18.6" ry="4.3" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f5-ko)"><rect x="-13.6" y="-39.7" width="27.3" height="39.7" rx="8.7" fill="url(#il-spkg-ko)"/><circle cy="-13.5" r="8.1" fill="#d3d4d8"/><circle cy="-30.2" r="3.4" fill="#d3d4d8"/></g></g><g transform="translate(120 660) skewY(5)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f2s-ko)"><rect x="-30.5" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="#8e8f96"/><rect x="-23.1" y="-67.2" width="39.9" height="67.2" rx="13.7" fill="url(#il-spkg-ko)"/><rect x="-12.9" y="-48.4" width="23.1" height="14.8" rx="3" fill="#a5a6ad"/><circle cx="0" cy="-18.8" r="5.2" fill="#7d7e85"/></g></g><g transform="translate(900 668) skewY(-5)"><ellipse cy="4.2" rx="31.5" ry="7.4" fill="#a39a8a" opacity=".35" filter="url(#il-f8-ko)"/><g filter="url(#il-f2s-ko)"><rect x="-15.8" y="-67.2" width="46.2" height="67.2" rx="14.7" fill="#8e8f96"/><rect x="-23.1" y="-67.2" width="39.9" height="67.2" rx="13.7" fill="url(#il-spkg-ko)"/><rect x="-12.9" y="-48.4" width="23.1" height="14.8" rx="3" fill="#a5a6ad"/><circle cx="0" cy="-18.8" r="5.2" fill="#7d7e85"/></g></g></g>
   <!-- glows behind two objects -->
   <circle cx="250" cy="390" r="80" fill="#f7c6e8" opacity=".55" filter="url(#il-glow-ko)"/>
   <circle cx="640" cy="370" r="90" fill="#f4ef8f" opacity=".5" filter="url(#il-glow-ko)"/>
   <!-- the listener -->
   <!-- sound objects with little faces and doodled trails -->
   <!-- the laptop screen, seen at an angle -->
-  <image href="media/illo-screen.png?v=1" x="795" y="450" width="185" height="140"/>
+  <g class="il-laptop"><ellipse cx="812" cy="658" rx="88" ry="13" fill="#a39a8a" opacity=".38" filter="url(#il-f8-ko)"/><polygon points="746,618 884,630 866,660 720,646" fill="url(#il-kbd-ko)" filter="url(#il-f2s-ko)"/><polygon points="770,630 860,640 850,654 752,644" fill="#9c9ca4" opacity=".55" filter="url(#il-f2s-ko)"/><image href="media/illo-screen.png?v=1" x="742" y="520" width="148" height="112"/></g>
   </svg>
   <svg class="il-layer il-me" viewBox="380 420 190 256" style="left:38.000%;top:60.000%;width:19.000%"><defs></defs><g><image href="media/illo-me.png?v=2" x="385" y="425" width="180" height="247"/></g></svg>
   <svg class="il-layer il-obj il-o1" viewBox="178 82 306 350" style="left:17.800%;top:11.714%;width:30.600%"><defs></defs><g><path d="M320 232 c-40 0 -85 -20 -85 -55 c0 -30 45 -50 80 -47 c35 2 60 10 75 22" class="il-trail"/><path d="M421 268 c-12 40 -34 88 -31 128 c1 14 5 22 10 28" class="il-trail"/><image href="media/illo-cube.png?v=1" x="330" y="145" width="145" height="140"/></g></svg>
