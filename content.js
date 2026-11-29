@@ -19,7 +19,7 @@ const content = {
   ],
 
   contact: {
-    email: 'iverhkim@gmail.com',
+    email: 'studio@iverkim.com',
     links: [
       { label: 'Instagram', href: 'https://instagram.com/iverhkim' },
       { label: 'Bandcamp', href: 'https://kimiver.bandcamp.com' },
