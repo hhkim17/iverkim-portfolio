@@ -1533,10 +1533,10 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
       var data={_subject:'Orbit Score wiki · '+f.topic.value,_template:'table',_captcha:'false',
                 topic:f.topic.value,setup:f.setup.value,message:msg,name:f.name.value,email:f.email.value,page:location.href,language:ko?'ko':'en'};
       bt.disabled=true; st.className='rstatus'; st.textContent=ko?'전송 중…':'Sending…';
-      fetch('https://formsubmit.co/ajax/iverhkim@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      fetch('https://formsubmit.co/ajax/orbitscore@iverkim.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;});})
         .then(function(){f.reset();st.className='rstatus ok';st.textContent=ko?'전송됨':'Sent';})
-        .catch(function(){st.className='rstatus';st.innerHTML=(ko?'전송 실패. ':'Failed to send. ')+'<a href="mailto:iverhkim@gmail.com?subject=Orbit%20Score%20wiki">iverhkim@gmail.com</a>';})
+        .catch(function(){st.className='rstatus';st.innerHTML=(ko?'전송 실패. ':'Failed to send. ')+'<a href="mailto:orbitscore@iverkim.com?subject=Orbit%20Score">orbitscore@iverkim.com</a>';})
         .finally(function(){bt.disabled=false;});
     });
   });
