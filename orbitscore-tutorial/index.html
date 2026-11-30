@@ -124,6 +124,12 @@ a.card:hover{outline:1px solid var(--drop)}
 .mid{font:400 11px/1.5 var(--f-mono);color:var(--mid);text-align:center}
 .mid i{display:block;font-style:normal;color:var(--drop);font-size:18px;line-height:1.2}
 @media (max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}.mid i{transform:rotate(90deg)}}
+.shot img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,9,8,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;border-radius:6px;background:#efede6}
+.lb p{margin:0;max-width:900px;text-align:center;font:400 12px/1.5 var(--f-mono);color:#d8dbd4}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:44px;cursor:pointer}
 article[hidden],section[hidden],main[hidden]{display:none}
 main[lang="ko"]{word-break:keep-all}
 .lang{display:block;margin:0 0 8px}
@@ -530,6 +536,7 @@ main[lang="ko"]{word-break:keep-all}
 </article>
 </main>
 </div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
 
 <script>
 {
@@ -571,6 +578,32 @@ main[lang="ko"]{word-break:keep-all}
     render(); route(false);
   }
   sel.addEventListener('change', () => setLang(sel.value, true));
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+  let lastFocus = null;
+  function openLb(img) {
+    lastFocus = img;
+    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+    const cap = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent : '';
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    lb.querySelector('button').focus();
+  }
+  function closeLb() {
+    if (lb.hidden) return;
+    lb.hidden = true; document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('.shot img').forEach(img => { img.tabIndex = 0; img.setAttribute('role', 'button'); });
+  document.addEventListener('click', e => {
+    const img = e.target.closest('.shot img');
+    if (img) { openLb(img); return; }
+    if (!lb.hidden && lb.contains(e.target)) closeLb();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLb();
+    else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('.shot img')) { e.preventDefault(); openLb(document.activeElement); }
+  });
+  window.addEventListener('hashchange', closeLb);
   window.addEventListener('hashchange', () => route(true));
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('orbit-score-lang'); } catch (e) {}
