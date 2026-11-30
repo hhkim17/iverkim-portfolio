@@ -201,7 +201,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 
 /* search: sidebar field, results float over the page */
 .srch{position:relative;margin:0 0 18px}
-.sbtn{display:none}
+.sbtn,.sback{display:none}
 .srch input{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;font:400 12px/1 var(--f-body);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:3px;padding:10px 30px 10px 30px;min-height:36px;outline:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' fill='none' stroke='%23777' stroke-width='1.6'%3E%3Ccircle cx='5.5' cy='5.5' r='4.5'/%3E%3Cpath d='M9 9l3.2 3.2'/%3E%3C/svg%3E") no-repeat 10px center}
 .srch input:focus{border-color:var(--drop)}
@@ -240,10 +240,20 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   nav.side>label.lang:first-of-type{margin-left:calc((100% - 16px) / 3 + 8px)}  /* three columns, the first left empty */
   .lang .cap{display:none}
   .lang select{height:34px;padding:0 24px 0 10px;font-size:10px;background-position:right 9px center;text-overflow:ellipsis}
-  nav.side{position:relative}
+  nav.side{position:relative;overflow:visible}
   .sbtn{display:flex;align-items:center;justify-content:center;position:absolute;top:14px;right:10px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
   .sbtn:active,nav.side.s-open .sbtn{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-  .srch{display:none;flex:0 0 100%;margin:0 0 10px}nav.side.s-open .srch{display:block}   /* phones: the magnifier at the top right opens the search */
+  /* phones: the magnifier at the top right opens a rounded field just left of it, over a softly blurred page */
+  .srch{display:none}
+  nav.side.s-open{z-index:30}
+  nav.side.s-open .sback{display:block;position:fixed;inset:0;z-index:1;background:color-mix(in srgb,var(--sheet) 18%,transparent);
+    -webkit-backdrop-filter:blur(3.5px);backdrop-filter:blur(3.5px);animation:sfade .18s ease-out}
+  nav.side.s-open .sbtn{z-index:2}
+  nav.side.s-open .srch{display:block;position:absolute;z-index:2;top:14px;left:16px;right:56px;margin:0;animation:sgrow .2s ease-out;transform-origin:right center}
+  nav.side.s-open .srch input{height:40px;border-radius:12px;background-color:var(--bg);border-color:color-mix(in srgb,var(--ink) 30%,transparent);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+  nav.side.s-open .srch-r{left:16px!important;right:16px;width:auto;max-width:none;max-height:calc(100vh - 90px);border-radius:12px}
+  @keyframes sfade{from{opacity:0}}
+  @keyframes sgrow{from{opacity:0;transform:scaleX(.6)}}
   .srch input{font-size:16px}  /* 16px stops iOS zooming in */
   .srch kbd{display:none}
   .toc{order:4;flex:0 0 100%;margin-top:4px}
@@ -308,6 +318,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <div class="status">v0.9 BETA · 2026.11</div>
   <div class="credit"><a href="https://iverkim.com/orbitscore-tutorial/">go to Tutorial</a><span class="dot"> · </span><span class="by">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span></div>
   <button type="button" class="sbtn" id="sbtn" aria-label="Search" aria-expanded="false" aria-controls="q"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
+  <div class="sback" id="sback" aria-hidden="true"></div>
   <div class="srch" role="search"><input id="q" type="search" placeholder="Search" aria-label="Search the wiki" autocomplete="off" spellcheck="false" aria-controls="qres" aria-expanded="false"><kbd>/</kbd><div class="srch-r" id="qres" role="listbox" hidden></div></div>
   <button class="menu" id="menuBtn" aria-expanded="false">CONTENTS</button>
   <ol class="toc" id="toc">
@@ -1562,6 +1573,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   var nav=document.querySelector('nav.side'), sbtn=document.getElementById('sbtn');
   function openSearch(on){nav.classList.toggle('s-open',on); sbtn.setAttribute('aria-expanded',on); if(on) qi.focus(); else {qi.value=''; close(); qi.blur();}}
   sbtn.addEventListener('click',function(){openSearch(!nav.classList.contains('s-open'));});
+  document.getElementById('sback').addEventListener('click',function(){openSearch(false);});
   qi.addEventListener('input',run);
   qi.addEventListener('focus',function(){if(qi.value.trim()) run();});
   qi.addEventListener('keydown',function(e){
