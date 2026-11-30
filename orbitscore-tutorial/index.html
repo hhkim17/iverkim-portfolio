@@ -38,9 +38,18 @@ body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:30
 ::selection{background:var(--drop);color:#0f0f0f}
 .orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .ob{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;
-  background:radial-gradient(circle at 42% 40%,color-mix(in srgb,var(--c) 80%,#fff) 0,var(--c) 18%,transparent 66%);opacity:.45;animation:drift 50s ease-in-out infinite alternate}
+  background:radial-gradient(circle at 42% 40%,color-mix(in srgb,var(--c) 80%,#fff) 0,var(--c) 18%,transparent 66%);opacity:.45;
+  animation:drift 50s ease-in-out infinite alternate;will-change:transform}
+/* the shapes an object can take in Orbit Score: point, box, line, plane - plus an orbit ring and a small dot */
+.ob.box,.ob.line,.ob.plane{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%);filter:blur(var(--b,30px))}
+.ob.box{border-radius:20%}
+.ob.line{height:calc(var(--s)*.09);margin-top:calc(var(--s)*-.045);border-radius:999px}
+.ob.plane{height:calc(var(--s)*.5);margin-top:calc(var(--s)*-.25);border-radius:6%}
+.ob.halo{background:none;border:calc(var(--s)*.045) solid var(--c);filter:blur(var(--b,14px))}
 .ob:nth-child(2){animation-duration:64s;animation-delay:-20s}.ob:nth-child(3){animation-duration:58s;animation-delay:-35s}.ob:nth-child(4){animation-duration:71s;animation-delay:-10s}
-@keyframes drift{from{transform:translate(-8vw,-6vh) scale(.8)}to{transform:translate(8vw,6vh) scale(1.05)}}
+.ob:nth-child(5){animation-duration:83s;animation-delay:-48s}.ob:nth-child(6){animation-duration:46s;animation-delay:-5s}.ob:nth-child(7){animation-duration:67s;animation-delay:-30s}
+@keyframes drift{from{transform:translate(-8vw,-6vh) rotate(calc(var(--r,0deg) - 16deg)) skewX(var(--k,0deg)) scale(.8)}
+  to{transform:translate(8vw,6vh) rotate(calc(var(--r,0deg) + 16deg)) skewX(var(--k,0deg)) scale(1.05)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob{opacity:.22}}
 :root[data-theme="dark"] .ob{opacity:.22}
 @media (prefers-reduced-motion: reduce){.ob{animation:none}}
@@ -193,10 +202,13 @@ h2.hit{animation:hit 1.6s ease-out}
 </head>
 <body>
 <div class="orbs" aria-hidden="true">
-  <i class="ob" style="--c:#b4c97a;--x:22%;--y:30%;--s:42vmax"></i>
-  <i class="ob" style="--c:#a9ada4;--x:78%;--y:18%;--s:30vmax"></i>
-  <i class="ob" style="--c:#cfdc8e;--x:64%;--y:72%;--s:36vmax"></i>
-  <i class="ob" style="--c:#9ea596;--x:30%;--y:88%;--s:28vmax"></i>
+  <i class="ob" style="--c:#b4c97a;--x:20%;--y:28%;--s:40vmax"></i>
+  <i class="ob box" style="--c:#a9ada4;--x:80%;--y:16%;--s:17vmax;--r:24deg"></i>
+  <i class="ob line" style="--c:#cfdc8e;--x:62%;--y:62%;--s:52vmax;--r:-28deg;--b:22px"></i>
+  <i class="ob plane" style="--c:#9ea596;--x:26%;--y:86%;--s:30vmax;--r:-8deg;--k:-24deg"></i>
+  <i class="ob halo" style="--c:#c2d48a;--x:86%;--y:78%;--s:24vmax"></i>
+  <i class="ob" style="--c:#bcc79a;--x:48%;--y:12%;--s:11vmax"></i>
+  <i class="ob box" style="--c:#b8c98c;--x:8%;--y:60%;--s:9vmax;--r:-36deg;--b:18px"></i>
 </div>
 <div class="page">
 <nav class="side" aria-label="Tutorials">
