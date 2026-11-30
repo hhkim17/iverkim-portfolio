@@ -1894,6 +1894,7 @@ h2.hit{animation:hit 1.6s ease-out}
     });
   }
   function draw(t) {
+    if (!still.matches && last && t - last < 32) { requestAnimationFrame(draw); return; }   // 30 frames a second is plenty for a few pixels a second
     const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t;
     cx.clearRect(0, 0, W, H); cx.fillStyle = col;
     for (const s of stars) {
