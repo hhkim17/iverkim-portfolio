@@ -438,8 +438,562 @@ main[lang="ko"]{word-break:keep-all}
     <li>RATE for speed, SIZE for width.</li>
     <li>AZ · EL · DIST to move the centre.</li>
   </ol>
-  <div class="next"><a href="#04-position"><span class="k">PREVIOUS · 04</span><span class="t">← Position</span></a><span><span class="k">COMING NEXT · 06</span><span class="t">Draw your own PATH</span></span></div>
+  <div class="next"><a href="#04-position"><span class="k">PREVIOUS · 04</span><span class="t">← Position</span></a><a href="#06-path"><span class="k">NEXT · 06</span><span class="t">Drawing a PATH →</span></a></div>
 </article>
+
+<!-- 06 -->
+<article class="col" data-route="06-path" hidden>
+  <p class="cap">06 <span class="d">·</span> Objects</p>
+  <h1>Drawing a PATH</h1>
+  <p class="lede">A pattern repeats the same figure. A path goes where you draw it: a route of points on the canvas that the object follows in time with the song.</p>
+  <figure>
+    <div class="shot" style="max-width:440px"><img src="media/c-path.jpg" alt="A drawn path, a closed yellow line, on the object editor canvas" width="599" height="586" loading="lazy"></div>
+    <figcaption>FIG. 6.1 · A path drawn for 2 Alienate, in its colour.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Switch to PATH</h2>
+  <p>In <strong>OBJECT EDITOR</strong>, select an object and press <strong>PATH</strong> under MOTION. The settings under it change to the path controls. The path runs with Live playback: the object moves only while the song plays, and it is at the same point every time the song reaches the same bar.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-path.jpg" alt="The object editor with PATH on; the PATH button and the path settings are marked" width="2000" height="1125" loading="lazy"><i class="ring" style="left:63.2%;top:26.6%;width:6.6%;height:3.8%"></i><i class="ring" style="left:47.2%;top:33.4%;width:22.5%;height:20%"></i></div>
+    <figcaption>FIG. 6.2 · PATH under MOTION, and the path settings below it.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>Draw the points</h2>
+  <p>Press <strong>EDIT PATH</strong>. The points of the path open for editing, and the button now reads <strong>SAVE PATH</strong>.</p>
+  <table>
+    <thead><tr><th>Do this</th><th>To</th></tr></thead>
+    <tbody>
+      <tr><td>Click on empty canvas</td><td>Add a point at the end of the path</td></tr>
+      <tr><td>Click on the line</td><td>Add a point there, between its two neighbours</td></tr>
+      <tr><td>Drag a point</td><td>Move it</td></tr>
+      <tr><td>Right-click a point</td><td>Delete it</td></tr>
+      <tr><td>CURVE / CORNER</td><td>Make the point smooth (●) or a sharp corner (■)</td></tr>
+      <tr><td>CLEAR PATH</td><td>Empty the path and start again</td></tr>
+    </tbody>
+  </table>
+  <p>Every change to a point goes to Live at once, so you can edit while the song plays and hear the result.</p>
+
+  <h2><span class="n">03</span>Length and ending</h2>
+  <p><strong>PATH LENGTH</strong> is how many bars one pass along the path takes, from 1 to 64. The three buttons under it decide what happens at the end: <strong>LOOP</strong> starts again from the first point, <strong>PING-PONG</strong> turns round and comes back, <strong>ONCE</strong> stops at the last point. <strong>CLOSED LOOP</strong> joins the last point to the first; press it again for an open path.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-pathset.png" alt="The path settings: PATH LENGTH 8 bars, LOOP, PING-PONG, ONCE, CLOSED LOOP and EDIT PATH" width="583" height="456" loading="lazy"><i class="ring" style="left:0.3%;top:51.4%;width:99.4%;height:12.4%"></i><i class="ring" style="left:0.3%;top:64.2%;width:99.4%;height:10%"></i><i class="ring" style="left:0.3%;top:88.3%;width:99.4%;height:11%"></i></div>
+    <figcaption>FIG. 6.3 · PATH LENGTH, the ending, CLOSED LOOP and EDIT PATH.</figcaption>
+  </figure>
+
+  <h2><span class="n">04</span>Save</h2>
+  <p>Press <strong>SAVE PATH</strong> to close the editing. It also saves the project with its backup. A path stays with the object when you switch to a pattern, so you can go back to PATH later and find it again.</p>
+  <div class="note"><b>In Live</b>With PATH on, the Spatial Object shows Path Length, Path Mode and Closed, and its Azimuth, Elevation and Distance dials are greyed out: the path decides where the object is.</div>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>MOTION → PATH.</li>
+    <li>EDIT PATH, then click to add points; drag to move, right-click to delete.</li>
+    <li>PATH LENGTH in bars, then LOOP, PING-PONG or ONCE.</li>
+    <li>SAVE PATH.</li>
+  </ol>
+  <div class="next"><a href="#05-motion"><span class="k">PREVIOUS · 05</span><span class="t">← Motion patterns</span></a><a href="#07-shape"><span class="k">NEXT · 07</span><span class="t">Shape and rotation →</span></a></div>
+</article>
+
+<!-- 07 -->
+<article class="col" data-route="07-shape" hidden>
+  <p class="cap">07 <span class="d">·</span> Objects</p>
+  <h1>Shape and rotation</h1>
+  <p class="lede">A sound does not have to be a point. An object can be a line, a box or a flat plane, and each of these can be turned, or set turning by itself.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="The 3D view with a box, a line, a plane and a point" width="2000" height="1125" loading="lazy"></div>
+    <figcaption>FIG. 7.1 · A box (1 Pad), a line (2 Alienate), a plane (3 Drony) and a point (4-505 Core Kit).</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Pick a shape</h2>
+  <p>In <strong>OBJECT EDITOR</strong>, select an object. <strong>SHAPE</strong> is under MOTION; <strong>Type</strong> holds the four shapes.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-shape.png" alt="The SHAPE section: Type LINE, Facing CENTER, LENGTH, RX RY RZ, the rotation menus, RANGE and RATE" width="583" height="339" loading="lazy"><i class="ring" style="left:18.3%;top:18%;width:30.5%;height:14.6%"></i><i class="ring" style="left:73.2%;top:18%;width:26.4%;height:14.6%"></i></div>
+    <figcaption>FIG. 7.2 · SHAPE, here a LINE: Type and Facing at the top.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Type</th><th>What you hear</th></tr></thead>
+    <tbody>
+      <tr><td>POINT</td><td>A sound from one spot. The only shape drawn as a sphere</td></tr>
+      <tr><td>LINE</td><td>A sound spread along a line through the object</td></tr>
+      <tr><td>BOX</td><td>A sound filling a box</td></tr>
+      <tr><td>PLANE</td><td>A sound spread over a flat sheet</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">02</span>Set the size</h2>
+  <p>A line has <strong>LENGTH</strong>. A box has its size along <strong>X · Y · Z</strong>: right, up and back. A plane uses X and Z. On the Spatial Object in Live the same values are Length, Box Y (height) and Box Z (depth).</p>
+
+  <h2><span class="n">03</span>Facing</h2>
+  <p><strong>CENTER</strong> keeps the shape turned towards the listener as the object moves. <strong>FIXED</strong> keeps its angle wherever it goes.</p>
+
+  <h2><span class="n">04</span>Turn it</h2>
+  <p><strong>RX · RY · RZ</strong> turn the shape about the right, the up and the front–back axis. RX rolls a shape about its own length, so it shows on a box or a plane but not on a line.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-shape.png" alt="RX RY RZ and, below them, the rotation menus with RANGE and RATE" width="583" height="339" loading="lazy"><i class="ring" style="left:0.2%;top:51.6%;width:99.6%;height:14%"></i><i class="ring" style="left:0.2%;top:68.4%;width:99.6%;height:31%"></i></div>
+    <figcaption>FIG. 7.3 · RX · RY · RZ, and under them the automatic rotation.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>Let it turn by itself</h2>
+  <p>Under each angle is a menu: <strong>FIXED</strong> leaves it still, <strong>RANDOM</strong> drifts, <strong>SPIN</strong> keeps turning, <strong>LFO</strong> swings back and forth. <strong>RANGE</strong> is how far it turns, <strong>RATE</strong> how fast. In the picture above, RY drifts and RZ spins.</p>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>OBJECT EDITOR → SHAPE → Type: POINT, LINE, BOX or PLANE.</li>
+    <li>LENGTH for a line, X · Y · Z for a box.</li>
+    <li>CENTER faces the listener; FIXED keeps the angle.</li>
+    <li>RX · RY · RZ to turn; FIXED, RANDOM, SPIN or LFO with RANGE and RATE to keep it turning.</li>
+  </ol>
+  <div class="next"><a href="#06-path"><span class="k">PREVIOUS · 06</span><span class="t">← Drawing a PATH</span></a><a href="#08-modulators"><span class="k">NEXT · 08</span><span class="t">Modulators →</span></a></div>
+</article>
+
+<!-- 08 -->
+<article class="col" data-route="08-modulators" hidden>
+  <p class="cap">08 <span class="d">·</span> Objects</p>
+  <h1>Modulators</h1>
+  <p class="lede">A modulator is a small LFO that sits on a slider. Drop a wave on a setting, such as a box's width or an angle, and that setting moves up and down by itself.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-shapebox.png" alt="The SHAPE section of a box; X and Y each carry a modulator: a wave button in the slider and the band it sweeps" width="589" height="336" loading="lazy"><i class="ring" style="left:0.2%;top:35%;width:65.6%;height:16.4%"></i></div>
+    <figcaption>FIG. 8.1 · X and Y of a box, each with a modulator: the wave button and the band it sweeps.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Open the waves</h2>
+  <p>Select an object in <strong>OBJECT EDITOR</strong> and press <strong>MODULATORS</strong> at the top right of the settings. A palette of waves opens: <strong>SINE</strong>, <strong>TRIANGLE</strong>, <strong>RAMP UP</strong>, <strong>RAMP DOWN</strong>, <strong>SQUARE</strong> and <strong>RANDOM</strong>.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="The object editor with the MODULATORS button marked" width="2000" height="1125" loading="lazy"><i class="ring" style="left:62.2%;top:6.6%;width:7.2%;height:3.8%"></i></div>
+    <figcaption>FIG. 8.2 · MODULATORS, above the position readout.</figcaption>
+  </figure>
+  <figure>
+    <div class="todo">CAPTURE TO ADD · the MODULATORS palette with its six waves</div>
+    <figcaption>FIG. 8.3 · The wave palette.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>Drop a wave on a slider</h2>
+  <p>Drag a wave onto a slider in the settings. You can also click a wave first and then the slider. The new modulator sweeps a quarter of the slider at 0.5 Hz. A little wave button appears inside the slider, a band shows the stretch it sweeps, and the marker moves with the value.</p>
+
+  <h2><span class="n">03</span>Shape the movement</h2>
+  <p>Click the wave button inside the slider to open the <strong>MODULATOR</strong> window for that setting. There you change the wave, its speed in Hz, how far it swings (±), an offset that moves the middle, and the phase in degrees. For SQUARE the last slider is <strong>WIDTH</strong>, the high part of the wave; for RANDOM it is <strong>SMOOTH</strong>, from steps to a gentle drift. <strong>DEFAULT</strong> goes back to the starting values and <strong>REMOVE</strong> takes the modulator off; a right-click on the wave button removes it too.</p>
+
+  <h2><span class="n">04</span>Where it runs</h2>
+  <p>Modulators run in Live and are saved in the Live set with the object, so they keep going without TouchDesigner. With several objects selected, a dropped wave goes on all of them.</p>
+  <div class="note"><b>Position</b>A modulator on the position keeps the coordinates it was made in: in AED it moves azimuth, elevation or distance; in XYZ it moves X, Y or Z. Modulators made in the other view lock the position sliders; click one to switch over and open it.</div>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>OBJECT EDITOR → MODULATORS.</li>
+    <li>Drag a wave onto a slider.</li>
+    <li>Click its wave button to set speed, swing, offset and phase.</li>
+    <li>REMOVE, or right-click the wave button, to take it off.</li>
+  </ol>
+  <div class="next"><a href="#07-shape"><span class="k">PREVIOUS · 07</span><span class="t">← Shape and rotation</span></a><a href="#09-speakers"><span class="k">NEXT · 09</span><span class="t">Speakers →</span></a></div>
+</article>
+
+<!-- 09 -->
+<article class="col" data-route="09-speakers" hidden>
+  <p class="cap">09 <span class="d">·</span> Space</p>
+  <h1>Speakers</h1>
+  <p class="lede">Everything so far works on headphones. The same Live set plays on speakers too: pick a layout, let Orbit Score make the outputs, and test each speaker.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-speakerout.jpg" alt="The SPEAKERS tab: SPEAKER LAYOUT, OUTPUTS with SET UP OUTPUTS, output map, TEST, status and DISTANCE" width="380" height="356" loading="lazy"></div>
+    <figcaption>FIG. 9.1 · The SPEAKERS tab.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>The audio interface</h2>
+  <p>You need one output per speaker. On macOS, set the interface to its multichannel mode at 48 kHz in Audio MIDI Setup; on Windows, use its ASIO driver. In Live, choose the interface under Settings → Audio, and turn on every output pair the speakers use under <strong>Output Config</strong>.</p>
+
+  <h2><span class="n">02</span>Add the Spatial Renderer</h2>
+  <p>Speakers need one more device: put the <strong>Spatial Renderer</strong> on an empty audio track named <strong>ORBIT RENDER</strong>, with its output going to Main. It takes up to 16 objects and sends them to up to 64 speakers, and it sets up the routing of the object tracks by itself.</p>
+
+  <h2><span class="n">03</span>Pick the layout</h2>
+  <p>On the <strong>SPEAKERS</strong> tab, choose a layout under <strong>SPEAKER LAYOUT</strong>: Stereo, Quad, 5.1, 7.1, 5.1.4, 7.1.4, 9.1.6, Hexagon 6, Octagon 8, Ring 16, Cube 8, Dome 25, WFS line 32, WFS rectangle 64 or Custom. The top right of the 3D view shows the layout, its number of channels and the panning model.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="The 3D view with the layout label at the top right marked" width="2000" height="1125" loading="lazy"><i class="ring" style="left:56.8%;top:6.6%;width:13.8%;height:3.4%"></i></div>
+    <figcaption>FIG. 9.2 · Layout · channels · panning model, at the top right of the view.</figcaption>
+  </figure>
+  <p>For a room of your own, choose <strong>Custom</strong> and press <strong>EDIT TABLE</strong>: one speaker per row with name, azimuth, elevation, distance and LFE, up to 64. <strong>MIRROR L ↔ R</strong> adds the other side of every off-centre speaker.</p>
+
+  <h2><span class="n">04</span>SET UP OUTPUTS</h2>
+  <p>Press <strong>SET UP OUTPUTS</strong>. Orbit Score makes the OUT 1/2, OUT 3/4 … tracks in Live and routes them to the interface. Do it again whenever you change the layout. The status line reads ✓ renderer → OUT tracks → Live outputs when everything is in place, and otherwise says what is missing.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-speakerout.jpg" alt="SET UP OUTPUTS and the status line on the SPEAKERS tab" width="380" height="356" loading="lazy"><i class="ring" style="left:2%;top:38%;width:96%;height:9%"></i><i class="ring" style="left:2%;top:71.5%;width:96%;height:7.6%"></i></div>
+    <figcaption>FIG. 9.3 · SET UP OUTPUTS, and the status line under TEST.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>Switch to speakers</h2>
+  <p>On the <strong>LIVE</strong> tab, set <strong>MONITOR</strong> to <strong>SPEAKERS</strong> (or set the Spatial Master's Mode to SPEAKERS).</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-live.jpg" alt="The LIVE tab with the MONITOR buttons marked" width="724" height="670" loading="lazy"><i class="ring" style="left:1%;top:19.4%;width:98%;height:8.8%"></i></div>
+    <figcaption>FIG. 9.4 · MONITOR: OFF, BINAURAL (HP), SPEAKERS.</figcaption>
+  </figure>
+  <div class="note"><b>Note</b>In speaker mode, a track without a Spatial Object is silent.</div>
+
+  <h2><span class="n">06</span>Test each speaker</h2>
+  <p><strong>TEST</strong> plays pink noise from one speaker at a time, with all the others silent, and the 3D view shows the speaker's number. <strong>&lt;</strong> and <strong>&gt;</strong> step through them; <strong>AUTO</strong> steps by itself. <strong>−</strong> and <strong>+</strong> set the test level, from −60 to 0 dB (−18 to start). If a sound comes from the wrong speaker, fix it in <strong>OUTPUT MAP</strong>: the Live output for each speaker, in order; 3 4 1 2 swaps two pairs.</p>
+
+  <h2><span class="n">07</span>Distance and panning</h2>
+  <p><strong>SPEAKER DISTANCE</strong> is the distance from the listener to the speakers, in metres. If they stand at different distances, <strong>DIST COMP</strong> delays and turns down the nearer ones so that all arrive together. The panning model is on the <strong>SPACE</strong> tab. Each layout picks a suitable one, and a different choice is remembered for that layout.</p>
+  <table>
+    <thead><tr><th>Model</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td>VBAP</td><td>Direction from the two or three nearest speakers. Standard surround layouts</td></tr>
+      <tr><td>DBAP</td><td>All speakers, weighted by distance. Installations, audiences that move</td></tr>
+      <tr><td>AMBI</td><td>Third-order Ambisonics. An even, enveloping field on rings and domes</td></tr>
+      <tr><td>WFS</td><td>Wave field synthesis for speaker arrays. Sounds can sit inside the array</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>One output per speaker; enable them in Live's Output Config.</li>
+    <li>Spatial Renderer on a track named ORBIT RENDER.</li>
+    <li>SPEAKERS tab → layout → SET UP OUTPUTS.</li>
+    <li>MONITOR → SPEAKERS, then TEST each speaker.</li>
+  </ol>
+  <div class="next"><a href="#08-modulators"><span class="k">PREVIOUS · 08</span><span class="t">← Modulators</span></a><a href="#10-room"><span class="k">NEXT · 10</span><span class="t">Room →</span></a></div>
+</article>
+
+<!-- 10 -->
+<article class="col" data-route="10-room" hidden>
+  <p class="cap">10 <span class="d">·</span> Space</p>
+  <h1>Room</h1>
+  <p class="lede">All objects share one room. It adds reverb and the first reflections from the walls, on headphones and on speakers alike, and each object decides how much of it it gets.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-space.jpg" alt="The SPACE tab: panning model, ROOM with preset, reverb, reflections and ear height, then the distance settings" width="380" height="416" loading="lazy"><i class="ring" style="left:2%;top:27%;width:96%;height:32%"></i></div>
+    <figcaption>FIG. 10.1 · The SPACE tab. ROOM is the middle part.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Start from a preset</h2>
+  <p>On the <strong>SPACE</strong> tab, choose a <strong>Preset</strong> under ROOM: OFF, STUDIO, ROOM, HALL or CATHEDRAL. Change any value and the preset turns into CUSTOM. <strong>SAVE PRESET</strong> keeps a custom room under a name of its own; it then appears in the list, and <strong>DELETE</strong> (click twice) removes the one selected.</p>
+
+  <h2><span class="n">02</span>Reverb</h2>
+  <p><strong>Reverb</strong> has a switch, a time from 0.3 to 10 s, and an amount. Objects further away get more reverb and less direct sound, so distance is heard as well as seen.</p>
+
+  <h2><span class="n">03</span>Reflections</h2>
+  <p><strong>Reflections</strong> are the first echoes from the walls, the floor and the ceiling, each coming from its own direction. Next to the switch and level, <strong>WALLS</strong> sets the width of the room (1.5 to 40 m, and the whole room grows with it); <strong>DEPTH</strong> sets front to back as a share of the width, and <strong>HEIGHT</strong> floor to ceiling.</p>
+
+  <h2><span class="n">04</span>Ear height</h2>
+  <p><strong>Ear height</strong> is how high the listener's ears are above the floor: 1.2 m seated, about 1.6 m standing.</p>
+
+  <h2><span class="n">05</span>How much each object gets</h2>
+  <p>In <strong>OBJECT EDITOR</strong>, each object has <strong>ROOM</strong> under SOUND, from 0 to 200 %. 0 keeps it dry; 100 % is the normal share. On the Spatial Object in Live it is Room Send. On headphones, the room comes out through the ORBIT RENDER track.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-sound.png" alt="The SOUND section of an object: SPREAD and ROOM, then AIR and DOPPLER" width="583" height="170" loading="lazy"><i class="ring" style="left:50.4%;top:38%;width:49.4%;height:26%"></i></div>
+    <figcaption>FIG. 10.2 · ROOM in the object's SOUND settings.</figcaption>
+  </figure>
+
+  <h2><span class="n">06</span>See the room</h2>
+  <p>Turn on <strong>ROOM</strong> on the VIEW tab and the 3D view draws the room as a box. Reverb spreads from each object as a round wave and stops at the walls; a longer reverb travels more slowly, and its brightness follows the object's level. With Reflections on, a spot on each wall marks where an object's sound bounces towards you.</p>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>SPACE → ROOM → pick a preset.</li>
+    <li>Reverb: time and amount. Reflections: WALLS, DEPTH, HEIGHT.</li>
+    <li>SAVE PRESET to keep your own room.</li>
+    <li>Each object's ROOM (0–200 %) sets its share.</li>
+  </ol>
+  <div class="next"><a href="#09-speakers"><span class="k">PREVIOUS · 09</span><span class="t">← Speakers</span></a><a href="#11-distance"><span class="k">NEXT · 11</span><span class="t">Distance →</span></a></div>
+</article>
+
+<!-- 11 -->
+<article class="col" data-route="11-distance" hidden>
+  <p class="cap">11 <span class="d">·</span> Space</p>
+  <h1>Distance</h1>
+  <p class="lede">Far sounds are duller, near ones fuller, and a sound coming towards you rises in pitch. Four settings on the SPACE tab shape this for all objects, and each object has a few switches of its own.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-space.jpg" alt="The SPACE tab with the distance settings at the bottom marked" width="380" height="416" loading="lazy"><i class="ring" style="left:2%;top:63.6%;width:96%;height:30.6%"></i></div>
+    <figcaption>FIG. 11.1 · Doppler, Air, Far thin and Near bass on the SPACE tab.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>For all objects</h2>
+  <p>Each of these is set from a list: OFF, ×1, ×2 or ×3 (Doppler goes up to ×8).</p>
+  <table>
+    <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>AIR</td><td>Takes away high frequencies as the distance grows, like air does</td></tr>
+      <tr><td>FAR THIN</td><td>Takes away low frequencies towards the speaker ring and beyond</td></tr>
+      <tr><td>NEAR BASS</td><td>Headphones: as an object comes close, the near ear becomes louder and fuller</td></tr>
+      <tr><td>DOPPLER</td><td>Bends the pitch of objects with DOPPLER on as their distance changes; higher values exaggerate it</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Note</b>Doppler only reacts to a change of distance. An object circling the listener at the same distance has none.</div>
+
+  <h2><span class="n">02</span>For one object</h2>
+  <p>In <strong>OBJECT EDITOR</strong>, the SOUND section has the object's own switches. <strong>AIR</strong> can turn the air loss off for this object. <strong>DOPPLER</strong> turns the pitch bend on for it. <strong>SPEED FX</strong> makes it louder and brighter as it moves faster. <strong>SPREAD</strong> (0–180°) makes it a wider, enveloping source on speakers instead of a point.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-sound.png" alt="The SOUND section: SPREAD, ROOM, AIR and DOPPLER" width="583" height="170" loading="lazy"><i class="ring" style="left:0.2%;top:38%;width:49.6%;height:26%"></i><i class="ring" style="left:0.2%;top:69%;width:99.6%;height:29%"></i></div>
+    <figcaption>FIG. 11.2 · SPREAD, and the AIR and DOPPLER switches of one object.</figcaption>
+  </figure>
+
+  <h2><span class="n">03</span>Headphones</h2>
+  <p>On headphones, Orbit Score uses a measured head (KEMAR) for left and right, front and back, up and down. In the 3D view, the listener's ears are tinted: left blue, right red.</p>
+
+  <h2><span class="n">04</span>See the speed</h2>
+  <p>Turn on <strong>TRAIL</strong> on the VIEW tab: objects with Doppler on leave fading dots behind them. The wider the dots are apart, the faster the object.</p>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>SPACE: AIR, FAR THIN, NEAR BASS, DOPPLER for all objects.</li>
+    <li>Per object: AIR, DOPPLER, SPEED FX, SPREAD.</li>
+    <li>Doppler needs a change of distance.</li>
+    <li>VIEW → TRAIL shows the speed.</li>
+  </ol>
+  <div class="next"><a href="#10-room"><span class="k">PREVIOUS · 10</span><span class="t">← Room</span></a><a href="#12-groups"><span class="k">NEXT · 12</span><span class="t">Groups →</span></a></div>
+</article>
+
+<!-- 12 -->
+<article class="col" data-route="12-groups" hidden>
+  <p class="cap">12 <span class="d">·</span> Song structure</p>
+  <h1>Groups</h1>
+  <p class="lede">A group holds several objects together as one formation. You can move, turn and resize the formation, and give it a motion of its own while each member keeps its own.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-group.jpg" alt="The object editor with Group 1 open: two members selected, the group panel on the right, the group figure as a dotted circle" width="1280" height="718" loading="lazy"></div>
+    <figcaption>FIG. 12.1 · A group with its two members selected, and the group panel on the right.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Make a group</h2>
+  <p>In <strong>OBJECT EDITOR</strong>, hold <kbd>Shift</kbd> and select several objects in the list, then press <strong>+ GROUP</strong>. The list works like a layer list: groups sit at the top with their members under them, and the objects in no group follow below.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="The object list with + GROUP and Group 1 with its two members marked" width="2000" height="1125" loading="lazy"><i class="ring" style="left:13%;top:6.6%;width:4.4%;height:3.6%"></i><i class="ring" style="left:1%;top:11.4%;width:17%;height:8.8%"></i></div>
+    <figcaption>FIG. 12.2 · + GROUP, and Group 1 (2 objects) with 1 Pad and 3 Drony under it.</figcaption>
+  </figure>
+  <p>An object's settings also have <strong>GROUP → Member of</strong>: put the selected objects in a group, take them out (None), or make a new one.</p>
+
+  <h2><span class="n">02</span>Open the group</h2>
+  <p>Click the group's row. All its members are selected and the group panel opens on the right; a second click folds the group up or opens it again.</p>
+
+  <h2><span class="n">03</span>Place the formation</h2>
+  <p><strong>POSITION</strong>, <strong>ROTATE</strong> and <strong>SCALE</strong> move, turn and resize the whole formation at once (X right, Y up, Z back). This places the members; it is not a movement.</p>
+
+  <h2><span class="n">04</span>Give it a motion</h2>
+  <p><strong>MOTION</strong> works as it does for an object: STATIC, or a pattern from the list (CIRCLE, FIG 8, PING, SPIRAL, RANDOM) with RATE and SIZE. The whole formation travels along that figure, and each member keeps its own motion on top. While the group is selected its figure is drawn as a dotted line. PATH and CHAOS are not available for groups.</p>
+  <p>A group's motion runs in Live and is saved in the Live set with its members.</p>
+
+  <h2><span class="n">05</span>Reset or delete</h2>
+  <p><strong>RESET</strong> takes position, rotation and scale back to none. <strong>DELETE GROUP</strong> removes the group; the objects stay.</p>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>Shift-select objects, then + GROUP.</li>
+    <li>Click the group row to open its panel.</li>
+    <li>POSITION · ROTATE · SCALE to place the formation.</li>
+    <li>MOTION for a pattern the whole group follows.</li>
+  </ol>
+  <div class="next"><a href="#11-distance"><span class="k">PREVIOUS · 11</span><span class="t">← Distance</span></a><a href="#13-scenes"><span class="k">NEXT · 13</span><span class="t">Scenes →</span></a></div>
+</article>
+
+<!-- 13 -->
+<article class="col" data-route="13-scenes" hidden>
+  <p class="cap">13 <span class="d">·</span> Song structure</p>
+  <h1>Scenes</h1>
+  <p class="lede">A scene stores where every object is and how it moves. Recall it and all the objects glide there together. Each scene is linked to a locator in Live and saved in the Live set.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-scenes.png" alt="The SCENES section: All scenes, Quantize, Others, Adjust, the Intro and Verse rows, + NEW SCENE and EDITING" width="751" height="539" loading="lazy"></div>
+    <figcaption>FIG. 13.1 · Two scenes, Intro and Verse.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Where it is</h2>
+  <p>Open the <strong>SCENES</strong> tab in the sidebar.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-scenes.jpg" alt="The screen with the SCENES tab and its scene list marked" width="2000" height="1125" loading="lazy"><i class="ring" style="left:89.2%;top:14%;width:5%;height:3.8%"></i><i class="ring" style="left:71.6%;top:18.4%;width:28%;height:38%"></i></div>
+    <figcaption>FIG. 13.2 · The SCENES tab.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>Make a scene</h2>
+  <p>Place the objects and set their motions, then press <strong>+ NEW SCENE</strong>. A scene is made from what you see, and a locator of the same name appears at Live's playhead. Click a scene's name to rename it; the locator follows.</p>
+
+  <h2><span class="n">03</span>Update it</h2>
+  <p>Each row has one dot per object. A filled dot means that object is in the scene; click a dot to leave the object out or take it back (… shows the dots with names). <strong>UPDATE</strong> stores the current state in the scene, and that also applies the dots. <strong>×</strong> deletes the scene after a short question.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-scenes.png" alt="The scene rows with dots, the curve icon, UPDATE and ×" width="751" height="539" loading="lazy"><i class="ring" style="left:0.3%;top:32.4%;width:99.2%;height:20.4%"></i><i class="ring" style="left:3.4%;top:56.4%;width:20%;height:8.4%"></i></div>
+    <figcaption>FIG. 13.3 · A scene row: dots, curve icon, UPDATE, ×.</figcaption>
+  </figure>
+
+  <h2><span class="n">04</span>Recall it</h2>
+  <table>
+    <thead><tr><th>From</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>The timeline</td><td>▶ next to the scene's name (post 14)</td></tr>
+      <tr><td>Live, by hand or automated</td><td>The Spatial Master's Scene dial, by number</td></tr>
+      <tr><td>A Session clip</td><td>A clip whose name starts with @, such as @Verse</td></tr>
+      <tr><td>The song itself</td><td>AUTO SCENE: each scene at its locator (post 14)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Quantize</strong> (Off, Beat or Bar) makes a recall wait for the next beat or bar while Live plays. Locators and @ clips are on time already.</p>
+
+  <h2><span class="n">05</span>The move between</h2>
+  <p><strong>All scenes</strong> is the transition new scenes get (here 2 beats, Smooth). For one scene, click the curve icon on its row to open its transition window.</p>
+  <figure>
+    <div class="shot mid" style="max-width:432px"><img src="media/ui-transition.jpg" alt="Transition window for Intro: FADE, CURVE, the graph, AMOUNT and PEAK, PATH and STAGGER" width="430" height="306" loading="lazy"></div>
+    <figcaption>FIG. 13.4 · The transition window.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>FADE</td><td>Length: Cut, or 1 to 16 beats</td></tr>
+      <tr><td>CURVE</td><td>Linear, Smooth, Ease in, Ease out, Overshoot, or Custom by drawing on the graph</td></tr>
+      <tr><td>AMOUNT · PEAK</td><td>How strong the curve is, and where it peaks</td></tr>
+      <tr><td>PATH</td><td>Around the listener, or Through the room in a straight line</td></tr>
+      <tr><td>STAGGER</td><td>Objects start one after another, ¼ to 2 beats apart</td></tr>
+      <tr><td>SAVE</td><td>Changes stay a draft until you save</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">06</span>Others and Adjust</h2>
+  <p><strong>Others</strong> decides what happens to objects that are not in the recalled scene (here Fade + hide). <strong>Adjust</strong> makes variations of the current arrangement: rotate left or right, mirror, nearer, farther, up, down.</p>
+
+  <h2><span class="n">07</span>Editing and scenes</h2>
+  <p><strong>EDITING</strong> on the same tab tells you where an edit goes. <strong>Scene</strong> names the active scene and shows EDITED once the objects no longer match it. <strong>Edits</strong> reads ALL SCENES when no scene is active, otherwise THIS SCENE or NOT SAVED; <strong>UPDATE SCENE</strong> stores the edits and <strong>REVERT</strong> goes back. For the selected object you can choose whether it CHANGES WITH SCENE or stays the SAME IN ALL SCENES, or COPY TO ALL SCENES.</p>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>SCENES tab → + NEW SCENE.</li>
+    <li>UPDATE to store changes; dots choose which objects belong.</li>
+    <li>Recall from the timeline, the Scene dial, @ clips or AUTO SCENE.</li>
+    <li>The curve icon shapes the transition.</li>
+  </ol>
+  <div class="next"><a href="#12-groups"><span class="k">PREVIOUS · 12</span><span class="t">← Groups</span></a><a href="#14-timeline"><span class="k">NEXT · 14</span><span class="t">Timeline and AUTO SCENE →</span></a></div>
+</article>
+
+<!-- 14 -->
+<article class="col" data-route="14-timeline" hidden>
+  <p class="cap">14 <span class="d">·</span> Song structure</p>
+  <h1>Timeline and AUTO SCENE</h1>
+  <p class="lede">The bar under the view follows your arrangement in Live. It shows where each scene starts, where the song is, and with AUTO SCENE on, it changes scenes for you as the song plays.</p>
+  <figure>
+    <div class="shot"><img src="media/c-timeline.png" alt="The timeline bar: Intro and Verse locators, lanes of bars, the orange playhead, 9.1, AUTO SCENE and the transport buttons" width="1855" height="231" loading="lazy"></div>
+    <figcaption>FIG. 14.1 · The timeline, with the playhead at bar 9.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Reading it</h2>
+  <p>There is one lane per group and per object, with one square per bar of its track in Live's arrangement: dark is the active scene's stretch, light is the rest, grey means no clip. With many tracks the lanes merge into one. The orange line is the playhead; click anywhere to move it. The small tab above the bar folds it away.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-scenes.jpg" alt="The screen with the timeline at the bottom marked" width="2000" height="1125" loading="lazy"><i class="ring" style="left:0.3%;top:84.6%;width:70.6%;height:15%"></i></div>
+    <figcaption>FIG. 14.2 · The timeline sits under the view.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>Locators</h2>
+  <p>Each scene has a locator, shown as <strong>▶ Name</strong>. ▶ recalls the scene and jumps there; <strong>×</strong> deletes it after a short question. <strong>⚑+</strong> adds a locator at the playhead. <strong>9.1</strong> is the playhead position, bar.beat. <strong>|◀</strong> goes back to the start and <strong>▶</strong> plays or stops Live.</p>
+  <figure>
+    <div class="shot"><img src="media/c-timeline.png" alt="The locators Intro and Verse, and AUTO SCENE with the transport buttons, marked" width="1855" height="231" loading="lazy"><i class="ring" style="left:2.2%;top:6%;width:20.2%;height:20%"></i><i class="ring" style="left:75.8%;top:7%;width:21.6%;height:20%"></i></div>
+    <figcaption>FIG. 14.3 · Locators on the left; AUTO SCENE, ⚑+, |◀ and ▶ on the right.</figcaption>
+  </figure>
+
+  <h2><span class="n">03</span>AUTO SCENE</h2>
+  <p>Turn on <strong>AUTO SCENE</strong> and each scene is applied when the playhead reaches its locator. The arrangement becomes the score of the movement: write the locators once and the space changes with the song.</p>
+  <p>With <strong>Quantize</strong> on the SCENES tab, a recall waits for the next beat or bar; meanwhile the timeline says what is coming, such as <em>next Verse at 5.1</em>.</p>
+  <div class="note"><b>Note</b>While the morph pad is on, AUTO SCENE pauses. Pressing AUTO SCENE switches the pad off (post 15).</div>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>One lane per object; dark = the active scene.</li>
+    <li>▶ Name recalls a scene; ⚑+ adds a locator.</li>
+    <li>AUTO SCENE changes scenes at their locators.</li>
+    <li>Quantize makes a recall wait for the beat or bar.</li>
+  </ol>
+  <div class="next"><a href="#13-scenes"><span class="k">PREVIOUS · 13</span><span class="t">← Scenes</span></a><a href="#15-morph"><span class="k">NEXT · 15</span><span class="t">Morph pad →</span></a></div>
+</article>
+
+<!-- 15 -->
+<article class="col" data-route="15-morph" hidden>
+  <p class="cap">15 <span class="d">·</span> Song structure</p>
+  <h1>Morph pad</h1>
+  <p class="lede">Scenes jump from one arrangement to the next. The morph pad lets you sit anywhere between them: give its corners scenes and drag the dot to blend them by hand.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-morph.png" alt="The morph pad on the SCENES tab, switched off: the note, four corner fields and the dot" width="751" height="530" loading="lazy"></div>
+    <figcaption>FIG. 15.1 · The morph pad, still OFF. Intro and Verse are on the two bottom corners.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Where it is</h2>
+  <p>The pad is always at the bottom of the <strong>SCENES</strong> tab. While it is OFF it is dimmed and does not react; the note under <strong>MORPH PAD</strong> says what it does.</p>
+
+  <h2><span class="n">02</span>Turn it on and blend</h2>
+  <p>Press <strong>OFF</strong> next to MORPH PAD so it reads ON. Click a corner to give it a scene (two corners are enough), then drag the dot. Each corner shows how much of it is in use. Nothing is overwritten: the scenes stay as they are.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-morph.png" alt="The MORPH PAD switch and the pad with its four corners marked" width="751" height="530" loading="lazy"><i class="ring" style="left:84.6%;top:1%;width:10.4%;height:9.6%"></i><i class="ring" style="left:3%;top:27.6%;width:93%;height:71.6%"></i></div>
+    <figcaption>FIG. 15.2 · The switch at the top right, and the pad with a scene field in each corner.</figcaption>
+  </figure>
+
+  <h2><span class="n">03</span>What the pad takes over</h2>
+  <p>While the pad is on, it sets the objects' motion, shape and position, and <strong>AUTO SCENE</strong> pauses. The object editor shows MORPH PAD IS ON with <strong>TURN PAD OFF</strong> above MOTION. If you edit an object anyway (a setting, a path or a modulator), the pad switches off and your edit applies; the MORPH PAD line says <em>turned off: you edited an object</em> for a few seconds.</p>
+
+  <h2><span class="n">04</span>Turn it off</h2>
+  <p>Press <strong>ON</strong> again. The objects glide back to the active scene over 1.5 s and AUTO SCENE comes back on. Pressing AUTO SCENE on the timeline switches the pad off as well.</p>
+
+  <h2><span class="n">05</span>From Live</h2>
+  <p>The Spatial Master has its own blend: <strong>Morph A</strong> and <strong>Morph B</strong> pick two scenes, and <strong>Morph</strong> goes from 0 (A) to 100 (B). They are Live parameters, so you can draw the blend as automation or put it on a controller.</p>
+  <figure>
+    <div class="shot mid" style="max-width:439px"><img src="media/dev-master.jpg" alt="The Spatial Master device in Live" width="437" height="199" loading="lazy"><span class="tag">ABLETON LIVE</span></div>
+    <figcaption>FIG. 15.3 · The Spatial Master: Scene, Morph A, Morph B and Morph.</figcaption>
+  </figure>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>SCENES tab → MORPH PAD: ON.</li>
+    <li>Click corners to give them scenes; drag the dot.</li>
+    <li>Editing an object or pressing AUTO SCENE turns the pad off.</li>
+    <li>In Live: Morph A, Morph B and Morph on the Spatial Master.</li>
+  </ol>
+  <div class="next"><a href="#14-timeline"><span class="k">PREVIOUS · 14</span><span class="t">← Timeline and AUTO SCENE</span></a><a href="#16-orbit-link"><span class="k">NEXT · 16</span><span class="t">Orbit Link →</span></a></div>
+</article>
+
+<!-- 16 -->
+<article class="col" data-route="16-orbit-link" hidden>
+  <p class="cap">16 <span class="d">·</span> Visuals</p>
+  <h1>Orbit Link</h1>
+  <p class="lede">Orbit Link connects Orbit Score to visuals. It sends every object's position, level, colour and shape out as OSC, and it can take positions back in, so a visual can move the sound.</p>
+  <figure>
+    <div class="shot"><img src="media/link-receive.jpg" alt="OrbitLink_In POP output into an instancing Geometry COMP, rendered as four coloured spheres inside the speaker ring" width="1258" height="572" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>FIG. 16.1 · Receiving: one coloured sphere per object.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Receive in TouchDesigner</h2>
+  <p>Drop <strong>OrbitLink_In.tox</strong> into your TouchDesigner project. Its Status reads, for example, <em>4 objects · live</em> while data arrives. Hover over its outputs to see their names. The quickest start is <strong>points_pop</strong>: one point per object (point 0 = object 1) with its position, its track colour, level and speed.</p>
+  <p>Point a Geometry COMP's instancing at that POP: <strong>P(0) P(1) P(2)</strong> for translate and <strong>Color(0) Color(1) Color(2)</strong> for colour. Each object becomes one instance in its track colour.</p>
+
+  <h2><span class="n">02</span>Read the channels</h2>
+  <p><strong>objects_chop</strong> has a channel per value: <code>o1_x o1_y o1_z</code> for object 1, <code>o2_…</code> for object 2, in Live's track order. The Out toggles add level, colour, speed, shape, transport and more. Read channels by name, such as <code>op('orbit_in')['o1_x']</code>, because the toggles change their order. Positions are in ring radii: 1 is the speaker ring, X right, Y up, −Z front.</p>
+
+  <h2><span class="n">03</span>Send from a CHOP</h2>
+  <p>To move objects from a visual, drop in <strong>OrbitLink_Out.tox</strong>. Name your channels <code>o1_x o1_y o1_z</code> (<code>o2_…</code> for object 2) and wire them into its left input.</p>
+  <figure>
+    <div class="shot"><img src="media/link-send-chop.jpg" alt="Two LFO CHOPs and a Constant named o1_x o1_y o1_z, merged into the left input of OrbitLink_Out" width="1016" height="576" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>FIG. 16.2 · Sending from a CHOP: object 1 on a circle.</figcaption>
+  </figure>
+
+  <h2><span class="n">04</span>Send from a POP</h2>
+  <p>Or wire any POP into the right input: point 0 moves object 1, point 1 moves object 2, and so on. If both inputs give the same object, the POP wins.</p>
+  <figure>
+    <div class="shot"><img src="media/link-send-pop.jpg" alt="A Circle POP with four points, a Transform POP and a Noise POP wired into the right input of OrbitLink_Out" width="1200" height="362" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>FIG. 16.3 · Sending from a POP: four points move objects 1 to 4.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>Who moves the object</h2>
+  <p>While positions arrive, the object follows them; its MOTION buttons and position are locked in the editor. About 1.5 s after the stream stops, it goes back to its own motion. Received positions are not saved in the set. <strong>ORBIT LINK: ON</strong> under MOTION turns reception off for the object.</p>
+  <div class="note"><b>One owner per value</b>A project can read from Orbit Score and send to it at the same time, but a position has one owner. Do not wire OrbitLink_In's position for an object back into OrbitLink_Out for the same object; Out notices and does not send it (<em>loop: not sent</em>).</div>
+
+  <h2><span class="n">06</span>Other software</h2>
+  <p>Orbit Link is plain OSC, so Max, Unity, Unreal, Resolume and others can listen directly. Orbit Score sends to port 9010 and receives on 9011. On the <strong>LOG</strong> tab, <strong>OSC OUT</strong> sets the host, the port and the rate. A few of the messages:</p>
+  <table>
+    <thead><tr><th>Address</th><th>Arguments</th></tr></thead>
+    <tbody>
+      <tr><td>/orbit/n/pos</td><td>x y z of object n</td></tr>
+      <tr><td>/orbit/n/level · color</td><td>0–1 · r g b</td></tr>
+      <tr><td>/orbit/scene</td><td>The active scene</td></tr>
+      <tr><td>/orbit/transport</td><td>Playing, tempo, bar, beat</td></tr>
+      <tr><td>/orbit/set/n/pos</td><td>Received: moves object n; send at least every 0.5 s</td></tr>
+    </tbody>
+  </table>
+  <p>The full list is in the <a href="../orbitscore-wiki/">wiki</a>. The example project <em>test Audiovisual.toe</em> opens on a START HERE panel that wires all of this for you.</p>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap">
+    <li>OrbitLink_In.tox → points_pop → instancing.</li>
+    <li>Read objects_chop channels by name.</li>
+    <li>OrbitLink_Out.tox: o1_x o1_y o1_z into the left input, or a POP into the right.</li>
+    <li>Other software: OSC, port 9010 out and 9011 in.</li>
+  </ol>
+  <div class="next"><a href="#15-morph"><span class="k">PREVIOUS · 15</span><span class="t">← Morph pad</span></a><a href="#01-what-it-is"><span class="k">BACK TO THE START · 01</span><span class="t">What Orbit Score is →</span></a></div>
+</article>
+
 </main>
 <main data-lang="ko" lang="ko" hidden>
 <section class="col" data-route="">
@@ -715,8 +1269,562 @@ main[lang="ko"]{word-break:keep-all}
     <li>RATE로 속도, SIZE로 범위 조절</li>
     <li>AZ · EL · DIST로 중심 이동</li>
   </ol>
-  <div class="next"><a href="#04-position"><span class="k">이전 · 04</span><span class="t">← 위치</span></a><span><span class="k">다음 예정 · 06</span><span class="t">PATH 그리기</span></span></div>
+  <div class="next"><a href="#04-position"><span class="k">이전 · 04</span><span class="t">← 위치</span></a><a href="#06-path"><span class="k">다음 · 06</span><span class="t">PATH 그리기 →</span></a></div>
 </article>
+
+<!-- 06 -->
+<article class="col" data-route="06-path" hidden>
+  <p class="cap">06 <span class="d">·</span> 오브젝트</p>
+  <h1>PATH 그리기</h1>
+  <p class="lede">패턴은 같은 모양을 되풀이합니다. 경로는 직접 그린 대로 갑니다. 캔버스에 점을 찍어 길을 만들면, 오브젝트가 곡에 맞춰 그 길을 따라 움직입니다.</p>
+  <figure>
+    <div class="shot" style="max-width:440px"><img src="media/c-path.jpg" alt="오브젝트 에디터 캔버스에 그린 닫힌 노란 경로" width="599" height="586" loading="lazy"></div>
+    <figcaption>그림 6.1 · 2 Alienate에 그린 경로. 오브젝트 색으로 보입니다.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>PATH로 바꾸기</h2>
+  <p><strong>OBJECT EDITOR</strong>에서 오브젝트를 고르고 MOTION의 <strong>PATH</strong>를 누릅니다. 그 아래 설정이 경로용으로 바뀝니다. 경로는 Live 재생에 맞춰 움직입니다. 곡이 재생될 때만 움직이고, 곡이 같은 마디에 오면 오브젝트도 늘 같은 자리에 있습니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-path.jpg" alt="PATH를 켠 오브젝트 에디터. PATH 버튼과 경로 설정을 표시" width="2000" height="1125" loading="lazy"><i class="ring" style="left:63.2%;top:26.6%;width:6.6%;height:3.8%"></i><i class="ring" style="left:47.2%;top:33.4%;width:22.5%;height:20%"></i></div>
+    <figcaption>그림 6.2 · MOTION의 PATH와 그 아래 경로 설정.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>점 찍기</h2>
+  <p><strong>EDIT PATH</strong>를 누르면 경로의 점을 편집할 수 있고, 버튼 이름이 <strong>SAVE PATH</strong>로 바뀝니다.</p>
+  <table>
+    <thead><tr><th>이렇게 하면</th><th>이렇게 됩니다</th></tr></thead>
+    <tbody>
+      <tr><td>빈 캔버스 클릭</td><td>경로 끝에 점 추가</td></tr>
+      <tr><td>선 위 클릭</td><td>그 자리, 양옆 점 사이에 점 추가</td></tr>
+      <tr><td>점 드래그</td><td>점 옮기기</td></tr>
+      <tr><td>점 오른쪽 클릭</td><td>점 지우기</td></tr>
+      <tr><td>CURVE / CORNER</td><td>부드러운 점(●) 또는 꺾인 모서리(■)</td></tr>
+      <tr><td>CLEAR PATH</td><td>경로를 비우고 처음부터</td></tr>
+    </tbody>
+  </table>
+  <p>점을 바꾸면 바로 Live에 들어갑니다. 곡을 틀어 놓고 고치면서 바로 들어 볼 수 있습니다.</p>
+
+  <h2><span class="n">03</span>길이와 끝 처리</h2>
+  <p><strong>PATH LENGTH</strong>는 경로를 한 번 지나가는 데 걸리는 마디 수로, 1~64마디입니다. 그 아래 버튼 세 개가 끝에 닿았을 때를 정합니다. <strong>LOOP</strong>는 첫 점부터 다시, <strong>PING-PONG</strong>은 되돌아오고, <strong>ONCE</strong>는 마지막 점에서 멈춥니다. <strong>CLOSED LOOP</strong>를 켜면 마지막 점이 첫 점과 이어지고, 다시 누르면 열린 경로가 됩니다.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-pathset.png" alt="경로 설정: PATH LENGTH 8 bars, LOOP, PING-PONG, ONCE, CLOSED LOOP, EDIT PATH" width="583" height="456" loading="lazy"><i class="ring" style="left:0.3%;top:51.4%;width:99.4%;height:12.4%"></i><i class="ring" style="left:0.3%;top:64.2%;width:99.4%;height:10%"></i><i class="ring" style="left:0.3%;top:88.3%;width:99.4%;height:11%"></i></div>
+    <figcaption>그림 6.3 · PATH LENGTH, 끝 처리, CLOSED LOOP, EDIT PATH.</figcaption>
+  </figure>
+
+  <h2><span class="n">04</span>저장</h2>
+  <p><strong>SAVE PATH</strong>를 누르면 편집이 닫히고, 프로젝트도 백업과 함께 저장됩니다. 패턴으로 바꿔도 경로는 오브젝트에 남아 있어서, 나중에 PATH로 돌아오면 그대로 다시 쓸 수 있습니다.</p>
+  <div class="note"><b>Live에서는</b>PATH일 때 Spatial Object에 Path Length, Path Mode, Closed가 보이고, Azimuth · Elevation · Distance 다이얼은 흐리게 바뀝니다. 위치는 경로가 정하기 때문입니다.</div>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>MOTION → PATH</li>
+    <li>EDIT PATH를 누르고 클릭으로 점 추가, 드래그로 이동, 오른쪽 클릭으로 삭제</li>
+    <li>PATH LENGTH(마디)와 LOOP · PING-PONG · ONCE</li>
+    <li>SAVE PATH로 저장</li>
+  </ol>
+  <div class="next"><a href="#05-motion"><span class="k">이전 · 05</span><span class="t">← 움직임 패턴</span></a><a href="#07-shape"><span class="k">다음 · 07</span><span class="t">모양과 회전 →</span></a></div>
+</article>
+
+<!-- 07 -->
+<article class="col" data-route="07-shape" hidden>
+  <p class="cap">07 <span class="d">·</span> 오브젝트</p>
+  <h1>모양과 회전</h1>
+  <p class="lede">소리가 꼭 점일 필요는 없습니다. 오브젝트를 선, 상자, 평평한 면으로 만들 수 있고, 돌려 놓거나 스스로 돌게 할 수도 있습니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="상자, 선, 면, 점이 보이는 3D 뷰" width="2000" height="1125" loading="lazy"></div>
+    <figcaption>그림 7.1 · 상자(1 Pad), 선(2 Alienate), 면(3 Drony), 점(4-505 Core Kit).</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>모양 고르기</h2>
+  <p><strong>OBJECT EDITOR</strong>에서 오브젝트를 고릅니다. MOTION 아래에 <strong>SHAPE</strong>가 있고, <strong>Type</strong>에서 네 가지 모양을 고릅니다.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-shape.png" alt="SHAPE 영역: Type LINE, Facing CENTER, LENGTH, RX RY RZ, 회전 메뉴, RANGE, RATE" width="583" height="339" loading="lazy"><i class="ring" style="left:18.3%;top:18%;width:30.5%;height:14.6%"></i><i class="ring" style="left:73.2%;top:18%;width:26.4%;height:14.6%"></i></div>
+    <figcaption>그림 7.2 · LINE을 고른 SHAPE. 맨 위에 Type과 Facing.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Type</th><th>들리는 소리</th></tr></thead>
+    <tbody>
+      <tr><td>POINT</td><td>한 지점에서 나는 소리. 구로 그려지는 건 점뿐입니다</td></tr>
+      <tr><td>LINE</td><td>오브젝트를 지나는 선을 따라 퍼진 소리</td></tr>
+      <tr><td>BOX</td><td>상자 안을 채운 소리</td></tr>
+      <tr><td>PLANE</td><td>평평한 면에 퍼진 소리</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">02</span>크기 정하기</h2>
+  <p>선은 <strong>LENGTH</strong>로 길이를 정합니다. 상자는 <strong>X · Y · Z</strong>(오른쪽, 위, 뒤) 방향의 크기를 정하고, 면은 X와 Z를 씁니다. Live의 Spatial Object에서는 같은 값이 Length, Box Y(높이), Box Z(깊이)로 보입니다.</p>
+
+  <h2><span class="n">03</span>Facing</h2>
+  <p><strong>CENTER</strong>는 오브젝트가 움직여도 모양이 늘 청취자 쪽을 향하게 합니다. <strong>FIXED</strong>는 어디로 가든 각도를 그대로 둡니다.</p>
+
+  <h2><span class="n">04</span>돌리기</h2>
+  <p><strong>RX · RY · RZ</strong>는 각각 오른쪽, 위, 앞뒤 축을 중심으로 모양을 돌립니다. RX는 모양을 자기 길이 방향으로 굴리는 회전이라, 상자나 면에서는 보이지만 선에서는 티가 나지 않습니다.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-shape.png" alt="RX RY RZ와 그 아래 회전 메뉴, RANGE, RATE" width="583" height="339" loading="lazy"><i class="ring" style="left:0.2%;top:51.6%;width:99.6%;height:14%"></i><i class="ring" style="left:0.2%;top:68.4%;width:99.6%;height:31%"></i></div>
+    <figcaption>그림 7.3 · RX · RY · RZ와 그 아래 자동 회전.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>저절로 돌게 하기</h2>
+  <p>각도마다 아래에 메뉴가 있습니다. <strong>FIXED</strong>는 그대로 두고, <strong>RANDOM</strong>은 천천히 떠돌고, <strong>SPIN</strong>은 계속 돌고, <strong>LFO</strong>는 왔다 갔다 흔들립니다. <strong>RANGE</strong>는 도는 폭, <strong>RATE</strong>는 빠르기입니다. 위 그림에서는 RY가 떠돌고 RZ가 돌고 있습니다.</p>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>OBJECT EDITOR → SHAPE → Type에서 POINT, LINE, BOX, PLANE</li>
+    <li>선은 LENGTH, 상자는 X · Y · Z로 크기</li>
+    <li>CENTER는 청취자를 향하고, FIXED는 각도 고정</li>
+    <li>RX · RY · RZ로 돌리고, FIXED · RANDOM · SPIN · LFO와 RANGE, RATE로 계속 돌게</li>
+  </ol>
+  <div class="next"><a href="#06-path"><span class="k">이전 · 06</span><span class="t">← PATH 그리기</span></a><a href="#08-modulators"><span class="k">다음 · 08</span><span class="t">모듈레이터 →</span></a></div>
+</article>
+
+<!-- 08 -->
+<article class="col" data-route="08-modulators" hidden>
+  <p class="cap">08 <span class="d">·</span> 오브젝트</p>
+  <h1>모듈레이터</h1>
+  <p class="lede">모듈레이터는 슬라이더에 붙는 작은 LFO입니다. 상자의 폭이나 각도 같은 설정에 파형을 떨어뜨리면, 그 값이 스스로 오르내립니다.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-shapebox.png" alt="상자의 SHAPE 영역. X와 Y에 모듈레이터가 붙어 있어 슬라이더 안에 파형 버튼과 움직이는 범위가 보임" width="589" height="336" loading="lazy"><i class="ring" style="left:0.2%;top:35%;width:65.6%;height:16.4%"></i></div>
+    <figcaption>그림 8.1 · 모듈레이터가 붙은 상자의 X와 Y. 파형 버튼과 값이 움직이는 범위가 보입니다.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>파형 꺼내기</h2>
+  <p><strong>OBJECT EDITOR</strong>에서 오브젝트를 고르고, 설정 칸 오른쪽 위의 <strong>MODULATORS</strong>를 누릅니다. 파형 팔레트가 열립니다. <strong>SINE</strong>, <strong>TRIANGLE</strong>, <strong>RAMP UP</strong>, <strong>RAMP DOWN</strong>, <strong>SQUARE</strong>, <strong>RANDOM</strong> 여섯 가지입니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="MODULATORS 버튼을 표시한 오브젝트 에디터" width="2000" height="1125" loading="lazy"><i class="ring" style="left:62.2%;top:6.6%;width:7.2%;height:3.8%"></i></div>
+    <figcaption>그림 8.2 · 위치 표시 위의 MODULATORS.</figcaption>
+  </figure>
+  <figure>
+    <div class="todo">캡처 추가 예정 · 여섯 파형이 보이는 MODULATORS 팔레트</div>
+    <figcaption>그림 8.3 · 파형 팔레트.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>슬라이더에 떨어뜨리기</h2>
+  <p>파형을 끌어다 설정 칸의 슬라이더에 놓습니다. 파형을 먼저 누르고 슬라이더를 눌러도 됩니다. 새 모듈레이터는 슬라이더의 4분의 1 폭을 0.5 Hz로 오갑니다. 슬라이더 안에 작은 파형 버튼이 생기고, 움직이는 범위가 띠로 표시되며, 값 표시가 따라 움직입니다.</p>
+
+  <h2><span class="n">03</span>움직임 다듬기</h2>
+  <p>슬라이더 안의 파형 버튼을 누르면 그 설정의 <strong>MODULATOR</strong> 창이 열립니다. 여기서 파형, 빠르기(Hz), 흔들리는 폭(±), 가운데를 옮기는 오프셋, 위상(°)을 바꿉니다. 마지막 슬라이더는 SQUARE일 때 <strong>WIDTH</strong>(파형이 높은 구간), RANDOM일 때 <strong>SMOOTH</strong>(뚝뚝 끊기는 값부터 부드러운 흐름까지)입니다. <strong>DEFAULT</strong>는 처음 값으로 돌리고, <strong>REMOVE</strong>는 모듈레이터를 뗍니다. 파형 버튼을 오른쪽 클릭해도 떨어집니다.</p>
+
+  <h2><span class="n">04</span>어디서 돌아가나</h2>
+  <p>모듈레이터는 Live 안에서 돌아가고 오브젝트와 함께 Live 세트에 저장됩니다. TouchDesigner가 없어도 계속 움직입니다. 오브젝트를 여러 개 고른 상태에서 파형을 놓으면 모두에 붙습니다.</p>
+  <div class="note"><b>위치</b>위치에 붙인 모듈레이터는 만들 때의 좌표를 그대로 씁니다. AED에서 만들면 방위각, 고도, 거리를, XYZ에서 만들면 X, Y, Z를 움직입니다. 다른 표시 방식에서 만든 모듈레이터가 있으면 위치 슬라이더가 잠기고, 누르면 그쪽 표시로 바뀌면서 그 모듈레이터가 열립니다.</div>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>OBJECT EDITOR → MODULATORS</li>
+    <li>파형을 슬라이더에 끌어다 놓기</li>
+    <li>파형 버튼을 눌러 빠르기, 폭, 오프셋, 위상 조절</li>
+    <li>REMOVE나 파형 버튼 오른쪽 클릭으로 떼기</li>
+  </ol>
+  <div class="next"><a href="#07-shape"><span class="k">이전 · 07</span><span class="t">← 모양과 회전</span></a><a href="#09-speakers"><span class="k">다음 · 09</span><span class="t">스피커 →</span></a></div>
+</article>
+
+<!-- 09 -->
+<article class="col" data-route="09-speakers" hidden>
+  <p class="cap">09 <span class="d">·</span> 공간</p>
+  <h1>스피커</h1>
+  <p class="lede">지금까지는 모두 헤드폰으로 들었습니다. 같은 Live 세트를 스피커로도 틀 수 있습니다. 배치를 고르고, 출력을 만들고, 스피커를 하나씩 확인합니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-speakerout.jpg" alt="SPEAKERS 탭: SPEAKER LAYOUT, SET UP OUTPUTS가 있는 OUTPUTS, 출력 맵, TEST, 상태 줄, DISTANCE" width="380" height="356" loading="lazy"></div>
+    <figcaption>그림 9.1 · SPEAKERS 탭.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>오디오 인터페이스</h2>
+  <p>스피커마다 출력이 하나씩 필요합니다. macOS에서는 Audio MIDI 설정에서 인터페이스를 멀티채널 모드, 48 kHz로 맞추고, Windows에서는 인터페이스의 ASIO 드라이버를 씁니다. Live의 Settings → Audio에서 인터페이스를 고른 다음, <strong>Output Config</strong>에서 스피커에 쓰는 출력 쌍을 모두 켭니다.</p>
+
+  <h2><span class="n">02</span>Spatial Renderer 넣기</h2>
+  <p>스피커로 들으려면 디바이스가 하나 더 필요합니다. 빈 오디오 트랙을 만들어 이름을 <strong>ORBIT RENDER</strong>로 바꾸고, 출력을 Main으로 둔 채 <strong>Spatial Renderer</strong>를 넣습니다. 오브젝트 최대 16개를 받아 스피커 최대 64개로 내보내며, 오브젝트 트랙의 라우팅도 알아서 잡습니다.</p>
+
+  <h2><span class="n">03</span>배치 고르기</h2>
+  <p><strong>SPEAKERS</strong> 탭의 <strong>SPEAKER LAYOUT</strong>에서 배치를 고릅니다. Stereo, Quad, 5.1, 7.1, 5.1.4, 7.1.4, 9.1.6, Hexagon 6, Octagon 8, Ring 16, Cube 8, Dome 25, WFS line 32, WFS rectangle 64, Custom이 있습니다. 3D 뷰 오른쪽 위에 지금 배치와 채널 수, 패닝 방식이 표시됩니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="오른쪽 위 배치 표시를 표시한 3D 뷰" width="2000" height="1125" loading="lazy"><i class="ring" style="left:56.8%;top:6.6%;width:13.8%;height:3.4%"></i></div>
+    <figcaption>그림 9.2 · 뷰 오른쪽 위의 배치 · 채널 수 · 패닝 방식.</figcaption>
+  </figure>
+  <p>공간에 맞춘 배치가 필요하면 <strong>Custom</strong>을 고르고 <strong>EDIT TABLE</strong>을 누릅니다. 한 줄에 스피커 하나씩 이름, 방위각, 고도, 거리, LFE를 적고, 최대 64개까지 넣을 수 있습니다. <strong>MIRROR L ↔ R</strong>을 누르면 가운데에서 벗어난 스피커마다 반대편 스피커가 추가됩니다.</p>
+
+  <h2><span class="n">04</span>SET UP OUTPUTS</h2>
+  <p><strong>SET UP OUTPUTS</strong>를 누르면 Live에 OUT 1/2, OUT 3/4 … 트랙이 생기고 인터페이스로 연결됩니다. 배치를 바꿀 때마다 다시 눌러 주세요. 모두 연결되면 상태 줄에 ✓ renderer → OUT tracks → Live outputs가 뜨고, 그렇지 않으면 무엇이 빠졌는지 알려 줍니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-speakerout.jpg" alt="SPEAKERS 탭의 SET UP OUTPUTS와 상태 줄" width="380" height="356" loading="lazy"><i class="ring" style="left:2%;top:38%;width:96%;height:9%"></i><i class="ring" style="left:2%;top:71.5%;width:96%;height:7.6%"></i></div>
+    <figcaption>그림 9.3 · SET UP OUTPUTS와 TEST 아래 상태 줄.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>스피커로 전환</h2>
+  <p><strong>LIVE</strong> 탭의 <strong>MONITOR</strong>를 <strong>SPEAKERS</strong>로 바꿉니다. Spatial Master의 Mode를 SPEAKERS로 바꿔도 됩니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-live.jpg" alt="MONITOR 버튼을 표시한 LIVE 탭" width="724" height="670" loading="lazy"><i class="ring" style="left:1%;top:19.4%;width:98%;height:8.8%"></i></div>
+    <figcaption>그림 9.4 · MONITOR: OFF, BINAURAL (HP), SPEAKERS.</figcaption>
+  </figure>
+  <div class="note"><b>참고</b>스피커 모드에서는 Spatial Object가 없는 트랙의 소리가 나지 않습니다.</div>
+
+  <h2><span class="n">06</span>스피커 하나씩 확인</h2>
+  <p><strong>TEST</strong>를 켜면 스피커 하나에서만 핑크 노이즈가 나고 나머지는 조용해지며, 3D 뷰에 그 스피커 번호가 뜹니다. <strong>&lt;</strong>, <strong>&gt;</strong>로 하나씩 넘기고, <strong>AUTO</strong>를 켜면 저절로 넘어갑니다. <strong>−</strong>, <strong>+</strong>로 테스트 음량을 −60~0 dB 사이에서 정합니다(처음 값 −18). 엉뚱한 스피커에서 소리가 나면 <strong>OUTPUT MAP</strong>에서 고칩니다. 스피커 순서대로 Live 출력 번호를 적는 칸으로, 3 4 1 2라고 적으면 두 쌍이 서로 바뀝니다.</p>
+
+  <h2><span class="n">07</span>거리와 패닝</h2>
+  <p><strong>SPEAKER DISTANCE</strong>는 청취자에서 스피커까지의 거리(m)입니다. 스피커마다 거리가 다르면 <strong>DIST COMP</strong>를 켜세요. 가까운 스피커를 늦추고 줄여서 모든 소리가 동시에 닿게 합니다. 패닝 방식은 <strong>SPACE</strong> 탭에 있습니다. 배치마다 알맞은 방식이 자동으로 정해지고, 다른 걸 고르면 그 배치에 기억됩니다.</p>
+  <table>
+    <thead><tr><th>방식</th><th>어울리는 곳</th></tr></thead>
+    <tbody>
+      <tr><td>VBAP</td><td>가장 가까운 스피커 두세 개로 방향을 만듭니다. 일반 서라운드 배치</td></tr>
+      <tr><td>DBAP</td><td>모든 스피커를 거리에 따라 섞습니다. 설치 작업, 관객이 움직이는 공간</td></tr>
+      <tr><td>AMBI</td><td>3차 앰비소닉. 링과 돔에서 고르게 감싸는 소리</td></tr>
+      <tr><td>WFS</td><td>스피커 어레이용 파면 합성. 소리를 어레이 안쪽에도 놓을 수 있습니다</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>스피커마다 출력 하나, Live Output Config에서 켜기</li>
+    <li>ORBIT RENDER 트랙에 Spatial Renderer</li>
+    <li>SPEAKERS 탭에서 배치 → SET UP OUTPUTS</li>
+    <li>MONITOR → SPEAKERS, TEST로 하나씩 확인</li>
+  </ol>
+  <div class="next"><a href="#08-modulators"><span class="k">이전 · 08</span><span class="t">← 모듈레이터</span></a><a href="#10-room"><span class="k">다음 · 10</span><span class="t">룸 →</span></a></div>
+</article>
+
+<!-- 10 -->
+<article class="col" data-route="10-room" hidden>
+  <p class="cap">10 <span class="d">·</span> 공간</p>
+  <h1>룸</h1>
+  <p class="lede">모든 오브젝트는 방 하나를 함께 씁니다. 방은 리버브와 벽에서 처음 돌아오는 반사음을 더해 주고, 헤드폰과 스피커 어느 쪽에서도 똑같이 들립니다. 각 오브젝트가 방 소리를 얼마나 받을지도 따로 정할 수 있습니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-space.jpg" alt="SPACE 탭: 패닝 방식, 프리셋·리버브·반사음·귀 높이가 있는 ROOM, 그 아래 거리감 설정" width="380" height="416" loading="lazy"><i class="ring" style="left:2%;top:27%;width:96%;height:32%"></i></div>
+    <figcaption>그림 10.1 · SPACE 탭. 가운데가 ROOM입니다.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>프리셋에서 시작</h2>
+  <p><strong>SPACE</strong> 탭 ROOM의 <strong>Preset</strong>에서 OFF, STUDIO, ROOM, HALL, CATHEDRAL 중 하나를 고릅니다. 값을 하나라도 바꾸면 CUSTOM이 됩니다. <strong>SAVE PRESET</strong>으로 이름을 붙여 저장하면 목록에 추가되고, <strong>DELETE</strong>를 두 번 누르면 고른 방이 지워집니다.</p>
+
+  <h2><span class="n">02</span>리버브</h2>
+  <p><strong>Reverb</strong>에는 켜고 끄는 버튼, 0.3~10초의 길이, 양이 있습니다. 멀리 있는 오브젝트일수록 리버브는 많아지고 직접음은 줄어서, 거리가 눈뿐 아니라 귀로도 느껴집니다.</p>
+
+  <h2><span class="n">03</span>반사음</h2>
+  <p><strong>Reflections</strong>는 벽, 바닥, 천장에서 처음 돌아오는 소리로, 각각 제 방향에서 들립니다. 버튼과 레벨 옆의 <strong>WALLS</strong>는 방의 폭(1.5~40 m)으로, 이 값을 키우면 방 전체가 커집니다. <strong>DEPTH</strong>는 폭에 대한 앞뒤 길이의 비율, <strong>HEIGHT</strong>는 바닥에서 천장까지입니다.</p>
+
+  <h2><span class="n">04</span>귀 높이</h2>
+  <p><strong>Ear height</strong>는 바닥에서 청취자 귀까지의 높이입니다. 앉아 있으면 1.2 m, 서 있으면 1.6 m 정도로 둡니다.</p>
+
+  <h2><span class="n">05</span>오브젝트마다 받는 양</h2>
+  <p><strong>OBJECT EDITOR</strong>에서 오브젝트의 SOUND에 있는 <strong>ROOM</strong>을 0~200% 사이로 정합니다. 0이면 방 소리가 없고, 100%가 기본입니다. Live의 Spatial Object에서는 Room Send라는 이름입니다. 헤드폰으로 들을 때는 방 소리가 ORBIT RENDER 트랙으로 나옵니다.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-sound.png" alt="오브젝트의 SOUND 영역: SPREAD와 ROOM, 그 아래 AIR와 DOPPLER" width="583" height="170" loading="lazy"><i class="ring" style="left:50.4%;top:38%;width:49.4%;height:26%"></i></div>
+    <figcaption>그림 10.2 · 오브젝트 SOUND 설정의 ROOM.</figcaption>
+  </figure>
+
+  <h2><span class="n">06</span>방을 눈으로 보기</h2>
+  <p>VIEW 탭에서 <strong>ROOM</strong>을 켜면 3D 뷰에 방이 상자로 그려집니다. 리버브는 오브젝트마다 둥근 파동으로 퍼지다가 벽에서 끊기고, 리버브가 길수록 천천히 퍼지며, 밝기는 오브젝트 음량을 따릅니다. Reflections를 켜면 벽마다 소리가 청취자 쪽으로 튕기는 자리에 점이 찍힙니다.</p>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>SPACE → ROOM → 프리셋 고르기</li>
+    <li>Reverb는 길이와 양, Reflections는 WALLS · DEPTH · HEIGHT</li>
+    <li>SAVE PRESET으로 내 방 저장</li>
+    <li>오브젝트의 ROOM(0~200%)으로 받는 양 조절</li>
+  </ol>
+  <div class="next"><a href="#09-speakers"><span class="k">이전 · 09</span><span class="t">← 스피커</span></a><a href="#11-distance"><span class="k">다음 · 11</span><span class="t">거리감 →</span></a></div>
+</article>
+
+<!-- 11 -->
+<article class="col" data-route="11-distance" hidden>
+  <p class="cap">11 <span class="d">·</span> 공간</p>
+  <h1>거리감</h1>
+  <p class="lede">멀리 있는 소리는 흐릿하고, 가까운 소리는 꽉 차고, 다가오는 소리는 음이 살짝 올라갑니다. SPACE 탭의 설정 네 가지가 모든 오브젝트에 이런 느낌을 주고, 오브젝트마다 따로 켜고 끄는 설정도 있습니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-space.jpg" alt="아래쪽 거리감 설정을 표시한 SPACE 탭" width="380" height="416" loading="lazy"><i class="ring" style="left:2%;top:63.6%;width:96%;height:30.6%"></i></div>
+    <figcaption>그림 11.1 · SPACE 탭의 Doppler, Air, Far thin, Near bass.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>모든 오브젝트에</h2>
+  <p>모두 목록에서 OFF, ×1, ×2, ×3 중에 고릅니다(Doppler는 ×8까지).</p>
+  <table>
+    <thead><tr><th>설정</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td>AIR</td><td>공기처럼, 멀어질수록 고음을 줄입니다</td></tr>
+      <tr><td>FAR THIN</td><td>스피커 링 근처와 그 너머에서 저음을 줄입니다</td></tr>
+      <tr><td>NEAR BASS</td><td>헤드폰: 오브젝트가 가까이 오면 가까운 쪽 귀가 더 크고 풍성해집니다</td></tr>
+      <tr><td>DOPPLER</td><td>DOPPLER를 켠 오브젝트의 거리가 바뀔 때 음높이를 바꿉니다. 값이 클수록 과장됩니다</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>참고</b>도플러는 거리가 바뀔 때만 생깁니다. 같은 거리에서 청취자 둘레를 도는 오브젝트에는 생기지 않습니다.</div>
+
+  <h2><span class="n">02</span>오브젝트 하나에</h2>
+  <p><strong>OBJECT EDITOR</strong>의 SOUND에 오브젝트별 설정이 있습니다. <strong>AIR</strong>로 이 오브젝트만 공기 효과를 끌 수 있고, <strong>DOPPLER</strong>로 음높이 변화를 켭니다. <strong>SPEED FX</strong>는 빨리 움직일수록 소리를 크고 밝게 하고, <strong>SPREAD</strong>(0~180°)는 스피커에서 점 대신 넓게 감싸는 소리로 만듭니다.</p>
+  <figure>
+    <div class="shot small" style="max-width:314px"><img src="media/c-sound.png" alt="SOUND 영역: SPREAD, ROOM, AIR, DOPPLER" width="583" height="170" loading="lazy"><i class="ring" style="left:0.2%;top:38%;width:49.6%;height:26%"></i><i class="ring" style="left:0.2%;top:69%;width:99.6%;height:29%"></i></div>
+    <figcaption>그림 11.2 · SPREAD와 오브젝트별 AIR, DOPPLER 버튼.</figcaption>
+  </figure>
+
+  <h2><span class="n">03</span>헤드폰</h2>
+  <p>헤드폰에서는 실제로 측정한 머리 모형(KEMAR)의 데이터로 좌우, 앞뒤, 위아래를 구분해 들려줍니다. 3D 뷰에서 청취자의 귀는 왼쪽이 파랑, 오른쪽이 빨강입니다.</p>
+
+  <h2><span class="n">04</span>속도를 눈으로 보기</h2>
+  <p>VIEW 탭의 <strong>TRAIL</strong>을 켜면 도플러를 켠 오브젝트 뒤로 점이 남았다가 사라집니다. 점 사이가 넓을수록 빨리 움직이는 것입니다.</p>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>SPACE에서 AIR, FAR THIN, NEAR BASS, DOPPLER를 전체에</li>
+    <li>오브젝트마다 AIR, DOPPLER, SPEED FX, SPREAD</li>
+    <li>도플러는 거리가 바뀌어야 생김</li>
+    <li>VIEW → TRAIL로 속도 보기</li>
+  </ol>
+  <div class="next"><a href="#10-room"><span class="k">이전 · 10</span><span class="t">← 룸</span></a><a href="#12-groups"><span class="k">다음 · 12</span><span class="t">그룹 →</span></a></div>
+</article>
+
+<!-- 12 -->
+<article class="col" data-route="12-groups" hidden>
+  <p class="cap">12 <span class="d">·</span> 곡 구성</p>
+  <h1>그룹</h1>
+  <p class="lede">그룹은 여러 오브젝트를 한 대형으로 묶습니다. 대형 전체를 옮기고, 돌리고, 키울 수 있고, 각 오브젝트가 제 움직임을 유지한 채로 그룹 전체에 움직임을 줄 수도 있습니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-group.jpg" alt="Group 1을 연 오브젝트 에디터: 멤버 두 개가 선택되고, 오른쪽에 그룹 패널, 그룹 궤적이 점선 원으로 보임" width="1280" height="718" loading="lazy"></div>
+    <figcaption>그림 12.1 · 멤버 둘이 선택된 그룹과 오른쪽 그룹 패널.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>그룹 만들기</h2>
+  <p><strong>OBJECT EDITOR</strong>의 목록에서 <kbd>Shift</kbd>를 누른 채 오브젝트를 여러 개 고르고 <strong>+ GROUP</strong>을 누릅니다. 목록은 레이어 목록처럼 동작합니다. 그룹이 맨 위에 있고 멤버가 그 아래에 들여 쓰여 있으며, 그룹에 들지 않은 오브젝트는 그다음에 나옵니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="+ GROUP과 멤버 둘이 있는 Group 1을 표시한 오브젝트 목록" width="2000" height="1125" loading="lazy"><i class="ring" style="left:13%;top:6.6%;width:4.4%;height:3.6%"></i><i class="ring" style="left:1%;top:11.4%;width:17%;height:8.8%"></i></div>
+    <figcaption>그림 12.2 · + GROUP, 그리고 1 Pad와 3 Drony를 담은 Group 1 (2 objects).</figcaption>
+  </figure>
+  <p>오브젝트 설정의 <strong>GROUP → Member of</strong>로도 고른 오브젝트를 그룹에 넣거나, 빼거나(None), 새 그룹을 만들 수 있습니다.</p>
+
+  <h2><span class="n">02</span>그룹 열기</h2>
+  <p>그룹 줄을 누르면 멤버가 모두 선택되고 오른쪽에 그룹 패널이 열립니다. 한 번 더 누르면 그룹이 접히거나 다시 펼쳐집니다.</p>
+
+  <h2><span class="n">03</span>대형 배치</h2>
+  <p><strong>POSITION</strong>, <strong>ROTATE</strong>, <strong>SCALE</strong>로 대형 전체를 한꺼번에 옮기고, 돌리고, 키웁니다(X 오른쪽, Y 위, Z 뒤). 멤버를 그 자리에 놓는 것이지 움직임은 아닙니다.</p>
+
+  <h2><span class="n">04</span>그룹에 움직임 주기</h2>
+  <p><strong>MOTION</strong>은 오브젝트와 같습니다. STATIC이나 목록의 패턴(CIRCLE, FIG 8, PING, SPIRAL, RANDOM)을 고르고 RATE와 SIZE를 정합니다. 대형 전체가 그 모양을 따라 이동하고, 멤버는 그 위에서 각자의 움직임을 이어 갑니다. 그룹을 선택하면 그룹의 궤적이 점선으로 그려집니다. 그룹에는 PATH와 CHAOS가 없습니다.</p>
+  <p>그룹의 움직임은 Live 안에서 돌아가고, 멤버와 함께 Live 세트에 저장됩니다.</p>
+
+  <h2><span class="n">05</span>되돌리기와 삭제</h2>
+  <p><strong>RESET</strong>은 위치, 회전, 크기를 처음대로 돌립니다. <strong>DELETE GROUP</strong>은 그룹만 지우고 오브젝트는 그대로 둡니다.</p>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>Shift로 여러 개 고르고 + GROUP</li>
+    <li>그룹 줄을 눌러 그룹 패널 열기</li>
+    <li>POSITION · ROTATE · SCALE로 대형 배치</li>
+    <li>MOTION으로 그룹 전체가 따라갈 패턴</li>
+  </ol>
+  <div class="next"><a href="#11-distance"><span class="k">이전 · 11</span><span class="t">← 거리감</span></a><a href="#13-scenes"><span class="k">다음 · 13</span><span class="t">씬 →</span></a></div>
+</article>
+
+<!-- 13 -->
+<article class="col" data-route="13-scenes" hidden>
+  <p class="cap">13 <span class="d">·</span> 곡 구성</p>
+  <h1>씬</h1>
+  <p class="lede">씬은 모든 오브젝트의 위치와 움직임을 저장합니다. 씬을 불러오면 오브젝트가 다 함께 그 자리로 미끄러져 갑니다. 씬마다 Live의 로케이터가 하나씩 연결되고, 씬은 Live 세트에 저장됩니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-scenes.png" alt="SCENES 영역: All scenes, Quantize, Others, Adjust, Intro와 Verse 줄, + NEW SCENE, EDITING" width="751" height="539" loading="lazy"></div>
+    <figcaption>그림 13.1 · Intro와 Verse, 씬 두 개.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>어디에 있나</h2>
+  <p>사이드바의 <strong>SCENES</strong> 탭을 엽니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-scenes.jpg" alt="SCENES 탭과 씬 목록을 표시한 화면" width="2000" height="1125" loading="lazy"><i class="ring" style="left:89.2%;top:14%;width:5%;height:3.8%"></i><i class="ring" style="left:71.6%;top:18.4%;width:28%;height:38%"></i></div>
+    <figcaption>그림 13.2 · SCENES 탭.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>씬 만들기</h2>
+  <p>오브젝트를 배치하고 움직임을 정한 뒤 <strong>+ NEW SCENE</strong>을 누릅니다. 지금 보이는 상태로 씬이 생기고, Live의 재생 위치에 같은 이름의 로케이터가 생깁니다. 씬 이름을 눌러 바꾸면 로케이터 이름도 함께 바뀝니다.</p>
+
+  <h2><span class="n">03</span>씬 고치기</h2>
+  <p>씬 줄마다 오브젝트 수만큼 점이 있습니다. 채워진 점은 그 오브젝트가 씬에 들어 있다는 뜻이고, 누르면 빼거나 다시 넣을 수 있습니다(…를 누르면 이름과 함께 보입니다). <strong>UPDATE</strong>는 지금 상태를 씬에 저장하고, 점을 바꾼 것도 이때 적용됩니다. <strong>×</strong>는 한 번 확인한 뒤 씬을 지웁니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-scenes.png" alt="점, 커브 아이콘, UPDATE, ×가 있는 씬 줄" width="751" height="539" loading="lazy"><i class="ring" style="left:0.3%;top:32.4%;width:99.2%;height:20.4%"></i><i class="ring" style="left:3.4%;top:56.4%;width:20%;height:8.4%"></i></div>
+    <figcaption>그림 13.3 · 씬 줄: 점, 커브 아이콘, UPDATE, ×.</figcaption>
+  </figure>
+
+  <h2><span class="n">04</span>씬 불러오기</h2>
+  <table>
+    <thead><tr><th>어디서</th><th>어떻게</th></tr></thead>
+    <tbody>
+      <tr><td>타임라인</td><td>씬 이름 옆의 ▶ (14편)</td></tr>
+      <tr><td>Live에서 직접, 또는 오토메이션</td><td>Spatial Master의 Scene 다이얼(번호)</td></tr>
+      <tr><td>세션 클립</td><td>이름이 @로 시작하는 클립, 예: @Verse</td></tr>
+      <tr><td>곡 자체</td><td>AUTO SCENE: 로케이터마다 그 씬 (14편)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Quantize</strong>(Off · Beat · Bar)를 켜면, Live가 재생 중일 때 다음 박이나 마디까지 기다렸다가 씬을 불러옵니다. 로케이터와 @ 클립은 원래 박자에 맞습니다.</p>
+
+  <h2><span class="n">05</span>씬 사이의 전환</h2>
+  <p><strong>All scenes</strong>는 새 씬에 주는 기본 전환입니다(지금은 2박, Smooth). 씬 하나만 바꾸려면 그 줄의 커브 아이콘을 눌러 전환 창을 엽니다.</p>
+  <figure>
+    <div class="shot mid" style="max-width:432px"><img src="media/ui-transition.jpg" alt="Intro의 전환 창: FADE, CURVE, 그래프, AMOUNT와 PEAK, PATH, STAGGER" width="430" height="306" loading="lazy"></div>
+    <figcaption>그림 13.4 · 전환 창.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>설정</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td>FADE</td><td>길이: Cut 또는 1~16박</td></tr>
+      <tr><td>CURVE</td><td>Linear, Smooth, Ease in, Ease out, Overshoot. 그래프에 그리면 Custom</td></tr>
+      <tr><td>AMOUNT · PEAK</td><td>커브의 세기와 가장 높은 지점</td></tr>
+      <tr><td>PATH</td><td>Around(청취자 둘레로) 또는 Through(방을 가로질러 직선으로)</td></tr>
+      <tr><td>STAGGER</td><td>오브젝트가 ¼~2박 간격으로 차례로 출발</td></tr>
+      <tr><td>SAVE</td><td>저장하기 전까지는 임시로 남습니다</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">06</span>Others와 Adjust</h2>
+  <p><strong>Others</strong>는 불러온 씬에 들어 있지 않은 오브젝트를 어떻게 할지 정합니다(지금은 Fade + hide). <strong>Adjust</strong>는 지금 배치를 바탕으로 변형을 만듭니다. 왼쪽·오른쪽으로 돌리기, 좌우 뒤집기, 가까이, 멀리, 위로, 아래로가 있습니다.</p>
+
+  <h2><span class="n">07</span>편집과 씬</h2>
+  <p>같은 탭의 <strong>EDITING</strong>은 지금 고치는 내용이 어디에 들어가는지 알려 줍니다. <strong>Scene</strong>에는 지금 씬 이름이 뜨고, 오브젝트가 씬과 달라지면 EDITED가 붙습니다. <strong>Edits</strong>는 씬이 없을 때 ALL SCENES, 있을 때는 THIS SCENE이나 NOT SAVED로 바뀝니다. <strong>UPDATE SCENE</strong>은 고친 내용을 씬에 저장하고 <strong>REVERT</strong>는 씬 상태로 되돌립니다. 고른 오브젝트가 씬마다 바뀌게 할지(CHANGES WITH SCENE), 모든 씬에서 같게 둘지(SAME IN ALL SCENES)도 정할 수 있고, COPY TO ALL SCENES로 모든 씬에 복사할 수도 있습니다.</p>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>SCENES 탭 → + NEW SCENE</li>
+    <li>UPDATE로 저장, 점으로 들어갈 오브젝트 선택</li>
+    <li>타임라인, Scene 다이얼, @ 클립, AUTO SCENE으로 불러오기</li>
+    <li>커브 아이콘으로 전환 다듬기</li>
+  </ol>
+  <div class="next"><a href="#12-groups"><span class="k">이전 · 12</span><span class="t">← 그룹</span></a><a href="#14-timeline"><span class="k">다음 · 14</span><span class="t">타임라인과 AUTO SCENE →</span></a></div>
+</article>
+
+<!-- 14 -->
+<article class="col" data-route="14-timeline" hidden>
+  <p class="cap">14 <span class="d">·</span> 곡 구성</p>
+  <h1>타임라인과 AUTO SCENE</h1>
+  <p class="lede">뷰 아래의 막대는 Live의 어레인지먼트를 따라갑니다. 씬이 어디서 시작하는지, 곡이 지금 어디인지 보여 주고, AUTO SCENE을 켜면 곡에 맞춰 씬을 알아서 바꿉니다.</p>
+  <figure>
+    <div class="shot"><img src="media/c-timeline.png" alt="타임라인 막대: Intro와 Verse 로케이터, 마디 칸, 주황색 재생 헤드, 9.1, AUTO SCENE, 재생 버튼" width="1855" height="231" loading="lazy"></div>
+    <figcaption>그림 14.1 · 재생 헤드가 9마디에 있는 타임라인.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>읽는 법</h2>
+  <p>그룹과 오브젝트마다 줄이 하나씩 있고, Live 어레인지먼트의 그 트랙을 한 마디에 한 칸씩 보여 줍니다. 진한 칸은 지금 씬의 구간, 옅은 칸은 나머지, 회색은 클립이 없는 곳입니다. 트랙이 많으면 줄이 하나로 합쳐집니다. 주황색 선이 재생 헤드이고, 아무 데나 누르면 그리로 옮겨집니다. 막대 위의 작은 탭을 누르면 접힙니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-scenes.jpg" alt="아래쪽 타임라인을 표시한 화면" width="2000" height="1125" loading="lazy"><i class="ring" style="left:0.3%;top:84.6%;width:70.6%;height:15%"></i></div>
+    <figcaption>그림 14.2 · 뷰 아래의 타임라인.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>로케이터</h2>
+  <p>씬마다 로케이터가 하나씩 있고, <strong>▶ 이름</strong>으로 표시됩니다. ▶를 누르면 씬을 불러오면서 그 위치로 가고, <strong>×</strong>는 한 번 확인한 뒤 로케이터를 지웁니다. <strong>⚑+</strong>는 재생 헤드 위치에 로케이터를 추가합니다. <strong>9.1</strong>은 재생 위치(마디.박)이고, <strong>|◀</strong>는 처음으로, <strong>▶</strong>는 Live 재생과 정지입니다.</p>
+  <figure>
+    <div class="shot"><img src="media/c-timeline.png" alt="로케이터 Intro와 Verse, AUTO SCENE과 재생 버튼을 표시" width="1855" height="231" loading="lazy"><i class="ring" style="left:2.2%;top:6%;width:20.2%;height:20%"></i><i class="ring" style="left:75.8%;top:7%;width:21.6%;height:20%"></i></div>
+    <figcaption>그림 14.3 · 왼쪽에 로케이터, 오른쪽에 AUTO SCENE, ⚑+, |◀, ▶.</figcaption>
+  </figure>
+
+  <h2><span class="n">03</span>AUTO SCENE</h2>
+  <p><strong>AUTO SCENE</strong>을 켜면 재생 헤드가 로케이터에 닿을 때마다 그 씬이 적용됩니다. 어레인지먼트가 곧 움직임의 악보가 되는 셈입니다. 로케이터를 한 번 놓아 두면 곡에 맞춰 공간이 바뀝니다.</p>
+  <p>SCENES 탭의 <strong>Quantize</strong>를 켜 두면 씬이 다음 박이나 마디까지 기다렸다가 바뀌고, 그동안 타임라인에 <em>next Verse at 5.1</em>처럼 다음 씬이 표시됩니다.</p>
+  <div class="note"><b>참고</b>모프 패드가 켜져 있으면 AUTO SCENE은 잠시 멈춥니다. AUTO SCENE을 누르면 모프 패드가 꺼집니다(15편).</div>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>오브젝트마다 줄 하나, 진한 칸이 지금 씬</li>
+    <li>▶ 이름으로 씬 불러오기, ⚑+로 로케이터 추가</li>
+    <li>AUTO SCENE을 켜면 로케이터마다 씬 전환</li>
+    <li>Quantize로 박이나 마디에 맞춰 전환</li>
+  </ol>
+  <div class="next"><a href="#13-scenes"><span class="k">이전 · 13</span><span class="t">← 씬</span></a><a href="#15-morph"><span class="k">다음 · 15</span><span class="t">모프 패드 →</span></a></div>
+</article>
+
+<!-- 15 -->
+<article class="col" data-route="15-morph" hidden>
+  <p class="cap">15 <span class="d">·</span> 곡 구성</p>
+  <h1>모프 패드</h1>
+  <p class="lede">씬은 한 배치에서 다음 배치로 넘어갑니다. 모프 패드를 쓰면 그 사이 어디든 머물 수 있습니다. 패드 모서리에 씬을 넣고 점을 끌어서 손으로 섞습니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-morph.png" alt="SCENES 탭의 꺼진 모프 패드: 안내 문구, 모서리 칸 네 개, 점" width="751" height="530" loading="lazy"></div>
+    <figcaption>그림 15.1 · 아직 OFF인 모프 패드. 아래 두 모서리에 Intro와 Verse가 들어 있습니다.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>어디에 있나</h2>
+  <p>패드는 <strong>SCENES</strong> 탭 아래쪽에 늘 있습니다. OFF일 때는 흐리게 보이고 반응하지 않으며, <strong>MORPH PAD</strong> 아래 문구가 무엇을 하는지 설명해 줍니다.</p>
+
+  <h2><span class="n">02</span>켜고 섞기</h2>
+  <p>MORPH PAD 옆의 <strong>OFF</strong>를 눌러 ON으로 바꿉니다. 모서리를 눌러 씬을 하나씩 넣고(두 모서리면 충분합니다), 점을 끌어 봅니다. 모서리마다 그 씬이 얼마나 섞였는지 표시됩니다. 씬 자체는 바뀌지 않습니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:400px"><img src="media/c-morph.png" alt="MORPH PAD 버튼과 모서리 네 개가 있는 패드를 표시" width="751" height="530" loading="lazy"><i class="ring" style="left:84.6%;top:1%;width:10.4%;height:9.6%"></i><i class="ring" style="left:3%;top:27.6%;width:93%;height:71.6%"></i></div>
+    <figcaption>그림 15.2 · 오른쪽 위 버튼, 그리고 모서리마다 씬 칸이 있는 패드.</figcaption>
+  </figure>
+
+  <h2><span class="n">03</span>패드가 맡는 것</h2>
+  <p>패드가 켜져 있는 동안에는 패드가 오브젝트의 움직임, 모양, 위치를 정하고, <strong>AUTO SCENE</strong>은 잠시 멈춥니다. 오브젝트 에디터에는 MORPH PAD IS ON이 뜨고 MOTION 위에 <strong>TURN PAD OFF</strong>가 생깁니다. 그래도 오브젝트를 고치면(설정, 경로, 모듈레이터) 패드가 꺼지고 고친 내용이 적용되며, MORPH PAD 줄에 몇 초 동안 <em>turned off: you edited an object</em>가 표시됩니다.</p>
+
+  <h2><span class="n">04</span>끄기</h2>
+  <p><strong>ON</strong>을 한 번 더 누르면 오브젝트가 1.5초에 걸쳐 지금 씬으로 부드럽게 돌아가고, AUTO SCENE도 다시 켜집니다. 타임라인의 AUTO SCENE을 눌러도 패드가 꺼집니다.</p>
+
+  <h2><span class="n">05</span>Live에서</h2>
+  <p>Spatial Master에도 섞는 기능이 있습니다. <strong>Morph A</strong>와 <strong>Morph B</strong>로 씬 두 개를 고르고, <strong>Morph</strong>를 0(A)에서 100(B) 사이로 움직입니다. 일반 Live 파라미터라서 오토메이션으로 그리거나 컨트롤러에 매핑할 수 있습니다.</p>
+  <figure>
+    <div class="shot mid" style="max-width:439px"><img src="media/dev-master.jpg" alt="Live의 Spatial Master 디바이스" width="437" height="199" loading="lazy"><span class="tag">ABLETON LIVE</span></div>
+    <figcaption>그림 15.3 · Spatial Master: Scene, Morph A, Morph B, Morph.</figcaption>
+  </figure>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>SCENES 탭 → MORPH PAD를 ON으로</li>
+    <li>모서리를 눌러 씬을 넣고 점 끌기</li>
+    <li>오브젝트를 고치거나 AUTO SCENE을 누르면 패드가 꺼짐</li>
+    <li>Live에서는 Spatial Master의 Morph A, Morph B, Morph</li>
+  </ol>
+  <div class="next"><a href="#14-timeline"><span class="k">이전 · 14</span><span class="t">← 타임라인과 AUTO SCENE</span></a><a href="#16-orbit-link"><span class="k">다음 · 16</span><span class="t">Orbit Link →</span></a></div>
+</article>
+
+<!-- 16 -->
+<article class="col" data-route="16-orbit-link" hidden>
+  <p class="cap">16 <span class="d">·</span> 비주얼</p>
+  <h1>Orbit Link</h1>
+  <p class="lede">Orbit Link는 Orbit Score와 비주얼을 이어 줍니다. 오브젝트마다 위치, 레벨, 색, 모양을 OSC로 내보내고, 반대로 위치를 받아들일 수도 있어서 비주얼이 소리를 움직이게 할 수 있습니다.</p>
+  <figure>
+    <div class="shot"><img src="media/link-receive.jpg" alt="OrbitLink_In의 POP 출력을 인스턴싱하는 Geometry COMP. 스피커 링 안에 색깔 구 네 개가 렌더링됨" width="1258" height="572" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>그림 16.1 · 받기: 오브젝트마다 색깔 구 하나.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>TouchDesigner에서 받기</h2>
+  <p><strong>OrbitLink_In.tox</strong>를 TouchDesigner 프로젝트에 끌어다 놓습니다. 데이터가 들어오면 Status에 <em>4 objects · live</em>처럼 표시됩니다. 출력에 마우스를 올리면 이름이 보입니다. 가장 쉬운 시작은 <strong>points_pop</strong>입니다. 오브젝트마다 점이 하나씩(점 0 = 오브젝트 1) 있고, 위치, 트랙 색, 레벨, 속도가 들어 있습니다.</p>
+  <p>Geometry COMP의 인스턴싱을 이 POP에 연결하고, 위치에 <strong>P(0) P(1) P(2)</strong>, 색에 <strong>Color(0) Color(1) Color(2)</strong>를 넣습니다. 오브젝트 하나가 트랙 색의 인스턴스 하나가 됩니다.</p>
+
+  <h2><span class="n">02</span>채널 읽기</h2>
+  <p><strong>objects_chop</strong>에는 값마다 채널이 있습니다. 오브젝트 1은 <code>o1_x o1_y o1_z</code>, 오브젝트 2는 <code>o2_…</code>이고, 순서는 Live 트랙 순서입니다. Out 토글을 켜면 레벨, 색, 속도, 모양, 트랜스포트 등이 더해집니다. 토글에 따라 채널 순서가 바뀌므로 <code>op('orbit_in')['o1_x']</code>처럼 이름으로 읽으세요. 위치 단위는 링 반지름입니다. 1이 스피커 링이고, X 오른쪽, Y 위, −Z가 앞입니다.</p>
+
+  <h2><span class="n">03</span>CHOP으로 보내기</h2>
+  <p>비주얼에서 오브젝트를 움직이려면 <strong>OrbitLink_Out.tox</strong>를 넣습니다. 채널 이름을 <code>o1_x o1_y o1_z</code>(오브젝트 2는 <code>o2_…</code>)로 짓고 왼쪽 입력에 연결합니다.</p>
+  <figure>
+    <div class="shot"><img src="media/link-send-chop.jpg" alt="o1_x o1_y o1_z라는 이름의 LFO CHOP 둘과 Constant를 합쳐 OrbitLink_Out 왼쪽 입력에 연결" width="1016" height="576" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>그림 16.2 · CHOP으로 보내기: 원을 그리는 오브젝트 1.</figcaption>
+  </figure>
+
+  <h2><span class="n">04</span>POP으로 보내기</h2>
+  <p>아무 POP이나 오른쪽 입력에 연결해도 됩니다. 점 0이 오브젝트 1, 점 1이 오브젝트 2를 움직이는 식입니다. 두 입력이 같은 오브젝트를 보내면 POP이 우선합니다.</p>
+  <figure>
+    <div class="shot"><img src="media/link-send-pop.jpg" alt="점 네 개의 Circle POP, Transform POP, Noise POP을 OrbitLink_Out 오른쪽 입력에 연결" width="1200" height="362" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>그림 16.3 · POP으로 보내기: 점 네 개가 오브젝트 1~4를 움직입니다.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>누가 오브젝트를 움직이나</h2>
+  <p>위치가 들어오는 동안 오브젝트는 그 위치를 따라가고, 에디터에서 MOTION 버튼과 위치가 잠깁니다. 스트림이 멈추고 1.5초쯤 지나면 원래 움직임으로 돌아갑니다. 받은 위치는 세트에 저장되지 않습니다. MOTION의 <strong>ORBIT LINK: ON</strong>을 끄면 그 오브젝트는 위치를 받지 않습니다.</p>
+  <div class="note"><b>값마다 주인은 하나</b>한 프로젝트가 Orbit Score에서 읽으면서 동시에 보낼 수 있지만, 위치의 주인은 한쪽뿐입니다. OrbitLink_In에서 받은 어떤 오브젝트의 위치를 같은 오브젝트로 OrbitLink_Out에 다시 연결하지 마세요. Out이 알아채고 보내지 않습니다(<em>loop: not sent</em>).</div>
+
+  <h2><span class="n">06</span>다른 프로그램</h2>
+  <p>Orbit Link는 일반 OSC라서 Max, Unity, Unreal, Resolume 같은 프로그램도 바로 받을 수 있습니다. Orbit Score는 9010번 포트로 보내고 9011번으로 받습니다. <strong>LOG</strong> 탭의 <strong>OSC OUT</strong>에서 호스트, 포트, 초당 전송 횟수를 정합니다. 주요 메시지 몇 가지:</p>
+  <table>
+    <thead><tr><th>주소</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>/orbit/n/pos</td><td>오브젝트 n의 x y z</td></tr>
+      <tr><td>/orbit/n/level · color</td><td>0~1 · r g b</td></tr>
+      <tr><td>/orbit/scene</td><td>지금 씬</td></tr>
+      <tr><td>/orbit/transport</td><td>재생 여부, 템포, 마디, 박</td></tr>
+      <tr><td>/orbit/set/n/pos</td><td>받는 쪽: 오브젝트 n을 움직임. 0.5초 안에 한 번 이상 보내기</td></tr>
+    </tbody>
+  </table>
+  <p>전체 목록은 <a href="../orbitscore-wiki/">위키</a>에 있습니다. 예제 프로젝트 <em>test Audiovisual.toe</em>를 열면 START HERE 패널이 나오고, 여기서 고르기만 하면 연결을 알아서 해 줍니다.</p>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap">
+    <li>OrbitLink_In.tox → points_pop → 인스턴싱</li>
+    <li>objects_chop 채널은 이름으로 읽기</li>
+    <li>OrbitLink_Out.tox: 왼쪽에 o1_x o1_y o1_z, 오른쪽에 POP</li>
+    <li>다른 프로그램은 OSC, 보내기 9010 · 받기 9011</li>
+  </ol>
+  <div class="next"><a href="#15-morph"><span class="k">이전 · 15</span><span class="t">← 모프 패드</span></a><a href="#01-what-it-is"><span class="k">처음으로 · 01</span><span class="t">Orbit Score 소개 →</span></a></div>
+</article>
+
 </main>
 </div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
@@ -725,10 +1833,10 @@ main[lang="ko"]{word-break:keep-all}
 {
   const S = [
     [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['How it works, and what you can do with it.','어떻게 돌아가는지, 무엇을 할 수 있는지.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴'],'03-screen',['The view, the sidebar, the timeline, and moving around.','뷰, 사이드바, 타임라인과 화면 조작.']]]],
-    [['Objects','오브젝트'], [['04',['Position','위치'],'04-position',['Drag, type or automate where an object is.','끌기, 숫자 입력, 오토메이션으로 위치 정하기.']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','PATH 그리기']],['07',['Shape and rotation','모양과 회전']],['08',['Modulators','모듈레이터']]]],
-    [['Space','공간'], [['09',['Speakers','스피커']],['10',['Room','룸']],['11',['Distance','거리감']]]],
-    [['Song structure','곡 구성'], [['12',['Groups','그룹']],['13',['Scenes','씬']],['14',['Timeline and AUTO SCENE','타임라인과 AUTO SCENE']],['15',['Morph pad','모프 패드']]]],
-    [['Visuals','비주얼'], [['16',['Orbit Link','Orbit Link']]]],
+    [['Objects','오브젝트'], [['04',['Position','위치'],'04-position',['Drag, type or automate where an object is.','끌기, 숫자 입력, 오토메이션으로 위치 정하기.']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','PATH 그리기'],'06-path',['Draw a route on the canvas and let the song carry the object along it.','캔버스에 경로를 그리고, 곡을 따라 오브젝트가 그 길을 가게 하기.']],['07',['Shape and rotation','모양과 회전'],'07-shape',['Lines, boxes and planes instead of points, and how they turn.','점 대신 선, 상자, 면. 그리고 회전.']],['08',['Modulators','모듈레이터'],'08-modulators',['Drop a wave on a slider and the setting moves by itself.','슬라이더에 파형을 떨어뜨리면 값이 스스로 움직입니다.']]]],
+    [['Space','공간'], [['09',['Speakers','스피커'],'09-speakers',['From headphones to a speaker layout: outputs, test and panning.','헤드폰에서 스피커로: 출력 연결, 테스트, 패닝.']],['10',['Room','룸'],'10-room',['One shared room: presets, reverb, reflections and how much each object gets.','모두가 함께 쓰는 방: 프리셋, 리버브, 반사음, 오브젝트별 양.']],['11',['Distance','거리감'],'11-distance',['Air, far and near, Doppler, and the object\'s own sound switches.','공기, 멀고 가까움, 도플러, 오브젝트별 소리 설정.']]]],
+    [['Song structure','곡 구성'], [['12',['Groups','그룹'],'12-groups',['Move several objects as one formation, with a motion of its own.','여러 오브젝트를 한 대형으로 묶어 함께 움직이기.']],['13',['Scenes','씬'],'13-scenes',['Store where everything is, recall it, and shape the move between.','배치를 저장하고 불러오기, 그 사이의 전환 다듬기.']],['14',['Timeline and AUTO SCENE','타임라인과 AUTO SCENE'],'14-timeline',['The bar that follows the song, and scenes that change by themselves.','곡을 따라가는 막대와, 저절로 바뀌는 씬.']],['15',['Morph pad','모프 패드'],'15-morph',['Blend between scenes by hand.','손으로 씬 사이를 섞기.']]]],
+    [['Visuals','비주얼'], [['16',['Orbit Link','Orbit Link'],'16-orbit-link',['Send positions, levels and colours to visuals, and receive positions back.','위치, 레벨, 색을 비주얼로 보내고, 위치를 받아 오기.']]]],
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const root = document.documentElement, mains = [...document.querySelectorAll('main[data-lang]')], sel = document.getElementById('langSel');
