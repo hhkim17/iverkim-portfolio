@@ -162,8 +162,8 @@ main[lang="ko"]{word-break:keep-all}
   </figure>
 
   <h2><span class="n">01</span>Two parts, two jobs</h2>
-  <p>Orbit Score is three Max for Live devices and one TouchDesigner project. All the sound is made inside Live. The devices place each track in space and send it to headphones or speakers.</p>
-  <p>The TouchDesigner project is where you look and edit: a 3D view of the space, an object editor, and tabs for speakers, room, scenes and more.</p>
+  <p>Orbit Score is three Max for Live devices and one TouchDesigner component, <code>OrbitScore.tox</code>. All the sound is made inside Live. The devices place each track in space and send it to headphones or speakers.</p>
+  <p>The component is where you look and edit: a 3D view of the space, an object editor, and tabs for speakers, room, scenes and more.</p>
 
   <h2><span class="n">02</span>One track, one object</h2>
   <p>Put a <strong>Spatial Object</strong> device at the end of a track in Live. That track becomes an object: it shows up on the <strong>LIVE</strong> tab and as a point in the 3D view.</p>
@@ -208,15 +208,15 @@ main[lang="ko"]{word-break:keep-all}
 <article class="col" data-route="02-install" hidden>
   <p class="cap">02 <span class="d">·</span> Getting started</p>
   <h1>Install and first sound</h1>
-  <p class="lede">By the end of this post you will hear one track move around your head on headphones. You only need the devices and the project; speakers come later in the series.</p>
+  <p class="lede">By the end of this post you will hear one track move around your head on headphones. You only need the devices and <code>OrbitScore.tox</code>; speakers come later in the series.</p>
   <figure>
     <div class="shot"><img src="media/c-canvas.jpg" alt="An object and its dotted motion around the listener in the object editor" width="605" height="440" loading="lazy"></div>
     <figcaption>FIG. 2.1 · Where we are going: a track you can move around the listener.</figcaption>
   </figure>
 
   <h2><span class="n">01</span>What you downloaded</h2>
-  <p>There are two parts. The <code>Spatialize M4L</code> folder holds the Max for Live devices for Ableton Live. The Orbit Score project folder holds the TouchDesigner project (<code>.toe</code>).</p>
-  <div class="note"><b>Keep the project together</b>Keep the <code>.toe</code> in its own folder, and move the whole folder, not just the file.</div>
+  <p>There are two parts. The <code>Spatialize M4L</code> folder holds the Max for Live devices for Ableton Live. <code>OrbitScore.tox</code> is the component you drop into TouchDesigner.</p>
+  <div class="note"><b>Give the project its own folder</b>Save your TouchDesigner project (<code>.toe</code>) in a folder of its own, and move the whole folder, not just the file. Orbit Score keeps its backups in that folder.</div>
 
   <h2><span class="n">02</span>Add the devices to Live</h2>
   <p>In Live's browser, choose <strong>Places → Add Folder…</strong> and pick the <code>Spatialize M4L</code> folder. The devices now show in the browser.</p>
@@ -244,8 +244,8 @@ main[lang="ko"]{word-break:keep-all}
   </figure>
   <figure><div class="todo">ABLETON CAPTURE TO ADD<br>A track's device chain with Spatial Object at the end</div></figure>
 
-  <h2><span class="n">05</span>Open the project</h2>
-  <p>Open the Orbit Score <code>.toe</code> in TouchDesigner. It connects to Live by itself when both are open. Your track appears on the <strong>LIVE</strong> tab and as a coloured point in the 3D view.</p>
+  <h2><span class="n">05</span>Drop OrbitScore.tox into TouchDesigner</h2>
+  <p>In TouchDesigner, drag <code>OrbitScore.tox</code> into the network; a new, empty project is fine. Save the project in a folder of its own. Orbit Score connects to Live by itself while both are open. Your track appears on the <strong>LIVE</strong> tab and as a coloured point in the 3D view.</p>
   <figure>
     <div class="shot narrow"><img src="media/ui-live.jpg" alt="The LIVE tab listing tracks" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
     <figcaption>FIG. 2.5 · Tracks with a Spatial Object, listed on the LIVE tab.</figcaption>
@@ -261,7 +261,7 @@ main[lang="ko"]{word-break:keep-all}
   <ol class="recap">
     <li>Spatial Master on the Main track, Render mode: Binaural.</li>
     <li>Spatial Object at the end of each track you want in space.</li>
-    <li>Open the project; it connects to Live by itself.</li>
+    <li>Drop OrbitScore.tox into TouchDesigner; it connects to Live by itself.</li>
     <li>Drag the point, and save the Live set.</li>
   </ol>
   <div class="next"><a href="#01-what-it-is"><span class="k">PREVIOUS · 01</span><span class="t">← What Orbit Score is</span></a><span><span class="k">COMING NEXT · 03</span><span class="t">A tour of the screen</span></span></div>
@@ -348,8 +348,8 @@ main[lang="ko"]{word-break:keep-all}
   </figure>
 
   <h2><span class="n">01</span>Live 디바이스와 TouchDesigner 화면</h2>
-  <p>Orbit Score는 Max for Live 디바이스 세 개와 TouchDesigner 프로젝트 하나로 이루어져 있습니다. 소리는 모두 Live 안에서 만들어집니다. 디바이스가 트랙마다 공간 속 위치를 정하고, 그 결과를 헤드폰이나 스피커로 보냅니다.</p>
-  <p>TouchDesigner 프로젝트에서는 이 공간을 보면서 편집합니다. 3D 뷰와 오브젝트 에디터가 있고, 스피커·룸·씬 같은 설정은 탭으로 나뉘어 있습니다.</p>
+  <p>Orbit Score는 Max for Live 디바이스 세 개와 TouchDesigner 컴포넌트 하나(<code>OrbitScore.tox</code>)로 이루어져 있습니다. 소리는 모두 Live 안에서 만들어집니다. 디바이스가 트랙마다 공간 속 위치를 정하고, 그 결과를 헤드폰이나 스피커로 보냅니다.</p>
+  <p>TouchDesigner에 넣은 컴포넌트에서는 이 공간을 보면서 편집합니다. 3D 뷰와 오브젝트 에디터가 있고, 스피커·룸·씬 같은 설정은 탭으로 나뉘어 있습니다.</p>
 
   <h2><span class="n">02</span>트랙마다 오브젝트 하나</h2>
   <p>Live에서 트랙 맨 끝에 <strong>Spatial Object</strong>를 넣으면 그 트랙이 오브젝트가 됩니다. <strong>LIVE</strong> 탭 목록에 이름이 뜨고, 3D 뷰에는 점으로 나타납니다.</p>
@@ -393,15 +393,15 @@ main[lang="ko"]{word-break:keep-all}
 <article class="col" data-route="02-install" hidden>
   <p class="cap">02 <span class="d">·</span> 시작하기</p>
   <h1>설치와 첫 소리</h1>
-  <p class="lede">이번 편을 따라 하면 헤드폰에서 트랙 하나가 머리 주위를 도는 소리를 들을 수 있습니다. 디바이스와 프로젝트만 있으면 되고, 스피커 설정은 나중 편에서 다룹니다.</p>
+  <p class="lede">이번 편을 따라 하면 헤드폰에서 트랙 하나가 머리 주위를 도는 소리를 들을 수 있습니다. 디바이스와 <code>OrbitScore.tox</code>만 있으면 되고, 스피커 설정은 나중 편에서 다룹니다.</p>
   <figure>
     <div class="shot"><img src="media/c-canvas.jpg" alt="오브젝트 에디터에서 청취자 주위를 도는 오브젝트와 점선 궤적" width="605" height="440" loading="lazy"></div>
     <figcaption>그림 2.1 · 목표: 청취자 주위로 자유롭게 옮길 수 있는 트랙.</figcaption>
   </figure>
 
   <h2><span class="n">01</span>받은 파일 확인</h2>
-  <p>두 가지가 들어 있습니다. <code>Spatialize M4L</code> 폴더에는 Ableton Live에서 쓸 Max for Live 디바이스가 있고, Orbit Score 프로젝트 폴더에는 TouchDesigner 프로젝트(<code>.toe</code>)가 있습니다.</p>
-  <div class="note"><b>프로젝트는 폴더째로</b>옮길 때는 <code>.toe</code> 파일만 빼 가지 말고 폴더 전체를 옮기세요.</div>
+  <p>두 가지가 들어 있습니다. <code>Spatialize M4L</code> 폴더에는 Ableton Live에서 쓸 Max for Live 디바이스가 있고, <code>OrbitScore.tox</code>는 TouchDesigner에 끌어다 놓는 컴포넌트입니다.</p>
+  <div class="note"><b>프로젝트는 전용 폴더에</b>TouchDesigner 프로젝트(<code>.toe</code>)는 전용 폴더에 저장하고, 옮길 때도 파일만 빼 가지 말고 폴더째 옮기세요. Orbit Score가 이 폴더에 백업을 남깁니다.</div>
 
   <h2><span class="n">02</span>Live에 디바이스 폴더 추가</h2>
   <p>Live 브라우저의 Places에서 <strong>Add Folder…</strong>를 눌러 <code>Spatialize M4L</code> 폴더를 고릅니다. 그러면 브라우저에서 디바이스를 바로 꺼내 쓸 수 있습니다.</p>
@@ -429,8 +429,8 @@ main[lang="ko"]{word-break:keep-all}
   </figure>
   <figure><div class="todo">ABLETON 캡처 추가 예정<br>디바이스 체인 맨 끝에 Spatial Object를 넣은 트랙</div></figure>
 
-  <h2><span class="n">05</span>프로젝트 열기</h2>
-  <p>TouchDesigner에서 Orbit Score <code>.toe</code> 파일을 엽니다. Live가 켜져 있으면 따로 설정하지 않아도 연결됩니다. 연결되면 <strong>LIVE</strong> 탭에 트랙이 뜨고, 3D 뷰에 색깔 점이 나타납니다.</p>
+  <h2><span class="n">05</span>TouchDesigner에 OrbitScore.tox 넣기</h2>
+  <p>TouchDesigner 네트워크에 <code>OrbitScore.tox</code>를 끌어다 놓습니다. 새 빈 프로젝트에 넣어도 됩니다. 프로젝트는 전용 폴더에 저장해 두세요. Live가 켜져 있으면 따로 설정하지 않아도 연결됩니다. 연결되면 <strong>LIVE</strong> 탭에 트랙이 뜨고, 3D 뷰에 색깔 점이 나타납니다.</p>
   <figure>
     <div class="shot narrow"><img src="media/ui-live.jpg" alt="트랙 목록이 보이는 LIVE 탭" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
     <figcaption>그림 2.5 · Spatial Object를 넣은 트랙이 LIVE 탭에 나타납니다.</figcaption>
@@ -446,7 +446,7 @@ main[lang="ko"]{word-break:keep-all}
   <ol class="recap">
     <li>Main 트랙에 Spatial Master를 넣고 Render mode를 Binaural로</li>
     <li>공간에 놓을 트랙마다 맨 끝에 Spatial Object</li>
-    <li>프로젝트를 열면 Live와 알아서 연결</li>
+    <li>TouchDesigner에 OrbitScore.tox를 넣으면 Live와 알아서 연결</li>
     <li>점을 끌어 보고 Live 세트 저장</li>
   </ol>
   <div class="next"><a href="#01-what-it-is"><span class="k">이전 · 01</span><span class="t">← Orbit Score 소개</span></a><span><span class="k">다음 예정 · 03</span><span class="t">화면 한 바퀴</span></span></div>
