@@ -11,15 +11,11 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 ## Pending (screenshots only)
 
-- **SPACE tab** (FIG. 3.2, `media/ui-space.jpg`): the current picture has no DEPTH / HEIGHT row under REFLECTIONS and no SAVE PRESET / DELETE.
-- **SCENES tab** (FIG. 5.1, `media/ui-scenes.jpg`): now has the EDITING section, the morph pad note and the greyed pad.
 - **Spatial Object device** (FIG. 8.1, `media/dev-object.jpg`): new layout, the POSITION / CENTER OF THE MOTION label, the "now" readout, "Orbit Score · © 2026 Iver Kim".
-- **Orbit Link viewer** (FIG. 6.1–6.3, `media/link-*.jpg`): they show the old viewer (x y z per object).
-- **New logo** (2026-11-30): every picture showing the sidebar header or an Orbit Link viewer still has the old logo. No text change needed: the wiki does not describe the header.
-- **LOG tab** (optional, no picture yet): OSC OUT section at the top.
 
 ## Done
 
+- 2026-12-01 · Wiki trimmed to reference: step-by-step text moved to the tutorial; each section links its tutorial posts ("Step by step →"). Removed: 3D-view how-to (01.2), motion/group how-to prose, the morph pad paragraphs (now a table), the Orbit Link examples with FIG. 6.1–6.3, and the pictures ui-group, ui-editor-set, ui-speakerout, ui-space, ui-transition, ui-palette. New pictures from the 2x set: ui-editor (2.1), ui-scenes (5.1), ui-3d (7.1), ui-live (7.2). SPACE tab, SCENES tab, Orbit Link viewer and new-logo items are closed by this.
 - 2026-11-30 · `steered` renamed to `orblink_out` (06 OSC sent table, and the Position row of the OrbitLink_In channel table).
 - 2026-11-30 · Read channels by name (06, after the OrbitLink_In channel table).
 - 2026-11-30 · OrbitLink_In parameters: Select Objects, Max Objects 1–16, Help (06, new table).

@@ -170,6 +170,9 @@ th:nth-child(2):not(:last-child){width:24%}   /* three columns: name · range ·
 td:last-child{padding-right:0}
 .tw{overflow-x:auto}
 
+.tl{font-size:11.5px;color:var(--mid);margin:-2px 0 18px}
+.tl span{font:400 10.5px var(--f-title);letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.tl a{color:var(--ink)}
 .note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:11.5px}
 .note b{font:500 10.5px var(--f-title);display:block;color:var(--mid);letter-spacing:.08em;margin-bottom:4px}
 .pill{display:inline-block;font:400 10.5px/1 var(--f-title);letter-spacing:.04em;background:var(--btn);border-radius:999px;padding:4px 9px;margin-right:4px;vertical-align:1px}
@@ -406,6 +409,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="setup">
   <div class="cap">01 — Installation</div>
   <h2>Installation</h2>
+  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#02-install">Tutorial 02 Install and first sound</a></p>
   <h3>Requirements</h3>
   <ul>
     <li>Ableton Live 12 Suite, or Standard with Max for Live</li>
@@ -440,9 +444,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <section id="setup-td" class="sub">
   <div class="cap">01.2 — TouchDesigner</div>
   <h3 class="subh">TouchDesigner</h3>
-  <p>The Orbit Score project (<code>.toe</code>) connects to Live automatically when both are open. The tracks with a Spatial Object are listed on the <span class="pill">LIVE</span> tab in Live's track order and shown as coloured points in the 3D view.</p>
-  <p>In the 3D view, drag to orbit and scroll to zoom. Drag with the right button, or press <span class="pill">▲</span> <span class="pill">▼</span> at the left edge of the view, to slide the picture up or down; RESET VIEW on the VIEW tab puts it back. Value buttons such as <span class="mono">1.5 s</span> are changed by pressing and dragging up or down, or double-clicked to type a number (<kbd>Enter</kbd> applies, <kbd>Esc</kbd> cancels). Perform mode (<kbd>F1</kbd>) gives the smoothest display.</p>
-  <figure><img src="media/ui-3d.jpg?v=1127" alt="Orbit Score, 3D VIEW: the 3D space with the objects on the left, the sidebar on the right" loading="lazy" width="1280" height="718"><figcaption>FIG. 1.1 — 3D VIEW and the sidebar</figcaption></figure>
+  <p>The Orbit Score project (<code>.toe</code>) connects to Live automatically when both are open; tracks with a Spatial Object appear on the <span class="pill">LIVE</span> tab in Live's track order. Perform mode (<kbd>F1</kbd>) gives the smoothest display. The screen and its controls: <a href="#ui">07</a>.</p>
   </section>
 
   <section id="setup-out" class="sub">
@@ -464,7 +466,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="editor">
   <div class="cap">02 — Object editor</div>
   <h2>Object editor</h2>
-  <figure><img src="media/ui-editor.jpg?v=1127" alt="OBJECT EDITOR: object list on the left, canvas in the centre, settings on the right" loading="lazy" width="1280" height="718"><figcaption>FIG. 2.1 — Object list · canvas · settings</figcaption></figure>
+  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#04-position">Tutorial 04 Position</a> · <a href="https://iverkim.com/orbitscore-tutorial/#05-motion">05 Motion</a> · <a href="https://iverkim.com/orbitscore-tutorial/#06-path">06 PATH</a> · <a href="https://iverkim.com/orbitscore-tutorial/#07-shape">07 Shape</a> · <a href="https://iverkim.com/orbitscore-tutorial/#08-modulators">08 Modulators</a> · <a href="https://iverkim.com/orbitscore-tutorial/#12-groups">12 Groups</a></p>
+  <figure><img src="media/ui-editor.jpg?v=1201" alt="OBJECT EDITOR: object list on the left, canvas in the centre, settings on the right" loading="lazy" width="1600" height="900"><figcaption>FIG. 2.1 — Object list · canvas · settings</figcaption></figure>
   <p>The canvas shows the space from above: listener in the centre, front at the top. Edits are written to the Spatial Object in Live; changes made in Live appear here.</p>
 
   <h3>Position</h3>
@@ -479,7 +482,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   </table></div>
 
   <h3>Motion</h3>
-  <p>Three buttons: <strong>STATIC</strong>, the pattern list (it shows the pattern in use; click it to pick another) and <strong>PATH</strong>.</p>
   <div class="tw"><table>
     <tr><th>Motion</th><th>Behaviour</th></tr>
     <tr><td>STATIC</td><td>Stays at its position</td></tr>
@@ -489,9 +491,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>CHAOS</td><td>Follows a chaotic attractor: smooth, non-repeating, occasionally passing close to the listener. The reachable figure is drawn as dots</td></tr>
   </table></div>
   <p>The position is the centre of the motion. The settings column shows only the controls the selected motion uses.</p>
-  <p>The figure a motion draws stays on the canvas as a thin dotted line in the object's colour: CIRCLE, FIG 8, SPIRAL, PING and paths. RANDOM has no fixed figure.</p>
   <p><strong>Orbit Link</strong> — while another project sends an object's position (<a href="#link">06</a>), its MOTION buttons and position are locked. <span class="pill">ORBIT LINK: ON / OFF</span> turns reception off.</p>
-  <p><strong>Morph pad</strong> — while the morph pad is on (<a href="#scenes">05</a>) it sets motion, shape and position, and the editor shows <em>MORPH PAD IS ON — It sets motion, shape, position.</em> with <span class="pill">TURN PAD OFF</span> above MOTION. Changing a setting, a path or a modulator of an object switches the pad off and applies the edit.</p>
+  <p><strong>Morph pad</strong> — while the morph pad is on (<a href="#scenes">05</a>) it sets motion, shape and position. Changing a setting, a path or a modulator switches it off.</p>
 
   <h3>Path</h3>
   <p>Shown while the motion is PATH, in the object's colour. <span class="pill">EDIT PATH</span> opens the points for editing; the button then reads <span class="pill">SAVE PATH</span>.</p>
@@ -513,7 +514,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <p><kbd>Shift</kbd> / <kbd>Ctrl</kbd> + click (<kbd>Cmd</kbd> on macOS) adds an object to the selection. Settings apply to all selected objects; dragging moves them together.</p>
 
   <h3>Groups</h3>
-  <p>The object list works like a layer list. Groups sit at the top, and the objects that belong to a group are listed under it; objects in no group follow below. To make a group, hold <kbd>Shift</kbd> and select several objects, then press <span class="pill">+ GROUP</span>: the new group is made of the selected objects.</p>
+  <p>The object list works like a layer list: groups at the top with their members under them, objects in no group below.</p>
   <div class="tw"><table>
     <tr><th>Control</th><th>Action</th></tr>
     <tr><td>+ GROUP</td><td>New group (Group 1, Group 2 …) holding the selected objects</td></tr>
@@ -529,7 +530,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>RESET · DELETE GROUP</td><td>Position, rotation and scale back to none · remove the group (the objects stay)</td></tr>
   </table></div>
   <p>A group's motion runs in Live and is saved in the Live set with its members, so it works without TouchDesigner. POSITION still applies while the group moves: the motion follows the moved formation.</p>
-  <figure><img src="media/ui-group.jpg?v=1127" alt="OBJECT EDITOR with Group 1 open: its two members selected in the list and on the canvas, the group panel with POSITION, ROTATE, SCALE and MOTION on CIRCLE, the group figure as a dotted circle" loading="lazy" width="1280" height="718"><figcaption>FIG. 2.3 — A group: both members selected, the group panel on the right</figcaption></figure>
 
   <h3>Copy and paste</h3>
   <p><span class="pill">COPY SETTINGS</span> (<kbd>Ctrl</kbd>+<kbd>C</kbd>) copies the selected object's motion, shape, sound settings and path. <span class="pill">PASTE</span> (<kbd>Ctrl</kbd>+<kbd>V</kbd>) applies them to the selected objects. Position is not copied.</p>
@@ -540,7 +540,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>SHAPE</td><td>TYPE: POINT, LINE (a source along a line), BOX (a source filling a box) or PLANE (a flat sheet). Only a point is drawn with a sphere; a line, box or plane is drawn as its own shape, and its trail is a soft copy of that shape · FACING: CENTER (turns with the object to face the listener) / FIXED. A line has LENGTH; a box has its size along X · Y · Z (right, up, back — TouchDesigner's axes) and is drawn as a translucent, glowing box in the 3D view · RX · RY · RZ, the rotation about the right, up and front–back axis · under each, automatic rotation (RANDOM, SPIN, LFO) with RANGE and RATE</td></tr>
     <tr><td>SOUND</td><td>SPREAD · ROOM · AIR · DOPPLER · SPEED FX (<a href="#render">04</a>, <a href="#devices">08</a>)</td></tr>
   </table></div>
-  <figure><img src="media/ui-editor-set.jpg?v=1127" alt="Editor settings: MOTION (FIG 8 with the X Y Z row, RATE, SIZE), SHAPE (BOX with X Y Z, rotation), SOUND, GROUP" loading="lazy" width="320" height="672"><figcaption>FIG. 2.2 — Settings of a BOX object on FIG 8</figcaption></figure>
 
   <h3>Undo and backup</h3>
   <p><span class="pill">↺ UNDO</span> <span class="pill">REDO ↻</span> (above COPY SETTINGS; <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> with the mouse over the editor) cover edits made in the editor, including group motion and typed SIZE values, up to 60 steps. Changes made in Live and scene recalls are not included. A backup of every object is written each time the TouchDesigner project is saved (<a href="#setup-out">01.3</a>).</p>
@@ -550,6 +549,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="speakers">
   <div class="cap">03 — Speakers</div>
   <h2>Speaker playback</h2>
+  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#09-speakers">Tutorial 09 Speakers</a></p>
   <p>Signal path: <strong>Spatial Objects → Spatial Renderer → OUT tracks → audio interface</strong>, entirely inside Live. An interface with one output per speaker is required; Dante and MADI devices appear as a single multichannel device.</p>
   <h3>Audio interface</h3>
   <div class="grid2">
@@ -568,7 +568,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>SPEAKER DISTANCE</td><td>Listener to speakers in metres. Used by reflections, Doppler and WFS</td></tr>
     <tr><td>DIST COMP</td><td>For speakers at different distances: nearer speakers are delayed and attenuated so all arrive together</td></tr>
   </table></div>
-  <figure><img src="media/ui-speakerout.jpg?v=1127" alt="SPEAKERS tab: SPEAKER LAYOUT, OUTPUTS with SET UP OUTPUTS, OUTPUT MAP, TEST and status, DISTANCE" loading="lazy" width="380" height="356"><figcaption>FIG. 3.1 — SPEAKERS tab after SET UP OUTPUTS</figcaption></figure>
   <p>Speaker playback is selected with MONITOR on the LIVE tab or the Master's Mode, <span class="pill on">SPEAKERS</span>.</p>
   <div class="note"><b>NOTE</b>In speaker mode, tracks without a Spatial Object are silent (Main is turned down).</div>
   <h3>Layouts</h3>
@@ -585,13 +584,13 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>AMBI</td><td>3rd-order Ambisonics. Even, enveloping field on rings and domes</td></tr>
     <tr><td>WFS</td><td>Wave field synthesis for speaker arrays. Sources can be placed inside the array</td></tr>
   </table></div>
-  <figure><img src="media/ui-space.jpg?v=1127" alt="SPACE tab: PANNING MODEL, ROOM presets, REVERB, REFLECTIONS, EAR HEIGHT" loading="lazy" width="380" height="416"><figcaption>FIG. 3.2 — SPACE tab</figcaption></figure>
 </section>
 
 <!-- 04 -->
 <section id="render">
   <div class="cap">04 — Room and distance</div>
   <h2>Room and distance</h2>
+  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#10-room">Tutorial 10 Room</a> · <a href="https://iverkim.com/orbitscore-tutorial/#11-distance">11 Distance</a></p>
   <h3>Room</h3>
   <p>One room is shared by all objects, on headphones and speakers. SPACE tab → <strong>ROOM</strong>: presets OFF · STUDIO · ROOM · HALL · CATHEDRAL; changing a value switches to CUSTOM. In CUSTOM, <span class="pill">SAVE PRESET</span> keeps the room under a name of its own; saved rooms appear in the preset list, and <span class="pill">DELETE</span> (click twice) removes the selected one.</p>
   <div class="tw"><table>
@@ -601,7 +600,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>EAR HEIGHT</td><td>Ear height above the floor: 1.2 m seated, about 1.6 m standing</td></tr>
   </table></div>
   <p>Each object's <strong>ROOM</strong> (0–200 %) sets its share of the room. On headphones the room is output through the ORBIT RENDER track.</p>
-  <p>With VIEW → ROOM on, the 3D view draws the room as a box. Reverb spreads from each object as a round wave and is cut off at the walls, where it shows as a flat circle; a longer reverb travels more slowly and lasts longer, and the brightness follows the object's level. With REFLECTIONS on, a spot on each wall marks where that object's sound bounces towards the listener.</p>
   <h3>Distance</h3>
   <p>SPACE tab, applied to all objects (OFF · ×1 · ×2 · ×3).</p>
   <div class="tw"><table>
@@ -622,7 +620,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="scenes">
   <div class="cap">05 — Scenes</div>
   <h2>Scenes</h2>
-  <figure><img src="media/ui-scenes.jpg?v=1127" alt="SCENES tab in the sidebar and the timeline bar along the bottom with two linked locators, Intro and Verse" loading="lazy" width="1280" height="718"><figcaption>FIG. 5.1 — SCENES tab and the timeline with the arrangement clips</figcaption></figure>
+  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#13-scenes">Tutorial 13 Scenes</a> · <a href="https://iverkim.com/orbitscore-tutorial/#14-timeline">14 Timeline</a> · <a href="https://iverkim.com/orbitscore-tutorial/#15-morph">15 Morph pad</a></p>
+  <figure><img src="media/ui-scenes.jpg?v=1201" alt="SCENES tab in the sidebar and the timeline bar along the bottom with two linked locators, Intro and Verse" loading="lazy" width="1600" height="900"><figcaption>FIG. 5.1 — SCENES tab and the timeline with the arrangement clips</figcaption></figure>
   <p>A scene stores the position and motion of every object. Recalling it moves all objects there with a crossfade. Each scene is linked to a Live locator of the same name. Scenes are saved in the Live set and work without TouchDesigner.</p>
   <h3>SCENES tab</h3>
   <div class="tw"><table>
@@ -645,7 +644,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   </table></div>
   <h3>Transition window</h3>
   <p>How the objects move into a scene. Opened with the curve icon on the scene's row; the icon shows the scene's curve.</p>
-  <figure><img src="media/ui-transition.jpg?v=1124" alt="Transition window for Intro: FADE 2 beats, CURVE Smooth, the graph, AMOUNT and PEAK knobs, PATH Around, STAGGER Off, SAVE" loading="lazy" width="430" height="306"><figcaption>FIG. 5.2 — Transition window</figcaption></figure>
   <div class="tw"><table>
     <tr><th>Control</th><th>Function</th></tr>
     <tr><td>FADE</td><td>Length: Cut or 1–16 beats</td></tr>
@@ -657,8 +655,12 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   </table></div>
   <p>During a transition, values change gradually; a change of motion crossfades the position between the old and new movement; a point grows into a line and back.</p>
   <h3>Morph pad</h3>
-  <p>The pad is always on the SCENES tab. While it is OFF it is dimmed and grey and does not react; a note directly under the MORPH PAD line says what it does before it is switched on. <span class="pill">MORPH PAD: ON</span> wakes it: click a corner to give it a scene (two corners are enough), then drag the dot to blend the corner scenes; each corner shows how much of it is used. Nothing is overwritten.</p>
-  <p>While the pad is on it sets motion, shape and position, and AUTO SCENE (scenes from the timeline) pauses. Editing an object — a setting, a path or a modulator — switches the pad off and applies the edit; the MORPH PAD line shows <em>turned off: you edited an object</em> for a few seconds. OFF glides the objects back to the active scene over 1.5 s and turns AUTO SCENE back on. Pressing AUTO SCENE also switches the pad off.</p>
+  <div class="tw"><table>
+    <tr><th>Control</th><th>Function</th></tr>
+    <tr><td>MORPH PAD: ON / OFF</td><td>ON: give corners a scene (two are enough) and drag the dot to blend them; each corner shows its share. Nothing is overwritten. OFF: the objects glide back to the active scene over 1.5 s and AUTO SCENE resumes</td></tr>
+    <tr><td>While on</td><td>The pad sets motion, shape and position; AUTO SCENE pauses</td></tr>
+    <tr><td>Turns off when</td><td>An object is edited (a setting, a path or a modulator) or AUTO SCENE is pressed</td></tr>
+  </table></div>
   <h3>Spatial Master</h3>
   <div class="tw"><table>
     <tr><th>Control</th><th>Function</th></tr>
@@ -681,6 +683,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="link">
   <div class="cap">06 — Orbit Link</div>
   <h2>Orbit Link</h2>
+  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#16-orbit-link">Tutorial 16 Orbit Link</a></p>
   <p>Orbit Link sends the objects' positions, levels, colours and the scene state as OSC to other projects, and receives positions and settings from them. Both components have an About page (product, version, author, copyright) with <strong>Open Wiki</strong>, which opens this page.</p>
   <h3>OrbitLink_In.tox</h3>
   <p>A TouchDesigner component that receives Orbit Score's data. Output <strong>objects_chop</strong> is a CHOP with <code>count</code> and <code>o1_x o1_y o1_z</code>, <code>o2_x</code> … per object, in Live's track order. Status shows <span class="mono">3 objects · live</span> while data arrives.</p>
@@ -723,23 +726,13 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <p>While positions arrive, the objects follow them and their motion and position are locked in the editor. About 1.5 s after the stream stops, they return to their own motion. Received positions are not saved in the set.</p>
   <div class="note"><b>NOTE</b>If the position wired into OrbitLink_Out for an object is exactly OrbitLink_In's own position for that object, it is not sent: the row says <span class="mono">loop: not sent</span> and Send Status says <span class="mono">loop, not sent: o2</span>, until the values differ. OrbitLink_In's other channels (active, vx …, sx …, rx …, room_*, morph_*) wired into Out are skipped quietly. A UDP port can be opened by one program at a time.</div>
   <h3>Using In and Out together</h3>
-  <p>A project can read from Orbit Score and send to it at the same time. The rule is one owner per value.</p>
   <div class="tw"><table>
     <tr><th>Value</th><th>Who sets it</th></tr>
-    <tr><td>Level, speed and direction, active, chaos, transport · tempo · bar, scene progress</td><td>Always Orbit Score; the project only reads them</td></tr>
-    <tr><td>Position of an object or a group</td><td>One side only. While the project sends it, the object's own motion waits. Orbit Score reports that position straight back, so do not wire In's position for the same object into Out. If you do, OrbitLink_Out notices and does not send it (see the note above)</td></tr>
-    <tr><td>Settings (shape, size, rotation …), colour, name, mute, room, morph pad, scene recall</td><td>Either side; the last change applies</td></tr>
+    <tr><td>Level, speed and direction, active, chaos, transport, scene progress</td><td>Always Orbit Score; the project only reads them</td></tr>
+    <tr><td>Position of an object or a group</td><td>One side only. While a project sends it, the object's own motion waits. Do not wire In's position for an object into Out for the same object (OrbitLink_Out does not send it, see the note above)</td></tr>
+    <tr><td>Settings, colour, name, mute, room, morph pad, scene recall</td><td>Either side; the last change applies</td></tr>
   </table></div>
-  <p>Inside Orbit Score, an object's position stream comes first, then a group's position stream, then the morph pad, then the scene and the object's own motion. Position streams are never saved; settings sent over Orbit Link are saved in the Live set, like an edit in the editor.</p>
-  <p>For example, a visual can send the positions of its shapes to Orbit Score and read back each object's level, colour and shape to draw them.</p>
-  <h3>Examples</h3>
-  <p>The example project <code>test Audiovisual.toe</code> opens on a <strong>START HERE</strong> panel. Choose who places the objects (Orbit Score, the visual shown, or a generator), whether another device sends or receives, and which visual is shown (1, 2, 3 or ALL OFF); the panel wires the network and turns on the viewer. The rule it follows: a visual whose output is connected makes its own positions and sends them, while still reading level, colour and tempo from Orbit Score, so nothing loops. A visual uses either input positions or output, not both; if both are connected, it shows an error.</p>
-  <p><strong>Receive: positions to visuals.</strong> Point a Geometry COMP's instancing at OrbitLink_In's POP output: <code>P(0) P(1) P(2)</code> for translate and <code>Color(0) Color(1) Color(2)</code> for colour. Each object becomes one instance in its track colour.</p>
-  <figure><img src="media/link-receive.jpg?v=1125b" alt="OrbitLink_In POP output through a Null POP into an instancing Geometry COMP, with a stage COMP for camera and ring, rendered: four coloured spheres inside the speaker ring" loading="lazy" width="1258" height="572"><figcaption>FIG. 6.1 — Receive: one instance per object</figcaption></figure>
-  <p><strong>Send from a CHOP.</strong> Name the channels <code>o1_x o1_y o1_z</code> (<code>o2_…</code> for object 2), wire them into the left input of OrbitLink_Out and turn on Send Enable.</p>
-  <figure><img src="media/link-send-chop.jpg?v=1125b" alt="Two LFO CHOPs and a Constant named o1_x o1_y o1_z, merged and wired into the left input of OrbitLink_Out" loading="lazy" width="1016" height="576"><figcaption>FIG. 6.2 — Send from a CHOP: object 1 on a circle</figcaption></figure>
-  <p><strong>Send from a POP.</strong> Wire the POP into the right input. Point 0 moves object 1, point 1 moves object 2, and so on.</p>
-  <figure><img src="media/link-send-pop.jpg?v=1125b" alt="Circle POP with four points, Transform POP and Noise POP wired into the right input of OrbitLink_Out" loading="lazy" width="1200" height="362"><figcaption>FIG. 6.3 — Send from a POP: four points move objects 1–4</figcaption></figure>
+  <p>Order inside Orbit Score: object position stream, then group position stream, morph pad, and finally the scene and the object's own motion. Position streams are never saved; settings sent over Orbit Link are saved in the Live set.</p>
   <h3>OSC</h3>
   <p>Orbit Link is plain OSC, so Max, Unity, Unreal, Resolume and others can listen to Orbit Score directly; the OrbitLink components are only needed inside TouchDesigner. LOG tab → <strong>OSC OUT</strong>: <span class="pill">ON</span> / OFF, the host, the port and the rate per second (double-click to type), with a line showing what is sent and where. Orbit Score sends to port <strong>9010</strong> and receives on <strong>9011</strong> (the receiving port is on the <code>Orbit_Score</code> component, OSC page). <code>n</code> = the object's number in Live's track order, from 1.</p>
   <div class="tw"><table>
@@ -772,6 +765,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ui">
   <div class="cap">07 — Screen reference</div>
   <h2>Screen reference</h2>
+  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#03-screen">Tutorial 03 A tour of the screen</a></p>
+  <figure><img src="media/ui-3d.jpg?v=1201" alt="Orbit Score, 3D VIEW: the 3D space with the objects, the sidebar on the right, the timeline along the bottom" loading="lazy" width="1600" height="900"><figcaption>FIG. 7.1 — 3D VIEW, sidebar and timeline</figcaption></figure>
   <div class="tw"><table>
     <tr><th>Sidebar tab</th><th>Contents</th></tr>
     <tr><td>LIVE</td><td><strong>MONITOR</strong> Off / headphones / speakers · <strong>MASTER</strong> volume and MUTE · connection status · <strong>TRACKS</strong>: show / hide, name label, mute, colour, level</td></tr>
@@ -779,10 +774,9 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>VIEW</td><td>AUTO ORBIT · RESET VIEW (back to the starting view, auto orbit off) · THEME: WHITE / BLACK · show names, ears, head, dome guide (the speaker positions as a dashed outline), room, trails, speaker numbers · <span class="pill">▲</span> <span class="pill">▼</span> at the left edge of the 3D view slide the picture up or down.</td></tr>
     <tr><td>LOG</td><td>OSC OUT (positions to other software: on / off, host, port, rate) · connection, warnings (⚠ on the tab), device messages · COPY · CLEAR · RESEND</td></tr>
   </table></div>
-  <figure><img src="media/ui-live.jpg?v=1127" alt="LIVE tab: MONITOR with MASTER and MUTE, SOURCE with PORT, TRACKS" loading="lazy" width="380" height="350"><figcaption>FIG. 7.1 — LIVE tab</figcaption></figure>
+  <figure><img src="media/ui-live.jpg?v=1201" alt="LIVE tab: MONITOR with MASTER and MUTE, SOURCE with PORT, TRACKS" loading="lazy" width="362" height="335"><figcaption>FIG. 7.2 — LIVE tab</figcaption></figure>
   <h3>Track colour</h3>
   <p>Click a track's colour square: Ableton's 70-colour palette opens, and the colour changes in Live too.</p>
-  <figure><img src="media/ui-palette.jpg?v=1124" alt="Track colour palette with Ableton's 70 colours" loading="lazy" width="1436" height="806"><figcaption>FIG. 7.2 — Colour palette</figcaption></figure>
 </section>
 
 <!-- 08 -->
@@ -1022,6 +1016,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-setup">
   <div class="cap">01 — Installation</div>
   <h2>설치</h2>
+  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#02-install">튜토리얼 02 설치와 첫 소리</a></p>
   <h3>요구 사항</h3>
   <ul>
     <li>Ableton Live 12 Suite 또는 Max for Live가 포함된 Standard</li>
@@ -1056,9 +1051,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <section id="ko-setup-td" class="sub">
   <div class="cap">01.2 — TouchDesigner</div>
   <h3 class="subh">TouchDesigner</h3>
-  <p>Orbit Score 프로젝트(<code>.toe</code>)는 Live와 함께 열려 있으면 자동으로 연결됩니다. Spatial Object가 있는 트랙이 Live 순서대로 <span class="pill">LIVE</span> 탭에 나열되고, 3D 뷰에 색 점으로 표시됩니다.</p>
-  <p>3D 뷰에서 드래그는 시점 회전, 스크롤은 확대·축소입니다. 오른쪽 버튼으로 드래그하거나 뷰 왼쪽 가장자리의 <span class="pill">▲</span> <span class="pill">▼</span>를 누르면 그림이 위아래로 움직이고, VIEW 탭의 RESET VIEW로 되돌아갑니다. <span class="mono">1.5 s</span> 같은 값 버튼은 누른 채 위아래로 드래그해 바꾸거나, 더블클릭해 숫자를 입력합니다(<kbd>Enter</kbd> 적용, <kbd>Esc</kbd> 취소). Perform 모드(<kbd>F1</kbd>)에서 화면이 가장 부드럽습니다.</p>
-  <figure><img src="media/ui-3d.jpg?v=1127" alt="Orbit Score 3D VIEW: 왼쪽 3D 공간과 오브젝트, 오른쪽 사이드바" loading="lazy" width="1280" height="718"><figcaption>FIG. 1.1 — 3D VIEW와 사이드바</figcaption></figure>
+  <p>Orbit Score 프로젝트(<code>.toe</code>)는 Live와 함께 열려 있으면 자동으로 연결되고, Spatial Object가 있는 트랙이 Live 순서대로 <span class="pill">LIVE</span> 탭에 나열됩니다. Perform 모드(<kbd>F1</kbd>)에서 화면이 가장 부드럽습니다. 화면과 조작: <a href="#ko-ui">07</a>.</p>
   </section>
 
   <section id="ko-setup-out" class="sub">
@@ -1080,7 +1073,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-editor">
   <div class="cap">02 — Object editor</div>
   <h2>오브젝트 에디터</h2>
-  <figure><img src="media/ui-editor.jpg?v=1127" alt="OBJECT EDITOR: 왼쪽 오브젝트 목록, 가운데 캔버스, 오른쪽 설정" loading="lazy" width="1280" height="718"><figcaption>FIG. 2.1 — 오브젝트 목록 · 캔버스 · 설정</figcaption></figure>
+  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#04-position">튜토리얼 04 위치</a> · <a href="https://iverkim.com/orbitscore-tutorial/#05-motion">05 움직임</a> · <a href="https://iverkim.com/orbitscore-tutorial/#06-path">06 PATH</a> · <a href="https://iverkim.com/orbitscore-tutorial/#07-shape">07 모양</a> · <a href="https://iverkim.com/orbitscore-tutorial/#08-modulators">08 모듈레이터</a> · <a href="https://iverkim.com/orbitscore-tutorial/#12-groups">12 그룹</a></p>
+  <figure><img src="media/ui-editor.jpg?v=1201" alt="OBJECT EDITOR: 왼쪽 오브젝트 목록, 가운데 캔버스, 오른쪽 설정" loading="lazy" width="1600" height="900"><figcaption>FIG. 2.1 — 오브젝트 목록 · 캔버스 · 설정</figcaption></figure>
   <p>캔버스는 위에서 본 공간입니다(가운데가 청취자, 위쪽이 정면). 편집한 값은 Live의 Spatial Object에 기록되고, Live에서 바꾼 값은 여기 반영됩니다.</p>
 
   <h3>위치</h3>
@@ -1095,7 +1089,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   </table></div>
 
   <h3>움직임</h3>
-  <p>버튼 세 개: <strong>STATIC</strong>, 패턴 목록(사용 중인 패턴 이름이 표시되며, 누르면 다른 패턴을 고를 수 있음), <strong>PATH</strong>.</p>
   <div class="tw"><table>
     <tr><th>Motion</th><th>동작</th></tr>
     <tr><td>STATIC</td><td>정지</td></tr>
@@ -1105,9 +1098,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>CHAOS</td><td>카오스 어트랙터를 따라감. 매끄럽고 반복되지 않으며 가끔 청취자 가까이 지나감. 지나갈 수 있는 범위가 점으로 표시됨</td></tr>
   </table></div>
   <p>위치는 움직임의 중심입니다. 설정 열에는 선택한 움직임에 쓰이는 항목만 표시됩니다.</p>
-  <p>움직임이 그리는 모양은 캔버스에 오브젝트 색의 가는 점선으로 계속 표시됩니다: CIRCLE, FIG 8, SPIRAL, PING, 경로. RANDOM은 정해진 모양이 없습니다.</p>
   <p><strong>Orbit Link</strong> — 다른 프로젝트에서 위치를 받는 동안(<a href="#ko-link">06</a>) 해당 오브젝트의 MOTION 버튼과 위치는 잠깁니다. <span class="pill">ORBIT LINK: ON / OFF</span>로 수신을 끕니다.</p>
-  <p><strong>Morph 패드</strong> — Morph 패드가 켜진 동안(<a href="#ko-scenes">05</a>)은 패드가 움직임, 모양, 위치를 정하며, 에디터의 MOTION 위에 <em>MORPH PAD IS ON — It sets motion, shape, position.</em>과 <span class="pill">TURN PAD OFF</span> 버튼이 표시됩니다. 오브젝트의 설정, 경로, 모듈레이터를 바꾸면 패드가 꺼지고 바꾼 내용이 적용됩니다.</p>
+  <p><strong>Morph 패드</strong> — 패드가 켜진 동안(<a href="#ko-scenes">05</a>)은 패드가 움직임, 모양, 위치를 정합니다. 설정, 경로, 모듈레이터를 바꾸면 패드가 꺼집니다.</p>
 
   <h3>경로</h3>
   <p>움직임이 PATH일 때 오브젝트 색으로 표시됩니다. <span class="pill">EDIT PATH</span>를 누르면 점을 편집할 수 있고, 버튼은 <span class="pill">SAVE PATH</span>로 바뀝니다.</p>
@@ -1129,7 +1121,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <p><kbd>Shift</kbd> / <kbd>Ctrl</kbd> + 클릭(macOS는 <kbd>Cmd</kbd>)으로 선택에 추가합니다. 설정은 선택한 모든 오브젝트에 적용되고, 드래그하면 함께 움직입니다.</p>
 
   <h3>그룹</h3>
-  <p>오브젝트 목록은 레이어 목록처럼 동작합니다. 맨 위에 그룹이 있고, 그룹에 속한 오브젝트는 그 그룹 아래에 묶여 표시됩니다. 어느 그룹에도 속하지 않은 오브젝트는 그 아래에 이어집니다. 그룹을 만들려면 <kbd>Shift</kbd>를 누른 채 여러 오브젝트를 선택하고 <span class="pill">+ GROUP</span>을 누릅니다. 선택한 오브젝트들로 새 그룹이 만들어집니다.</p>
+  <p>오브젝트 목록은 레이어 목록처럼 동작합니다: 맨 위에 그룹과 그 멤버, 그 아래에 그룹 없는 오브젝트.</p>
   <div class="tw"><table>
     <tr><th>컨트롤</th><th>동작</th></tr>
     <tr><td>+ GROUP</td><td>선택한 오브젝트로 새 그룹(Group 1, Group 2 …)을 만듦</td></tr>
@@ -1145,7 +1137,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>RESET · DELETE GROUP</td><td>위치·회전·크기를 원래대로 · 그룹 삭제(오브젝트는 남음)</td></tr>
   </table></div>
   <p>그룹 움직임은 Live 안에서 계산되고 멤버와 함께 Live 세트에 저장되므로 TouchDesigner 없이도 동작합니다. 그룹이 움직이는 중에도 POSITION은 적용되어, 옮긴 대형을 기준으로 움직입니다.</p>
-  <figure><img src="media/ui-group.jpg?v=1127" alt="Group 1을 연 OBJECT EDITOR: 목록과 캔버스에서 두 멤버가 선택되고, 오른쪽 그룹 패널에 POSITION, ROTATE, SCALE, MOTION(CIRCLE), 점선 원으로 표시된 그룹 모양" loading="lazy" width="1280" height="718"><figcaption>FIG. 2.3 — 그룹: 두 멤버가 함께 선택되고 오른쪽에 그룹 패널</figcaption></figure>
 
   <h3>복사와 붙여넣기</h3>
   <p><span class="pill">COPY SETTINGS</span>(<kbd>Ctrl</kbd>+<kbd>C</kbd>)는 선택한 오브젝트의 움직임, 모양, 사운드 설정, 경로를 복사하고, <span class="pill">PASTE</span>(<kbd>Ctrl</kbd>+<kbd>V</kbd>)는 선택한 오브젝트에 적용합니다. 위치는 복사되지 않습니다.</p>
@@ -1156,7 +1147,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>SHAPE</td><td>TYPE: POINT, LINE(선을 따라 펼쳐진 음원), BOX(상자를 채우는 음원), PLANE(평평한 면). 구는 점에만 그려지고, 선·상자·면은 그 모양 그대로 그려지며 잔상도 같은 모양이 옅게 남음 · FACING: CENTER(오브젝트와 함께 돌아 청취자를 향함) / FIXED. 선은 LENGTH, 상자는 X · Y · Z(오른쪽·위·뒤, TouchDesigner 축) 방향 크기를 가지며 3D 뷰에서 반투명하게 빛나는 상자로 그려짐 · RX · RY · RZ(오른쪽·위·앞뒤 축 둘레의 회전) · 각 축 아래 자동 회전(RANDOM, SPIN, LFO)과 RANGE, RATE</td></tr>
     <tr><td>SOUND</td><td>SPREAD · ROOM · AIR · DOPPLER · SPEED FX (<a href="#ko-render">04</a>, <a href="#ko-devices">08</a>)</td></tr>
   </table></div>
-  <figure><img src="media/ui-editor-set.jpg?v=1127" alt="에디터 설정 열: MOTION(FIG 8, X Y Z 줄, RATE, SIZE), SHAPE(BOX, X Y Z, 회전), SOUND, GROUP" loading="lazy" width="320" height="672"><figcaption>FIG. 2.2 — FIG 8로 움직이는 BOX 오브젝트의 설정</figcaption></figure>
 
   <h3>되돌리기와 백업</h3>
   <p><span class="pill">↺ UNDO</span> <span class="pill">REDO ↻</span>(COPY SETTINGS 위. 마우스가 에디터 위에 있을 때 <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>)는 에디터에서의 편집(그룹 움직임, 직접 입력한 SIZE 포함)을 최대 60단계까지 되돌립니다. Live에서 바꾼 값과 씬 불러오기는 포함되지 않습니다. 모든 오브젝트의 백업은 TouchDesigner 프로젝트를 저장할 때마다 기록됩니다(<a href="#ko-setup-out">01.3</a>).</p>
@@ -1166,6 +1156,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-speakers">
   <div class="cap">03 — Speakers</div>
   <h2>스피커 재생</h2>
+  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#09-speakers">튜토리얼 09 스피커</a></p>
   <p>신호 경로: <strong>Spatial Object → Spatial Renderer → OUT 트랙 → 오디오 인터페이스</strong>. 모두 Live 안에서 처리됩니다. 스피커 수만큼 출력이 있는 인터페이스가 필요하며, Dante와 MADI 장치는 하나의 다채널 장치로 인식됩니다.</p>
   <h3>오디오 인터페이스</h3>
   <div class="grid2">
@@ -1184,7 +1175,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>SPEAKER DISTANCE</td><td>청취 위치에서 스피커까지의 거리(m). 반사음, 도플러, WFS에 사용</td></tr>
     <tr><td>DIST COMP</td><td>스피커 거리가 다를 때 가까운 스피커를 지연·감쇠해 동시에 도달하게 함</td></tr>
   </table></div>
-  <figure><img src="media/ui-speakerout.jpg?v=1127" alt="SPEAKERS 탭: SPEAKER LAYOUT, OUTPUTS(SET UP OUTPUTS, OUTPUT MAP, TEST, 상태), DISTANCE" loading="lazy" width="380" height="356"><figcaption>FIG. 3.1 — SET UP OUTPUTS 이후의 SPEAKERS 탭</figcaption></figure>
   <p>스피커 재생은 LIVE 탭의 MONITOR 또는 Master의 Mode에서 <span class="pill on">SPEAKERS</span>로 선택합니다.</p>
   <div class="note"><b>NOTE</b>스피커 모드에서는 Spatial Object가 없는 트랙이 재생되지 않습니다(Main이 내려감).</div>
   <h3>레이아웃</h3>
@@ -1201,13 +1191,13 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>AMBI</td><td>3차 앰비소닉스. 링과 돔에서 고르고 감싸는 음장</td></tr>
     <tr><td>WFS</td><td>스피커 배열용 파면 합성. 배열 안쪽에 음원 배치 가능</td></tr>
   </table></div>
-  <figure><img src="media/ui-space.jpg?v=1127" alt="SPACE 탭: PANNING MODEL, ROOM 프리셋, REVERB, REFLECTIONS, EAR HEIGHT" loading="lazy" width="380" height="416"><figcaption>FIG. 3.2 — SPACE 탭</figcaption></figure>
 </section>
 
 <!-- 04 -->
 <section id="ko-render">
   <div class="cap">04 — Room and distance</div>
   <h2>룸과 거리감</h2>
+  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#10-room">튜토리얼 10 룸</a> · <a href="https://iverkim.com/orbitscore-tutorial/#11-distance">11 거리감</a></p>
   <h3>룸</h3>
   <p>모든 오브젝트가 하나의 룸을 공유하며 헤드폰과 스피커 모두에서 동작합니다. SPACE 탭 → <strong>ROOM</strong>: 프리셋 OFF · STUDIO · ROOM · HALL · CATHEDRAL. 값을 바꾸면 CUSTOM이 됩니다. CUSTOM에서 <span class="pill">SAVE PRESET</span>을 누르면 룸을 이름을 붙여 저장하고, 저장한 룸은 프리셋 목록에 나타납니다. <span class="pill">DELETE</span>(두 번 클릭)는 선택한 룸을 지웁니다.</p>
   <div class="tw"><table>
@@ -1217,7 +1207,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>EAR HEIGHT</td><td>바닥에서 귀까지 높이: 앉은 자세 1.2 m, 선 자세 약 1.6 m</td></tr>
   </table></div>
   <p>오브젝트별 <strong>ROOM</strong>(0–200 %)으로 룸을 받는 양을 정합니다. 헤드폰에서는 룸이 ORBIT RENDER 트랙으로 출력됩니다.</p>
-  <p>VIEW → ROOM을 켜면 3D 뷰에 룸이 상자로 그려집니다. 리버브는 오브젝트마다 둥근 파동으로 퍼지다 벽에서 잘리고, 벽에 닿은 곳은 평평한 원으로 보입니다. 리버브가 길수록 천천히 퍼지고 오래 남으며, 밝기는 오브젝트의 음량을 따릅니다. REFLECTIONS를 켜면 벽마다 그 오브젝트의 소리가 청취자 쪽으로 반사되는 지점이 점으로 표시됩니다.</p>
   <h3>거리감</h3>
   <p>SPACE 탭. 모든 오브젝트에 적용 (OFF · ×1 · ×2 · ×3).</p>
   <div class="tw"><table>
@@ -1238,7 +1227,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-scenes">
   <div class="cap">05 — Scenes</div>
   <h2>씬</h2>
-  <figure><img src="media/ui-scenes.jpg?v=1127" alt="사이드바 SCENES 탭과 아래쪽 타임라인 바, 연결된 로케이터 Intro와 Verse" loading="lazy" width="1280" height="718"><figcaption>FIG. 5.1 — SCENES 탭과 어레인지먼트 클립이 보이는 타임라인</figcaption></figure>
+  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#13-scenes">튜토리얼 13 씬</a> · <a href="https://iverkim.com/orbitscore-tutorial/#14-timeline">14 타임라인</a> · <a href="https://iverkim.com/orbitscore-tutorial/#15-morph">15 모프 패드</a></p>
+  <figure><img src="media/ui-scenes.jpg?v=1201" alt="사이드바 SCENES 탭과 아래쪽 타임라인 바, 연결된 로케이터 Intro와 Verse" loading="lazy" width="1600" height="900"><figcaption>FIG. 5.1 — SCENES 탭과 어레인지먼트 클립이 보이는 타임라인</figcaption></figure>
   <p>씬은 모든 오브젝트의 위치와 움직임을 저장합니다. 불러오면 오브젝트가 크로스페이드로 이동합니다. 씬은 같은 이름의 Live 로케이터와 연결되며, Live 세트에 저장되어 TouchDesigner 없이도 동작합니다.</p>
   <h3>SCENES 탭</h3>
   <div class="tw"><table>
@@ -1261,7 +1251,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   </table></div>
   <h3>전환 창</h3>
   <p>오브젝트가 씬으로 옮겨가는 방식입니다. 씬 줄의 커브 아이콘으로 열며, 아이콘에 그 씬의 커브 모양이 보입니다.</p>
-  <figure><img src="media/ui-transition.jpg?v=1124" alt="Intro의 전환 창: FADE 2 beats, CURVE Smooth, 그래프, AMOUNT·PEAK 노브, PATH Around, STAGGER Off, SAVE" loading="lazy" width="430" height="306"><figcaption>FIG. 5.2 — 전환 창</figcaption></figure>
   <div class="tw"><table>
     <tr><th>컨트롤</th><th>기능</th></tr>
     <tr><td>FADE</td><td>길이: Cut 또는 1–16박</td></tr>
@@ -1273,8 +1262,12 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   </table></div>
   <p>전환 중에는 값이 서서히 바뀌고, 움직임이 바뀌면 이전 움직임과 새 움직임 사이에서 위치가 크로스페이드되며, 점은 선으로 늘어나고 줄어듭니다.</p>
   <h3>Morph 패드</h3>
-  <p>패드는 SCENES 탭에 항상 표시됩니다. OFF일 때는 흐린 회색이고 눌러도 반응하지 않으며, MORPH PAD 줄 바로 아래의 안내문이 켜기 전에 하는 일을 알려 줍니다. <span class="pill">MORPH PAD: ON</span>으로 켜고 모서리를 눌러 씬을 지정한 뒤(두 모서리만으로도 동작), 점을 끌면 모서리 씬이 섞이고 모서리마다 섞인 비율이 표시됩니다. 값을 덮어쓰지 않습니다.</p>
-  <p>패드가 켜진 동안은 패드가 움직임, 모양, 위치를 정하고 AUTO SCENE(타임라인의 씬)은 멈춥니다. 오브젝트를 편집하면(설정, 경로, 모듈레이터) 패드가 꺼지고 편집한 내용이 적용되며, MORPH PAD 줄에 몇 초간 <em>turned off: you edited an object</em>가 표시됩니다. OFF로 하면 오브젝트가 1.5초에 걸쳐 지금 씬으로 돌아가며 AUTO SCENE이 다시 켜집니다. AUTO SCENE을 눌러도 패드가 꺼집니다.</p>
+  <div class="tw"><table>
+    <tr><th>컨트롤</th><th>기능</th></tr>
+    <tr><td>MORPH PAD: ON / OFF</td><td>ON: 모서리에 씬을 지정하고(두 개로도 동작) 점을 끌어 섞음. 모서리마다 비율 표시. 값을 덮어쓰지 않음. OFF: 오브젝트가 1.5초에 걸쳐 지금 씬으로 돌아가고 AUTO SCENE이 다시 켜짐</td></tr>
+    <tr><td>켜진 동안</td><td>패드가 움직임, 모양, 위치를 정하고 AUTO SCENE은 멈춤</td></tr>
+    <tr><td>꺼지는 경우</td><td>오브젝트를 편집하거나(설정, 경로, 모듈레이터) AUTO SCENE을 누를 때</td></tr>
+  </table></div>
   <h3>Spatial Master</h3>
   <div class="tw"><table>
     <tr><th>컨트롤</th><th>기능</th></tr>
@@ -1297,6 +1290,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-link">
   <div class="cap">06 — Orbit Link</div>
   <h2>Orbit Link</h2>
+  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#16-orbit-link">튜토리얼 16 Orbit Link</a></p>
   <p>Orbit Link는 오브젝트의 위치, 레벨, 색, 씬 상태를 OSC로 다른 프로젝트에 보내고, 다른 프로젝트에서 위치와 설정을 받습니다. 두 컴포넌트에는 About 페이지(제품, 버전, 제작자, 저작권)가 있고, <strong>Open Wiki</strong>를 누르면 이 위키가 열립니다.</p>
   <h3>OrbitLink_In.tox</h3>
   <p>Orbit Score의 데이터를 받는 TouchDesigner 컴포넌트입니다. 출력 <strong>objects_chop</strong>은 <code>count</code>와 오브젝트별 <code>o1_x o1_y o1_z</code>, <code>o2_x</code> …가 담긴 CHOP입니다(Live 트랙 순서). 데이터가 들어오는 동안 Status에 <span class="mono">3 objects · live</span>가 표시됩니다.</p>
@@ -1339,23 +1333,13 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <p>위치를 받는 동안 오브젝트는 그 위치를 따르며, 에디터에서 움직임과 위치가 잠깁니다. 전송이 멈추면 약 1.5초 뒤 원래 움직임으로 돌아갑니다. 받은 위치는 세트에 저장되지 않습니다.</p>
   <div class="note"><b>NOTE</b>어떤 오브젝트에 대해 OrbitLink_Out에 들어온 위치가 OrbitLink_In이 내보낸 그 오브젝트의 위치와 똑같으면 보내지 않습니다. 해당 줄에 <span class="mono">loop: not sent</span>, Send Status에 <span class="mono">loop, not sent: o2</span>가 표시되며, 값이 달라지면 바로 풀립니다. Out에 연결된 OrbitLink_In의 다른 채널(active, vx …, sx …, rx …, room_*, morph_*)은 조용히 건너뜁니다. UDP 포트 하나는 한 프로그램만 열 수 있습니다.</div>
   <h3>In과 Out을 함께 쓰기</h3>
-  <p>한 프로젝트가 Orbit Score에서 값을 받으면서 동시에 보낼 수 있습니다. 원칙은 값마다 주인이 하나라는 것입니다.</p>
   <div class="tw"><table>
     <tr><th>값</th><th>정하는 쪽</th></tr>
-    <tr><td>레벨, 속도와 진행 방향, active, chaos, 트랜스포트 · 템포 · 마디, 씬 진행도</td><td>항상 Orbit Score. 프로젝트는 읽기만 합니다</td></tr>
-    <tr><td>오브젝트나 그룹의 위치</td><td>한쪽만. 프로젝트가 보내는 동안 오브젝트 자신의 움직임은 멈춰 기다립니다. Orbit Score는 그 위치를 바로 되돌려 보내므로, 같은 오브젝트의 In 위치를 Out에 연결하지 않습니다. 연결해도 OrbitLink_Out이 알아채고 보내지 않습니다(위 NOTE 참고)</td></tr>
-    <tr><td>설정(모양, 크기, 회전 …), 색, 이름, 뮤트, 룸, Morph 패드, 씬 불러오기</td><td>어느 쪽이든. 마지막에 바꾼 값이 적용됩니다</td></tr>
+    <tr><td>레벨, 속도와 진행 방향, active, chaos, 트랜스포트, 씬 진행도</td><td>항상 Orbit Score. 프로젝트는 읽기만 합니다</td></tr>
+    <tr><td>오브젝트나 그룹의 위치</td><td>한쪽만. 프로젝트가 보내는 동안 오브젝트 자신의 움직임은 기다립니다. 같은 오브젝트의 In 위치를 Out에 연결하지 않습니다(OrbitLink_Out이 보내지 않음, 위 NOTE)</td></tr>
+    <tr><td>설정, 색, 이름, 뮤트, 룸, Morph 패드, 씬 불러오기</td><td>어느 쪽이든. 마지막에 바꾼 값이 적용됩니다</td></tr>
   </table></div>
-  <p>Orbit Score 안에서는 오브젝트 위치 스트림이 가장 먼저이고, 그다음 그룹 위치 스트림, Morph 패드, 씬과 오브젝트 자신의 움직임 순입니다. 위치 스트림은 저장되지 않으며, Orbit Link로 보낸 설정은 에디터에서 바꾼 것처럼 Live 세트에 저장됩니다.</p>
-  <p>예를 들어 비주얼이 자기 도형들의 위치를 Orbit Score로 보내고, 각 오브젝트의 레벨, 색, 모양을 받아 와서 그리는 데 쓸 수 있습니다.</p>
-  <h3>사용 예</h3>
-  <p>예제 프로젝트 <code>test Audiovisual.toe</code>는 <strong>START HERE</strong> 패널로 열립니다. 오브젝트를 누가 배치할지(Orbit Score, 보이는 비주얼, 제너레이터), 다른 장치가 보내거나 받는지, 어떤 비주얼을 보일지(1, 2, 3, ALL OFF)를 고르면 패널이 네트워크를 연결하고 뷰어를 켭니다. 규칙은 하나입니다. 출력이 연결된 비주얼은 위치를 스스로 만들어 보내고, 음량·색·템포는 그대로 Orbit Score에서 받으므로 루프가 생기지 않습니다. 한 비주얼은 입력 위치와 출력 중 하나만 쓰며, 둘 다 연결하면 오류를 표시합니다.</p>
-  <p><strong>받기: 위치로 비주얼 만들기.</strong> Geometry COMP 인스턴싱에 OrbitLink_In의 POP 출력을 지정하고, 이동에 <code>P(0) P(1) P(2)</code>, 색에 <code>Color(0) Color(1) Color(2)</code>를 넣습니다. 오브젝트마다 트랙 색의 인스턴스가 하나씩 생깁니다.</p>
-  <figure><img src="media/link-receive.jpg?v=1125b" alt="OrbitLink_In의 POP 출력을 Null POP을 거쳐 인스턴싱 Geometry COMP에 연결하고 카메라와 링은 stage COMP에 둔 렌더: 스피커 링 안의 색 구 네 개" loading="lazy" width="1258" height="572"><figcaption>FIG. 6.1 — 받기: 오브젝트마다 인스턴스 하나</figcaption></figure>
-  <p><strong>CHOP으로 보내기.</strong> 채널 이름을 <code>o1_x o1_y o1_z</code>로 정하고(오브젝트 2는 <code>o2_…</code>) OrbitLink_Out의 왼쪽 입력에 연결한 뒤 Send Enable을 켭니다.</p>
-  <figure><img src="media/link-send-chop.jpg?v=1125b" alt="LFO CHOP 두 개와 Constant(o1_x o1_y o1_z)를 Merge해 OrbitLink_Out 왼쪽 입력에 연결" loading="lazy" width="1016" height="576"><figcaption>FIG. 6.2 — CHOP으로 보내기: 원을 그리는 오브젝트 1</figcaption></figure>
-  <p><strong>POP으로 보내기.</strong> POP을 오른쪽 입력에 연결합니다. 점 0이 오브젝트 1, 점 1이 오브젝트 2를 움직입니다.</p>
-  <figure><img src="media/link-send-pop.jpg?v=1125b" alt="점 네 개의 Circle POP, Transform POP, Noise POP을 OrbitLink_Out 오른쪽 입력에 연결" loading="lazy" width="1200" height="362"><figcaption>FIG. 6.3 — POP으로 보내기: 점 네 개가 오브젝트 1–4를 움직임</figcaption></figure>
+  <p>Orbit Score 안의 우선순위: 오브젝트 위치 스트림, 그룹 위치 스트림, Morph 패드, 마지막으로 씬과 오브젝트 자신의 움직임. 위치 스트림은 저장되지 않으며, Orbit Link로 보낸 설정은 Live 세트에 저장됩니다.</p>
   <h3>OSC</h3>
   <p>Orbit Link는 일반 OSC이므로 Max, Unity, Unreal, Resolume 등은 Orbit Score의 값을 바로 받을 수 있습니다. OrbitLink 컴포넌트는 TouchDesigner 안에서만 필요합니다. LOG 탭 → <strong>OSC OUT</strong>: <span class="pill">ON</span> / OFF, 호스트, 포트, 초당 횟수(더블클릭해 입력)와 무엇을 어디로 보내는지 보여주는 한 줄이 있습니다. Orbit Score는 <strong>9010</strong> 포트로 보내고 <strong>9011</strong>에서 받습니다(받는 포트는 <code>Orbit_Score</code> 컴포넌트의 OSC 페이지에서 설정). <code>n</code> = Live 트랙 순서상 오브젝트 번호(1부터).</p>
   <div class="tw"><table>
@@ -1388,6 +1372,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-ui">
   <div class="cap">07 — Screen reference</div>
   <h2>화면 구성</h2>
+  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#03-screen">튜토리얼 03 화면 한 바퀴</a></p>
+  <figure><img src="media/ui-3d.jpg?v=1201" alt="Orbit Score 3D VIEW: 가운데 3D 공간과 오브젝트, 오른쪽 사이드바, 아래 타임라인" loading="lazy" width="1600" height="900"><figcaption>FIG. 7.1 — 3D VIEW, 사이드바, 타임라인</figcaption></figure>
   <div class="tw"><table>
     <tr><th>사이드바 탭</th><th>내용</th></tr>
     <tr><td>LIVE</td><td><strong>MONITOR</strong> 끔 / 헤드폰 / 스피커 · <strong>MASTER</strong> 볼륨과 MUTE · 연결 상태 · <strong>TRACKS</strong>: 표시, 이름표, 뮤트, 색, 레벨</td></tr>
@@ -1395,10 +1381,9 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>VIEW</td><td>AUTO ORBIT · RESET VIEW(처음 시점으로, 자동 회전 끔) · THEME: WHITE / BLACK · 이름, 귀, 머리, 돔 가이드(스피커 위치를 점선으로), 룸, 궤적, 스피커 번호 표시 · 3D 뷰 왼쪽 가장자리의 <span class="pill">▲</span> <span class="pill">▼</span>로 그림을 위아래로 이동</td></tr>
     <tr><td>LOG</td><td>OSC OUT(다른 소프트웨어로 위치 보내기: 켜기/끄기, 호스트, 포트, 초당 횟수) · 연결 상태, 경고(탭에 ⚠), 디바이스 메시지 · COPY · CLEAR · RESEND</td></tr>
   </table></div>
-  <figure><img src="media/ui-live.jpg?v=1127" alt="LIVE 탭: MONITOR(MASTER, MUTE), SOURCE(PORT), TRACKS" loading="lazy" width="380" height="350"><figcaption>FIG. 7.1 — LIVE 탭</figcaption></figure>
+  <figure><img src="media/ui-live.jpg?v=1201" alt="LIVE 탭: MONITOR(MASTER, MUTE), SOURCE(PORT), TRACKS" loading="lazy" width="362" height="335"><figcaption>FIG. 7.2 — LIVE 탭</figcaption></figure>
   <h3>트랙 색</h3>
   <p>트랙의 색 사각형을 누르면 Ableton 70색 팔레트가 열리고, 고른 색이 Live에도 적용됩니다.</p>
-  <figure><img src="media/ui-palette.jpg?v=1124" alt="Ableton 70색 트랙 색 팔레트" loading="lazy" width="1436" height="806"><figcaption>FIG. 7.2 — 색 팔레트</figcaption></figure>
 </section>
 
 <!-- 08 -->
@@ -1578,7 +1563,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   var lang=(q==='ko'||q==='en')?q:(saved||'en');
   if(!q&&location.hash.indexOf('#ko-')===0) lang='ko';
   setLang(lang,false);
-  document.getElementById('tutBtn').addEventListener('click',function(){try{localStorage.setItem('orbit-score-lang',sel.value);}catch(e){}});
+  document.querySelectorAll('a[href*="orbitscore-tutorial/"]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('orbit-score-lang',sel.value);}catch(e){}});});
   sel.addEventListener('change',function(){
     var l=sel.value, id=(location.hash||'').replace('#','').replace(/^ko-/,'');
     setLang(l,true);
