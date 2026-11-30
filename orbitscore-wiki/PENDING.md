@@ -13,6 +13,8 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 - 2026-11-28 · **OrbitLink_In parameters** (06 Orbit Link, OrbitLink_In): "Select Object (0 = all)" is now **Select Objects**, a text field with a list: `*` = all objects, pick one track from the list (shown by name), or type several — numbers and ranges (`1 3`, `1-4 7`) or track names (`pad drum*`). One single object: its channels come without the `o<n>_` prefix; several: only those objects, with their own numbers. **Max Objects** is 1–16 (Orbit Score's limit). **Help** opens the instructions in a window (it used to print to the textport).
 
+- 2026-11-30 · **New logo in the software** (no text change unless the wiki describes the header): the Orbit Score sidebar header shows the new Orbs logo with "Orbit Score by Iver Kim" beside it (version below). Orbit Link In / Out viewers: new logo, beside it "Orbit Link In  v0.9 beta" and "Orbit Score by Iver Kim"; top right the status (LIVE / SENDING) and "port 9010 · 4 objects" (Out: "127.0.0.1:9011 · 4 objects"). Every screenshot that shows the sidebar header or an Orbit Link viewer has the old logo.
+
 ## Pending (screenshots only)
 
 - **SPACE tab** (FIG. 3.2, `media/ui-space.jpg`): the current picture has no DEPTH / HEIGHT row under REFLECTIONS and no SAVE PRESET / DELETE.
