@@ -92,7 +92,7 @@ main[hidden]{display:none}
 .osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
 @media (max-width:560px){.osnav{gap:14px;padding:12px 14px 2px;font-size:10px}.osnav .home{letter-spacing:.08em}}
 
-.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:8px 20px 80px}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:8px 20px 40px}
 .sheet{background:color-mix(in srgb,var(--bg) 28%,transparent);border-radius:14px;padding:40px 56px}
 .sheet+.sheet{margin-top:10px}
 @media (max-width:760px){.sheet{padding:28px 20px}}
@@ -121,26 +121,24 @@ main[hidden]{display:none}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 
-.cap{font:400 10.5px/1.4 var(--f-title);letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin:0 0 6px}
-h2{font:400 22px/1.3 var(--f-title);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
-main[lang="ko"] h2{font-family:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.card{background:var(--card);border-radius:10px;padding:16px 18px}
-.card .k{font:400 10.5px/1.4 var(--f-title);letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
-.card .v{font:400 15px/1.4 var(--f-title);margin:4px 0 6px}
-main[lang="ko"] .card .v{font-family:inherit}
-.card p{margin:0;font-size:12.5px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
-.steps .card{counter-increment:s}
-.steps .card .k::before{content:"0" counter(s) " · "}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
-.dl{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
-@media (max-width:760px){.dl{grid-template-columns:1fr}}
-.dl ul{margin:6px 0 16px;padding-left:18px;font-size:12.5px}
-.dl li{margin:4px 0}
-.learn a.card{display:block;text-decoration:none;transition:outline-color .15s;outline:1px solid transparent}
-.learn a.card:hover{outline-color:var(--drop)}
-.learn .go{font:400 10.5px var(--f-title);letter-spacing:.08em;text-transform:uppercase;margin-top:12px;display:block}
+.cap{font:400 10.5px/1.4 var(--f-title);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:0 0 10px}
+section{padding:72px 0;text-align:center}
+.hero{padding-top:24px}
+.say{font:300 clamp(28px,4.6vw,46px)/1.2 var(--f-title);margin:26px 0 0;letter-spacing:-.01em}
+main[lang="ko"] .say,main[lang="ko"] .shot h2{font-family:inherit;font-weight:300;letter-spacing:-.02em}
+.sub{font-size:15px;color:var(--mid);margin:14px 0 0}
+.shot h2{font:300 clamp(24px,3.4vw,34px)/1.25 var(--f-title);margin:0}
+.shot p{font-size:15px;color:var(--mid);margin:10px 0 30px}
+.shot img{width:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)}
+.feats ul{list-style:none;padding:0;margin:8px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px}
+.feats li{background:var(--card);border-radius:999px;padding:10px 18px;font-size:14px}
+.go3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.go3 a{display:block;text-decoration:none;background:var(--card);border-radius:12px;padding:22px 18px;outline:1px solid transparent;transition:outline-color .15s}
+.go3 a:hover{outline-color:var(--drop)}
+.go3 b{display:block;font:400 18px/1.3 var(--f-title)}
+main[lang="ko"] .go3 b{font-family:inherit}
+.go3 span{display:block;font-size:12.5px;color:var(--mid);margin-top:4px}
+@media (max-width:640px){.go3{grid-template-columns:1fr}section{padding:48px 0}}
 footer{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 20px 40px;font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid)}
 footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--hair);padding-top:16px}
 footer a{color:var(--ink)}
@@ -155,7 +153,11 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0 0}
 th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--hair)}
 th{font:400 10.5px/1.4 var(--f-title);letter-spacing:.08em;text-transform:uppercase;color:var(--mid);border-bottom-color:var(--ink)}
 td:first-child{width:30%;font-weight:400}
-.note{font-size:12px;color:var(--mid);margin:14px 0 0}
+.note{font-size:12.5px;color:var(--mid);margin:26px 0 0}
+.sheet{text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.two h2{font-size:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr;gap:20px}}
 </style>
 </head>
 <body>
@@ -174,49 +176,23 @@ td:first-child{width:30%;font-weight:400}
 <main data-lang="en" lang="en-GB">
 <section class="sheet">
   <div class="dlh"><div><div class="cap">Orbit Score</div><h1>Download</h1></div><span class="ver">v0.9 beta · 2026.11</span></div>
-  <p class="lede" style="text-align:left;margin:14px 0 0;max-width:none;font-size:16px">Two parts: a folder of Live devices and one TouchDesigner component.</p>
-  <div class="cta" style="justify-content:flex-start"><span class="btn main big" aria-disabled="true">Download · coming soon</span></div>
-</section>
-<section class="sheet">
-  <h2>What you get</h2>
-  <table><tr><td><code>OrbitScore M4L</code></td><td>Max for Live devices for Ableton Live: Spatial Master, Spatial Object, Spatial Renderer</td></tr><tr><td><code>OrbitScore.tox</code></td><td>The TouchDesigner component: 3D view, object editor, scenes, Orbit Link</td></tr></table>
-</section>
-<section class="sheet">
-  <h2>You need</h2>
-  <table><tr><td>Ableton Live</td><td>12 Suite, or Standard with Max for Live</td></tr><tr><td>TouchDesigner</td><td>2025 (the Non-Commercial licence works)</td></tr><tr><td>Mac</td><td>macOS 13 or later, Apple Silicon, 16 GB memory</td></tr><tr><td>Windows</td><td>Windows 10 or 11, 6 cores or more, 16 GB memory</td></tr><tr><td>Listening</td><td>Headphones; for speakers, an audio interface with one output per speaker</td></tr></table>
-</section>
-<section class="sheet">
-  <h2>After downloading</h2>
-  <ol><li>Add the <code>OrbitScore M4L</code> folder to Live’s browser (Places → Add Folder…).</li><li>Put a Spatial Master on the Main track and a Spatial Object on each track to move.</li><li>Drop <code>OrbitScore.tox</code> into a TouchDesigner project saved in its own folder.</li></ol>
-  <p class="note">Step by step: <a href="../tutorials/#02-install">Tutorial 02 · Install and first sound</a> · Details: <a href="../wiki/#setup">Wiki · Installation</a></p>
-</section>
-<section class="sheet">
-  <h2>What’s new</h2>
-  <p>v0.9 beta. The full list of changes is in the <a href="../wiki/#log">version history</a>.</p>
+  <div class="cta" style="justify-content:flex-start;margin:22px 0 30px"><span class="btn main big" aria-disabled="true">Download · coming soon</span></div>
+  <div class="two">
+    <div><h2>In the download</h2><table><tr><td><code>OrbitScore M4L</code></td><td>Max for Live devices</td></tr><tr><td><code>OrbitScore.tox</code></td><td>TouchDesigner component</td></tr></table></div>
+    <div><h2>You need</h2><table><tr><td>Ableton Live 12</td><td>Suite, or Standard with Max for Live</td></tr><tr><td>TouchDesigner 2025</td><td>Non-Commercial works</td></tr><tr><td>Computer</td><td>Apple Silicon Mac, or Windows 10/11 · 16 GB</td></tr></table></div>
+  </div>
+  <p class="note">How to install: <a href="../tutorials/#02-install">Tutorial 02</a> · <a href="../wiki/#log">Version history</a></p>
 </section>
 </main>
 <main data-lang="ko" lang="ko" hidden>
 <section class="sheet">
   <div class="dlh"><div><div class="cap">Orbit Score</div><h1>다운로드</h1></div><span class="ver">v0.9 beta · 2026.11</span></div>
-  <p class="lede" style="text-align:left;margin:14px 0 0;max-width:none;font-size:16px">두 가지로 이루어져 있습니다: Live 디바이스 폴더와 TouchDesigner 컴포넌트 하나.</p>
-  <div class="cta" style="justify-content:flex-start"><span class="btn main big" aria-disabled="true">다운로드 · 준비 중</span></div>
-</section>
-<section class="sheet">
-  <h2>받는 파일</h2>
-  <table><tr><td><code>OrbitScore M4L</code></td><td>Ableton Live용 Max for Live 디바이스: Spatial Master, Spatial Object, Spatial Renderer</td></tr><tr><td><code>OrbitScore.tox</code></td><td>TouchDesigner 컴포넌트: 3D 뷰, 오브젝트 에디터, 씬, Orbit Link</td></tr></table>
-</section>
-<section class="sheet">
-  <h2>필요한 것</h2>
-  <table><tr><td>Ableton Live</td><td>12 Suite 또는 Max for Live가 포함된 Standard</td></tr><tr><td>TouchDesigner</td><td>2025 (Non-Commercial 라이선스 가능)</td></tr><tr><td>Mac</td><td>macOS 13 이상, Apple Silicon, 메모리 16GB</td></tr><tr><td>Windows</td><td>Windows 10 또는 11, 6코어 이상, 메모리 16GB</td></tr><tr><td>듣기</td><td>헤드폰. 스피커 재생에는 스피커 수만큼 출력이 있는 오디오 인터페이스</td></tr></table>
-</section>
-<section class="sheet">
-  <h2>받은 다음에는</h2>
-  <ol><li><code>OrbitScore M4L</code> 폴더를 Live 브라우저에 추가합니다 (Places → Add Folder…).</li><li>Main 트랙에 Spatial Master, 움직일 트랙마다 Spatial Object를 넣습니다.</li><li>전용 폴더에 저장한 TouchDesigner 프로젝트에 <code>OrbitScore.tox</code>를 넣습니다.</li></ol>
-  <p class="note">따라 하기: <a href="../tutorials/#02-install">튜토리얼 02 · 설치와 첫 소리</a> · 자세히: <a href="../wiki/#ko-setup">위키 · 설치</a></p>
-</section>
-<section class="sheet">
-  <h2>새로운 점</h2>
-  <p>v0.9 beta. 바뀐 내용 전체는 <a href="../wiki/#ko-log">버전 기록</a>에 있습니다.</p>
+  <div class="cta" style="justify-content:flex-start;margin:22px 0 30px"><span class="btn main big" aria-disabled="true">다운로드 · 준비 중</span></div>
+  <div class="two">
+    <div><h2>받는 파일</h2><table><tr><td><code>OrbitScore M4L</code></td><td>Max for Live 디바이스</td></tr><tr><td><code>OrbitScore.tox</code></td><td>TouchDesigner 컴포넌트</td></tr></table></div>
+    <div><h2>필요한 것</h2><table><tr><td>Ableton Live 12</td><td>Suite, 또는 Max for Live가 있는 Standard</td></tr><tr><td>TouchDesigner 2025</td><td>Non-Commercial도 됩니다</td></tr><tr><td>컴퓨터</td><td>Apple Silicon Mac 또는 Windows 10/11 · 메모리 16GB</td></tr></table></div>
+  </div>
+  <p class="note">설치 방법: <a href="../tutorials/#02-install">튜토리얼 02</a> · <a href="../wiki/#ko-log">버전 기록</a></p>
 </section>
 </main>
 </div>

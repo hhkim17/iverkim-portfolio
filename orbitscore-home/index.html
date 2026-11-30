@@ -92,7 +92,7 @@ main[hidden]{display:none}
 .osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
 @media (max-width:560px){.osnav{gap:14px;padding:12px 14px 2px;font-size:10px}.osnav .home{letter-spacing:.08em}}
 
-.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:8px 20px 80px}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:8px 20px 40px}
 .sheet{background:color-mix(in srgb,var(--bg) 28%,transparent);border-radius:14px;padding:40px 56px}
 .sheet+.sheet{margin-top:10px}
 @media (max-width:760px){.sheet{padding:28px 20px}}
@@ -121,26 +121,24 @@ main[hidden]{display:none}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 
-.cap{font:400 10.5px/1.4 var(--f-title);letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin:0 0 6px}
-h2{font:400 22px/1.3 var(--f-title);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
-main[lang="ko"] h2{font-family:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.card{background:var(--card);border-radius:10px;padding:16px 18px}
-.card .k{font:400 10.5px/1.4 var(--f-title);letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
-.card .v{font:400 15px/1.4 var(--f-title);margin:4px 0 6px}
-main[lang="ko"] .card .v{font-family:inherit}
-.card p{margin:0;font-size:12.5px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
-.steps .card{counter-increment:s}
-.steps .card .k::before{content:"0" counter(s) " · "}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
-.dl{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
-@media (max-width:760px){.dl{grid-template-columns:1fr}}
-.dl ul{margin:6px 0 16px;padding-left:18px;font-size:12.5px}
-.dl li{margin:4px 0}
-.learn a.card{display:block;text-decoration:none;transition:outline-color .15s;outline:1px solid transparent}
-.learn a.card:hover{outline-color:var(--drop)}
-.learn .go{font:400 10.5px var(--f-title);letter-spacing:.08em;text-transform:uppercase;margin-top:12px;display:block}
+.cap{font:400 10.5px/1.4 var(--f-title);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:0 0 10px}
+section{padding:72px 0;text-align:center}
+.hero{padding-top:24px}
+.say{font:300 clamp(28px,4.6vw,46px)/1.2 var(--f-title);margin:26px 0 0;letter-spacing:-.01em}
+main[lang="ko"] .say,main[lang="ko"] .shot h2{font-family:inherit;font-weight:300;letter-spacing:-.02em}
+.sub{font-size:15px;color:var(--mid);margin:14px 0 0}
+.shot h2{font:300 clamp(24px,3.4vw,34px)/1.25 var(--f-title);margin:0}
+.shot p{font-size:15px;color:var(--mid);margin:10px 0 30px}
+.shot img{width:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)}
+.feats ul{list-style:none;padding:0;margin:8px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px}
+.feats li{background:var(--card);border-radius:999px;padding:10px 18px;font-size:14px}
+.go3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.go3 a{display:block;text-decoration:none;background:var(--card);border-radius:12px;padding:22px 18px;outline:1px solid transparent;transition:outline-color .15s}
+.go3 a:hover{outline-color:var(--drop)}
+.go3 b{display:block;font:400 18px/1.3 var(--f-title)}
+main[lang="ko"] .go3 b{font-family:inherit}
+.go3 span{display:block;font-size:12.5px;color:var(--mid);margin-top:4px}
+@media (max-width:640px){.go3{grid-template-columns:1fr}section{padding:48px 0}}
 footer{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 20px 40px;font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid)}
 footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--hair);padding-top:16px}
 footer a{color:var(--ink)}
@@ -162,7 +160,7 @@ footer a{color:var(--ink)}
 </header>
 <div class="wrap">
 <main data-lang="en" lang="en-GB">
-<section class="sheet hero">
+<section class="hero">
   <div class="ov-hero">
   <div class="ov-illo" role="img" aria-label="Illustration: a listener with headphones sits in a room while sound objects with little faces drift around them; a laptop screen shows the same objects">
   <svg class="il-layer il-bg" viewBox="0 0 1000 700"><defs><radialGradient id="il-vig" cx="50%" cy="52%" r="62%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
@@ -173,38 +171,18 @@ footer a{color:var(--ink)}
   <svg class="il-layer il-obj il-o3" viewBox="118 322 236 206" style="left:11.800%;top:50.629%;width:23.600%"><defs></defs><g><path d="M188 425 c-28 -2 -40 14 -24 36 c22 28 64 42 92 44 c32 2 40 -14 8 -20 c-40 -8 -80 4 -66 30 c10 18 34 24 58 26 c20 2 22 -10 6 -14 c-22 -6 -48 2 -42 22" class="il-trail"/><image href="wiki/media/illo-blue.png?v=1" x="135" y="330" width="210" height="130"/></g></svg>
   <svg class="il-layer il-obj il-o4" viewBox="582 300 222 198" style="left:58.200%;top:47.170%;width:22.200%"><defs></defs><g><path d="M730 362 c10 16 34 22 46 10 c12 -12 2 -28 -10 -20 c-12 8 -2 30 0 50 c2 26 -6 40 -18 50" class="il-trail"/><image href="wiki/media/illo-red.png?v=1" x="595" y="305" width="135" height="130"/></g></svg>
   </div><!--/ov-illo--><div class="ov-logo"><h1 class="logo"><img class="logo-img" src="wiki/media/orbs-logo.png?v=1130c" alt="Orbit Score" width="244" height="116"></h1></div></div>
-  <p class="lede">A spatial audio engine. Place the tracks of an Ableton Live set around the listener, and see and edit their movement on a TouchDesigner screen.</p>
-  <div class="cta"><a class="btn main" href="tutorials/">Start the tutorials →</a><a class="btn" href="wiki/">Read the wiki</a><a class="btn" href="download/">Download</a></div>
+  <h2 class="say">Place your Live tracks in space.<br>Then move them.</h2>
+  <p class="sub">See it in TouchDesigner. Hear it on headphones or speakers.</p>
+  <div class="cta"><a class="btn main" href="tutorials/">Start the tutorials</a><a class="btn" href="download/">Download</a></div>
 </section>
-<section class="sheet">
-  <div class="cap">What you can do</div>
-  <h2>Sound that moves with the song</h2>
-  <div class="grid"><div class="card"><div class="k">Move</div><div class="v">Move sounds</div><p>Patterns such as CIRCLE or FIG 8, or a path you draw.</p></div><div class="card"><div class="k">Room</div><div class="v">Add a room</div><p>Reverb and reflections around the listener.</p></div><div class="card"><div class="k">Scenes</div><div class="v">Follow the song</div><p>Save layouts as scenes and change them as the song plays.</p></div><div class="card"><div class="k">Anywhere</div><div class="v">Play anywhere</div><p>Make it on headphones, play the same set on up to 64 speakers.</p></div><div class="card"><div class="k">Visuals</div><div class="v">Drive visuals</div><p>Send the positions to your visuals over OSC with Orbit Link.</p></div></div>
-</section>
-<section class="sheet">
-  <div class="cap">How it works</div>
-  <h2>Sound in Live, movement on screen</h2>
-  <div class="steps"><div class="card"><div class="k">Live</div><div class="v">A device on each track</div><p>A Spatial Object at the end of a track places it in space and decides how it moves.</p></div><div class="card"><div class="k">TouchDesigner</div><div class="v">A screen to see and edit</div><p>OrbitScore.tox shows every object in 3D and sends your edits back to Live.</p></div><div class="card"><div class="k">Output</div><div class="v">Headphones or speakers</div><p>Binaural on headphones, or up to 64 speakers. In performance, Live alone plays it back.</p></div></div>
-</section>
-<section class="sheet" id="download">
-  <div class="cap">Download</div>
-  <h2>Orbit Score v0.9 beta</h2>
-  <div class="dl">
-    <div class="card"><div class="k">What you get</div><ul><li><code>OrbitScore M4L</code> — the Max for Live devices for Ableton Live</li><li><code>OrbitScore.tox</code> — the component you drop into TouchDesigner</li></ul><a class="btn" href="download/">Download page →</a></div>
-    <div class="card"><div class="k">You need</div><ul><li>Ableton Live 12 Suite, or Standard with Max for Live</li><li>TouchDesigner 2025 (Non-Commercial licence works)</li><li>Headphones; for speakers, an audio interface with one output per speaker</li></ul><p>Install guide: <a href="tutorials/#02-install">Tutorial 02</a></p></div>
-  </div>
-</section>
-<section class="sheet learn">
-  <div class="cap">Learn</div>
-  <h2>Two ways in</h2>
-  <div class="grid">
-    <a class="card" href="tutorials/"><div class="k">Tutorials</div><div class="v">Step by step</div><p>Sixteen short posts with videos, one feature each, from the first sound to visuals.</p><span class="go">Open the tutorials →</span></a>
-    <a class="card" href="wiki/"><div class="k">Wiki</div><div class="v">Reference</div><p>Every control, the devices, OSC and troubleshooting, to look things up.</p><span class="go">Open the wiki →</span></a>
-  </div>
+<section class="shot"><div class="cap">3D VIEW</div><h2>See every sound</h2><p>Where each track is, while it moves.</p><img src="wiki/media/ui-3d.jpg?v=1201" alt="Orbit Score 3D VIEW: tracks as objects around the listener, the sidebar and the timeline" width="1600" height="900" loading="lazy"></section><section class="shot"><div class="cap">OBJECT EDITOR</div><h2>Shape the movement</h2><p>Patterns, paths and shapes, right on the screen.</p><img src="wiki/media/ui-editor.jpg?v=1201" alt="Orbit Score OBJECT EDITOR: object list, canvas seen from above, settings" width="1600" height="900" loading="lazy"></section>
+<section class="feats"><div class="cap">What it does</div><ul><li>Patterns and paths</li><li>Room and distance</li><li>Scenes that follow the song</li><li>Headphones to 64 speakers</li><li>Positions out to your visuals</li></ul></section>
+<section class="end"><div class="cap">Start here</div>
+  <div class="go3"><a href="tutorials/"><b>Tutorials</b><span>Sixteen short videos</span></a><a href="wiki/"><b>Wiki</b><span>Every control, looked up</span></a><a href="download/"><b>Download</b><span>v0.9 beta</span></a></div>
 </section>
 </main>
 <main data-lang="ko" lang="ko" hidden>
-<section class="sheet hero">
+<section class="hero">
   <div class="ov-hero">
   <div class="ov-illo" role="img" aria-label="Illustration: a listener with headphones sits in a room while sound objects with little faces drift around them; a laptop screen shows the same objects">
   <svg class="il-layer il-bg" viewBox="0 0 1000 700"><defs><radialGradient id="il-vig" cx="50%" cy="52%" r="62%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
@@ -215,34 +193,14 @@ footer a{color:var(--ink)}
   <svg class="il-layer il-obj il-o3" viewBox="118 322 236 206" style="left:11.800%;top:50.629%;width:23.600%"><defs></defs><g><path d="M188 425 c-28 -2 -40 14 -24 36 c22 28 64 42 92 44 c32 2 40 -14 8 -20 c-40 -8 -80 4 -66 30 c10 18 34 24 58 26 c20 2 22 -10 6 -14 c-22 -6 -48 2 -42 22" class="il-trail"/><image href="wiki/media/illo-blue.png?v=1" x="135" y="330" width="210" height="130"/></g></svg>
   <svg class="il-layer il-obj il-o4" viewBox="582 300 222 198" style="left:58.200%;top:47.170%;width:22.200%"><defs></defs><g><path d="M730 362 c10 16 34 22 46 10 c12 -12 2 -28 -10 -20 c-12 8 -2 30 0 50 c2 26 -6 40 -18 50" class="il-trail"/><image href="wiki/media/illo-red.png?v=1" x="595" y="305" width="135" height="130"/></g></svg>
   </div><!--/ov-illo--><div class="ov-logo"><h1 class="logo"><img class="logo-img" src="wiki/media/orbs-logo.png?v=1130c" alt="Orbit Score" width="244" height="116"></h1></div></div>
-  <p class="lede">TouchDesigner 화면에서 움직임을 편집하고, Ableton Live의 트랙을 청취자 주변에 놓고 움직이는 공간음향 엔진.</p>
-  <div class="cta"><a class="btn main" href="tutorials/">튜토리얼 시작하기 →</a><a class="btn" href="wiki/">위키 보기</a><a class="btn" href="download/">다운로드</a></div>
+  <h2 class="say">Live의 트랙을 공간에 놓고,<br>움직이세요.</h2>
+  <p class="sub">TouchDesigner 화면으로 보고, 헤드폰이나 스피커로 듣습니다.</p>
+  <div class="cta"><a class="btn main" href="tutorials/">튜토리얼 보기</a><a class="btn" href="download/">다운로드</a></div>
 </section>
-<section class="sheet">
-  <div class="cap">할 수 있는 것</div>
-  <h2>곡과 함께 움직이는 소리</h2>
-  <div class="grid"><div class="card"><div class="k">Move</div><div class="v">소리를 움직이기</div><p>CIRCLE, FIG 8 같은 패턴이나 직접 그린 경로로.</p></div><div class="card"><div class="k">Room</div><div class="v">룸 더하기</div><p>청취자 주변의 리버브와 반사음.</p></div><div class="card"><div class="k">Scenes</div><div class="v">곡을 따라가기</div><p>배치를 씬으로 저장해 곡이 흐르는 대로 바꾸기.</p></div><div class="card"><div class="k">Anywhere</div><div class="v">어디서나 재생</div><p>헤드폰으로 만들고, 같은 세트를 최대 64개 스피커로.</p></div><div class="card"><div class="k">Visuals</div><div class="v">비주얼과 연결</div><p>Orbit Link로 위치를 OSC로 보내 비주얼에 사용.</p></div></div>
-</section>
-<section class="sheet">
-  <div class="cap">어떻게 돌아가나</div>
-  <h2>소리는 Live에서, 움직임은 화면에서</h2>
-  <div class="steps"><div class="card"><div class="k">Live</div><div class="v">트랙마다 디바이스 하나</div><p>트랙 끝의 Spatial Object가 그 트랙을 공간에 놓고 움직임을 정합니다.</p></div><div class="card"><div class="k">TouchDesigner</div><div class="v">보고 편집하는 화면</div><p>OrbitScore.tox가 모든 오브젝트를 3D로 보여 주고, 편집을 Live로 돌려보냅니다.</p></div><div class="card"><div class="k">Output</div><div class="v">헤드폰 또는 스피커</div><p>헤드폰은 바이노럴, 스피커는 최대 64개. 공연 때는 Live만으로 재생됩니다.</p></div></div>
-</section>
-<section class="sheet" id="ko-download">
-  <div class="cap">Download</div>
-  <h2>Orbit Score v0.9 beta</h2>
-  <div class="dl">
-    <div class="card"><div class="k">받는 파일</div><ul><li><code>OrbitScore M4L</code> — Ableton Live용 Max for Live 디바이스</li><li><code>OrbitScore.tox</code> — TouchDesigner에 넣는 컴포넌트</li></ul><a class="btn" href="download/">다운로드 페이지 →</a></div>
-    <div class="card"><div class="k">필요한 것</div><ul><li>Ableton Live 12 Suite 또는 Max for Live가 포함된 Standard</li><li>TouchDesigner 2025 (Non-Commercial 라이선스 가능)</li><li>헤드폰. 스피커 재생에는 스피커 수만큼 출력이 있는 오디오 인터페이스</li></ul><p>설치 방법: <a href="tutorials/#02-install">튜토리얼 02</a></p></div>
-  </div>
-</section>
-<section class="sheet learn">
-  <div class="cap">Learn</div>
-  <h2>두 가지 길</h2>
-  <div class="grid">
-    <a class="card" href="tutorials/"><div class="k">Tutorials</div><div class="v">따라 하며 배우기</div><p>기능 하나씩, 영상과 함께 보는 16편. 첫 소리부터 비주얼까지.</p><span class="go">튜토리얼 열기 →</span></a>
-    <a class="card" href="wiki/"><div class="k">Wiki</div><div class="v">찾아보는 레퍼런스</div><p>모든 컨트롤, 디바이스, OSC, 문제 해결.</p><span class="go">위키 열기 →</span></a>
-  </div>
+<section class="shot"><div class="cap">3D VIEW</div><h2>소리가 어디 있는지 한눈에</h2><p>트랙마다 지금 어디서 어떻게 움직이는지 보입니다.</p><img src="wiki/media/ui-3d.jpg?v=1201" alt="Orbit Score 3D VIEW: 청취자 주변의 오브젝트, 사이드바, 타임라인" width="1600" height="900" loading="lazy"></section><section class="shot"><div class="cap">OBJECT EDITOR</div><h2>움직임은 화면에서</h2><p>패턴, 경로, 모양을 바로 고칩니다.</p><img src="wiki/media/ui-editor.jpg?v=1201" alt="Orbit Score OBJECT EDITOR: 오브젝트 목록, 위에서 본 캔버스, 설정" width="1600" height="900" loading="lazy"></section>
+<section class="feats"><div class="cap">할 수 있는 것</div><ul><li>패턴과 경로로 움직이기</li><li>룸과 거리감</li><li>곡을 따라 바뀌는 씬</li><li>헤드폰부터 스피커 64개까지</li><li>비주얼로 위치 보내기</li></ul></section>
+<section class="end"><div class="cap">시작하기</div>
+  <div class="go3"><a href="tutorials/"><b>튜토리얼</b><span>짧은 영상 16편</span></a><a href="wiki/"><b>위키</b><span>모든 기능 찾아보기</span></a><a href="download/"><b>다운로드</b><span>v0.9 beta</span></a></div>
 </section>
 </main>
 </div>
