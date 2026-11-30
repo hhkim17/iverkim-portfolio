@@ -94,7 +94,8 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 .pname{display:block;height:15px;width:auto;color:var(--ink);margin-top:14px;margin-bottom:6px}  /* "orbitscore" in the dot letters */
 .status{font:400 9.5px/1.6 var(--f-title);letter-spacing:.06em;color:var(--mid);margin-top:2px}
 .credit{font:400 9.5px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);margin-bottom:22px}
-.credit a{text-decoration:none}.credit a:hover{color:var(--ink)}
+.credit a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}.credit a:hover{text-decoration-color:currentColor}
+.credit .dot{display:none}.credit .by{display:block}  /* narrow sidebar: two lines; phones: one line */
 .toc{list-style:none;margin:0;padding:0;counter-reset:t}
 .toc li{margin:0}
 .toc a{display:flex;gap:8px;font:400 10.5px/1.4 var(--f-title);letter-spacing:.06em;text-decoration:none;padding:6px 8px;color:var(--mid)}
@@ -107,8 +108,6 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 .side .btns{display:flex;gap:6px;margin-top:22px}
 .btn{font:400 10px/1 var(--f-title);letter-spacing:.06em;background:var(--btn);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:999px;padding:9px 10px;cursor:pointer;flex:1;text-align:center}
 .btn:hover{filter:brightness(1.04)}
-.tut{display:block;margin-top:22px;text-decoration:none}
-.tut:hover{color:var(--ink)}
 .lang{display:block;margin-top:22px}
 .lang .cap{display:block;margin-bottom:8px}
 .lang select{appearance:none;-webkit-appearance:none;width:100%;font:400 11px/1 var(--f-title);letter-spacing:.06em;color:var(--ink);background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23777'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:3px;padding:10px 32px 10px 10px;cursor:pointer}
@@ -199,6 +198,25 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 .foot a{color:var(--ink)}
 .copy{margin-top:10px}
 
+/* search: sidebar field, results float over the page */
+.srch{position:relative;margin:0 0 18px}
+.srch input{width:100%;box-sizing:border-box;font:400 11px/1 var(--f-title);letter-spacing:.06em;color:var(--ink);background:var(--btn);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:3px;padding:10px 28px 10px 10px;-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:var(--mid);opacity:1}
+.srch input::-webkit-search-cancel-button{-webkit-appearance:none}
+.srch input:focus{outline:1px solid var(--drop);outline-offset:2px}
+.srch kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:400 10px/1 var(--f-mono);color:var(--mid);border:1px solid var(--hair);border-radius:3px;padding:2px 5px;pointer-events:none}
+.srch input:focus+kbd,.srch input:not(:placeholder-shown)+kbd{display:none}
+.srch-r{position:fixed;z-index:50;width:420px;max-width:calc(100vw - 24px);max-height:min(60vh,520px);overflow-y:auto;background:var(--bg);border:1px solid var(--hair);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px}
+.srch-r a{display:block;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:6px}
+.srch-r a.on,.srch-r a:hover{background:var(--card)}
+.srch-r .w{display:block;font:400 9.5px/1.4 var(--f-title);letter-spacing:.06em;color:var(--mid);text-transform:uppercase;margin-bottom:3px}
+.srch-r .s{display:block;font-size:11.5px;line-height:1.5}
+.srch-r mark,.srch-r .w mark{background:none;color:var(--drop);font-weight:500}
+.srch-r .none{padding:10px;font-size:11.5px;color:var(--mid)}
+.hit{animation:hit 2.4s ease-out}
+@keyframes hit{0%,35%{background:color-mix(in srgb,var(--drop) 30%,transparent)}100%{background:transparent}}
+:root[data-view="classic"] .srch-r{box-shadow:none;border-color:#000;border-radius:0}
+:root[data-view="classic"] .srch input{border-radius:0}
 .menu{display:none}
 @media (max-width:860px){
   .page{display:block}
@@ -209,6 +227,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   nav.side>.brand,nav.side>.pname,nav.side>.status,nav.side>.credit{flex:0 0 100%}
   nav.side>.pname{margin-top:6px}
   nav.side>.credit{margin-bottom:16px}
+  .credit .dot{display:inline}.credit .by{display:inline}
   .menu{display:flex;align-items:center;gap:8px;order:3;flex:0 0 100%;margin:14px 0 0;padding:6px 0;background:none;border:0;cursor:pointer;
     font:400 10.5px/1 var(--f-title);letter-spacing:.08em;color:var(--ink);text-align:left}
   .menu::after{content:"";border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:6px solid currentColor;transition:transform .15s}
@@ -217,7 +236,9 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   nav.side>label.lang:first-of-type{margin-left:calc((100% - 16px) / 3 + 8px)}  /* three columns, the first left empty */
   .lang .cap{display:none}
   .lang select{height:34px;padding:0 24px 0 10px;font-size:10px;background-position:right 9px center;text-overflow:ellipsis}
-  .tut{flex:0 0 100%;margin:0 0 10px;padding:11px 10px}
+  .srch{flex:0 0 100%;margin:0 0 10px}
+  .srch input{height:36px;font-size:16px;padding:0 10px}  /* 16px stops iOS zooming in */
+  .srch kbd{display:none}
   .toc{order:4;flex:0 0 100%;margin-top:4px}
   main{padding:28px 16px 80px}
   .hero{padding:24px 18px}
@@ -278,7 +299,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <div class="brand logo"><img class="logo-img" src="media/orbs-logo.png?v=1130c" alt="ORBIT SCORE" width="120" height="57"></div>
   <svg class="pname" viewBox="0 0 220 40" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Orbit Score" fill="currentColor"><rect x="11" y="1" width="8" height="8"/><rect x="51" y="1" width="8" height="8"/><rect x="91" y="1" width="8" height="8"/><rect x="141" y="1" width="8" height="8"/><rect x="161" y="1" width="8" height="8"/><rect x="211" y="1" width="8" height="8"/><rect x="1" y="11" width="8" height="8"/><rect x="21" y="11" width="8" height="8"/><rect x="51" y="11" width="8" height="8"/><rect x="61" y="11" width="8" height="8"/><rect x="81" y="11" width="8" height="8"/><rect x="91" y="11" width="8" height="8"/><rect x="101" y="11" width="8" height="8"/><rect x="131" y="11" width="8" height="8"/><rect x="151" y="11" width="8" height="8"/><rect x="171" y="11" width="8" height="8"/><rect x="201" y="11" width="8" height="8"/><rect x="211" y="11" width="8" height="8"/><rect x="11" y="21" width="8" height="8"/><rect x="31" y="21" width="8" height="8"/><rect x="41" y="21" width="8" height="8"/><rect x="71" y="21" width="8" height="8"/><rect x="91" y="21" width="8" height="8"/><rect x="111" y="21" width="8" height="8"/><rect x="121" y="21" width="8" height="8"/><rect x="141" y="21" width="8" height="8"/><rect x="161" y="21" width="8" height="8"/><rect x="181" y="21" width="8" height="8"/><rect x="191" y="21" width="8" height="8"/><rect x="211" y="21" width="8" height="8"/><rect x="31" y="31" width="8" height="8"/><rect x="71" y="31" width="8" height="8"/><rect x="101" y="31" width="8" height="8"/><rect x="111" y="31" width="8" height="8"/><rect x="181" y="31" width="8" height="8"/></svg>
   <div class="status">v0.9 BETA · 2026.11</div>
-  <div class="credit">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></div>
+  <div class="credit"><a href="https://iverkim.com/orbitscore-tutorial/">go to Tutorial</a><span class="dot"> · </span><span class="by">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span></div>
+  <div class="srch" role="search"><input id="q" type="search" placeholder="SEARCH" aria-label="Search the wiki" autocomplete="off" spellcheck="false" aria-controls="qres" aria-expanded="false"><kbd>/</kbd><div class="srch-r" id="qres" role="listbox" hidden></div></div>
   <button class="menu" id="menuBtn" aria-expanded="false">CONTENTS</button>
   <ol class="toc" id="toc">
     <li><a href="#overview"><span>00</span><em class="t">OVERVIEW</em></a></li>
@@ -297,7 +319,6 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <li><a href="#osc"><span>10</span><em class="t">FOR DEVELOPERS</em></a></li>
     <li><a href="#log"><span>11</span><em class="t">VERSION HISTORY</em></a></li>
   </ol>
-  <a class="btn tut" id="tutBtn" href="https://iverkim.com/orbitscore-tutorial/">GO TO TUTORIAL →</a>
   <label class="lang"><span class="cap">Language</span><select id="langSel" aria-label="Language"><option value="en">ENGLISH</option><option value="ko">한국어</option></select></label>
   <label class="lang"><span class="cap">View</span><select id="viewSel" aria-label="View"><option value="color">COLOUR</option><option value="classic">CLASSIC · B&amp;W</option></select></label>
 </nav>
@@ -1555,6 +1576,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     mains.forEach(function(m){m.hidden=(m.dataset.lang!==l);});
     root.lang=(l==='ko'?'ko':'en-GB');
     links.forEach(function(a){a.href='#'+(l==='ko'?'ko-':'')+a.dataset.id;});
+    var qf=document.getElementById('q'); if(qf){qf.placeholder=l==='ko'?'검색':'SEARCH'; qf.value=''; var rr=document.getElementById('qres'); if(rr) rr.hidden=true;}
     sel.value=l;
     if(keep){try{localStorage.setItem('orbit-score-lang',l);}catch(e){}}
   }
@@ -1571,6 +1593,72 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   });
   var menu=document.getElementById('menuBtn');
   menu.addEventListener('click',function(){var o=toc.classList.toggle('open'); menu.setAttribute('aria-expanded',o);});
+
+  // search: the open language's page only; every heading, paragraph, list item, table row, note, card and caption is a hit
+  var qi=document.getElementById('q'), qr=document.getElementById('qres'), idx={}, cur=-1, res=[];
+  function norm(s){return s.toLowerCase().replace(/\s+/g,' ');}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function build(l){
+    if(idx[l]) return idx[l];
+    var m=document.querySelector('main[data-lang="'+l+'"]'), out=[];
+    m.querySelectorAll('main>section').forEach(function(sec){
+      if(sec.classList.contains('report')) return;
+      var h2=sec.querySelector('h2'), cap=sec.querySelector('.cap'), num=cap?cap.textContent.split(/\s/)[0]:'', h3='';
+      sec.querySelectorAll('h2,h3,p,li,tr,.note,.card,figcaption').forEach(function(el){
+        if(el.closest('svg,.ov-illo,.ov-hero,.subnav,.tl')) return;
+        if(el.tagName==='H3'){h3=el.textContent.trim();}
+        if(el.tagName==='P'&&el.closest('.card,.note')) return;
+        if(el.tagName==='TR'&&el.querySelector('th')) return;
+        var tx=(el.tagName==='TR'?[].map.call(el.cells,function(c){return c.textContent.trim();}).join(' — '):el.textContent).replace(/\s+/g,' ').trim(); if(!tx) return;
+        var sub=el.closest('section.sub'), where=num+' · '+(h2?h2.textContent.trim():'');
+        var h=/^H[23]$/.test(el.tagName)?'':(sub?(sub.querySelector('h3')||{}).textContent:h3);
+        if(h&&el.tagName!=='H3') where+=' › '+h.trim();
+        out.push({el:el,t:tx,n:norm(tx),w:where,head:/^H[23]$/.test(el.tagName)});
+      });
+    });
+    return idx[l]=out;
+  }
+  function snip(tx,terms){
+    var n=norm(tx), i=n.indexOf(terms[0]), a=Math.max(0,i-40), s=tx.slice(a,a+150);
+    s=(a>0?'…':'')+esc(s)+(a+150<tx.length?'…':'');
+    terms.forEach(function(w){ if(w.length<1) return; s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>'); });
+    return s;
+  }
+  function place(){var r=qi.getBoundingClientRect(), w=Math.min(420,window.innerWidth-24); qr.style.top=(r.bottom+6)+'px'; qr.style.left=Math.max(12,Math.min(r.left,window.innerWidth-w-12))+'px';}
+  function close(){qr.hidden=true; qi.setAttribute('aria-expanded','false'); cur=-1;}
+  function mark(i){var as=qr.querySelectorAll('a'); as.forEach(function(a,k){a.classList.toggle('on',k===i);}); cur=i; if(as[i]) as[i].scrollIntoView({block:'nearest'});}
+  function run(){
+    var v=norm(qi.value.trim()); if(!v){close(); return;}
+    var terms=v.split(' ').filter(Boolean), ko=sel.value==='ko';
+    res=build(sel.value).filter(function(u){return terms.every(function(w){return u.n.indexOf(w)>-1;});})
+      .map(function(u){return {u:u,s:(u.head?0:10)+u.n.indexOf(terms[0])/1000};}).sort(function(a,b){return a.s-b.s;}).slice(0,14).map(function(x){return x.u;});
+    qr.innerHTML=res.length?res.map(function(u,k){return '<a href="#" role="option" data-k="'+k+'"><span class="w">'+esc(u.w)+'</span><span class="s">'+snip(u.t,terms)+'</span></a>';}).join('')
+      :'<div class="none">'+(ko?'결과 없음':'No results')+'</div>';
+    place(); qr.hidden=false; qi.setAttribute('aria-expanded','true'); if(res.length) mark(0);
+  }
+  function go(k){
+    var u=res[k]; if(!u) return; close(); qi.blur();
+    var sec=u.el.closest('section[id]'); if(sec&&history.replaceState) history.replaceState(null,'','#'+sec.id);
+    u.el.scrollIntoView({block:'center'}); u.el.classList.remove('hit'); void u.el.offsetWidth; u.el.classList.add('hit');
+    toc.classList.remove('open'); menu.setAttribute('aria-expanded',false);
+  }
+  qi.addEventListener('input',run);
+  qi.addEventListener('focus',function(){if(qi.value.trim()) run();});
+  qi.addEventListener('keydown',function(e){
+    var n=qr.querySelectorAll('a').length;
+    if(e.key==='ArrowDown'){e.preventDefault(); if(n) mark((cur+1)%n);}
+    else if(e.key==='ArrowUp'){e.preventDefault(); if(n) mark((cur-1+n)%n);}
+    else if(e.key==='Enter'){e.preventDefault(); if(cur>-1) go(cur);}
+    else if(e.key==='Escape'){if(!qr.hidden) close(); else {qi.value=''; qi.blur();}}
+  });
+  qr.addEventListener('mousedown',function(e){var a=e.target.closest('a'); if(a){e.preventDefault(); go(+a.dataset.k);}});
+  document.addEventListener('mousedown',function(e){if(!e.target.closest('.srch')) close();});
+  window.addEventListener('resize',function(){if(!qr.hidden) place();});
+  document.addEventListener('scroll',function(){if(!qr.hidden) place();},true);
+  document.addEventListener('keydown',function(e){
+    var typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if((e.key==='/'&&!typing)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault(); qi.focus(); qi.select();}
+  });
   toc.addEventListener('click',function(e){if(e.target.closest('a')){toc.classList.remove('open');menu.setAttribute('aria-expanded',false);}});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id.replace(/^ko-/,''); links.forEach(function(a){a.classList.toggle('on',a.dataset.id===id);});}});},{rootMargin:'-20% 0px -70% 0px'});
