@@ -21,7 +21,7 @@
    LAYOUT: the wiki's left panel listing the series; one reading column of about 680px. */
 :root{
   --sheet:#dfe1dc;--bg:#eff1ec;--card:#e6e9e1;--ink:#0f0f0f;--mid:#5b6056;--faint:#bcc2b3;--hair:#d4d8cd;--fill:#e2e6dc;
-  --btn:#cdd2c4;--drop:#f5ad2b;--touch:#b366d1;   /* touch / focus edge: between lilac and magenta */
+  --btn:#cdd2c4;--drop:#f5ad2b;--touch:#5f8550;   /* touch / focus edge: a calm green */
   --f-mono:"PT Mono",ui-monospace,Menlo,Consolas,monospace;
   --f-body:"Roboto","Noto Sans KR",system-ui,sans-serif;
   --grad:linear-gradient(180deg,#d9dbd7 0%,#e0e2dd 40%,#e2e7d6 76%,#e7efc8 100%);
@@ -41,6 +41,8 @@ body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:30
 :root{--star:#4f7d14}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--star:#f3f6ea}}
 :root[data-theme="dark"]{--star:#f3f6ea}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--touch:#8db07a}}
+:root[data-theme="dark"]{--touch:#8db07a}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::after{mix-blend-mode:soft-light;opacity:.26}}
 :root[data-theme="dark"] body::after{mix-blend-mode:soft-light;opacity:.26}
