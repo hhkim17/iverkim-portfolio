@@ -9,6 +9,8 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 (nothing)
 
 
+- 2026-12-01 · **HRTF credit (required)** (a Credits / third-party line in the wiki, e.g. in the overview footer or the Binaural section, EN and KO): "Binaural rendering uses the MIT Media Lab KEMAR HRTF measurements: Bill Gardner and Keith Martin, *HRTF Measurements of a KEMAR Dummy-Head Microphone*, MIT Media Lab Perceptual Computing Technical Report #280, 1994." The data is free for commercial use on condition that the authors are cited, so this must be visible. Same line added to LICENSE.txt and the device README.
+
 ## Pending (screenshots only)
 
 - **Spatial Object device** (FIG. 8.1, `media/dev-object.jpg`): new layout, the POSITION / CENTER OF THE MOTION label, the "now" readout, "Orbit Score · © 2026 Iver Kim".
