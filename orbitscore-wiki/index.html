@@ -183,6 +183,10 @@ td:last-child{padding-right:0}
 .card .k{font:400 10.5px var(--f-title);color:var(--mid);text-transform:uppercase;letter-spacing:.08em}
 .card .v{font:400 14px/1.4 var(--f-title);margin:4px 0 6px}
 .card p{font-size:11.5px;margin:0}
+.dlc{margin:6px 0 26px;padding:18px 20px}
+.dlc ul{margin:8px 0 16px;font-size:11.5px}
+.dl{display:inline-block;flex:none;padding:10px 22px;text-decoration:none}
+.dl[aria-disabled="true"]{opacity:.45;cursor:default;pointer-events:none}
 svg.flow{width:100%;height:auto;display:block}
 svg.flow text{font-family:var(--f-mono);fill:var(--ink)}
 svg.flow .m{fill:var(--mid)}
@@ -324,6 +328,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <ol class="toc" id="toc">
     <li><a href="#overview"><span>00</span><em class="t">OVERVIEW</em></a></li>
     <li><a href="#setup"><span>01</span><em class="t">INSTALLATION</em></a></li>
+    <li class="sub"><a href="#download"><span>↓</span><em class="t">DOWNLOAD</em></a></li>
     <li class="sub"><a href="#setup-live"><span>01.1</span><em class="t">LIVE DEVICES</em></a></li>
     <li class="sub"><a href="#setup-td"><span>01.2</span><em class="t">TOUCHDESIGNER</em></a></li>
     <li class="sub"><a href="#setup-out"><span>01.3</span><em class="t">SAVING</em></a></li>
@@ -404,6 +409,16 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <div class="cap">01 — Installation</div>
   <h2>Installation</h2>
   <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#02-install">Tutorial 02 Install and first sound</a></p>
+  <div class="card dlc" id="download">
+    <div class="k">Download</div>
+    <div class="v">Orbit Score v0.9 beta</div>
+    <ul>
+      <li><code>OrbitScore M4L</code> — the Max for Live devices for Ableton Live</li>
+      <li><code>OrbitScore.tox</code> — the component you drop into TouchDesigner</li>
+      <li><code>OrbitLink_In.tox</code> · <code>OrbitLink_Out.tox</code> — optional, to share positions with other projects (<a href="#link">06</a>)</li>
+    </ul>
+    <span class="btn dl" aria-disabled="true">COMING SOON</span>
+  </div>
   <h3>Requirements</h3>
   <ul>
     <li>Ableton Live 12 Suite, or Standard with Max for Live</li>
@@ -424,7 +439,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <section id="setup-live" class="sub">
   <div class="cap">01.1 — Live devices</div>
   <h3 class="subh">Live devices</h3>
-  <p>The devices are in the <code>Spatialize M4L</code> folder. Add it to Live's browser with <strong>Places → Add Folder…</strong>.</p>
+  <p>The devices are in the <code>OrbitScore M4L</code> folder. Add it to Live's browser with <strong>Places → Add Folder…</strong>.</p>
   <div class="tw"><table>
     <tr><th>Device</th><th>Where</th></tr>
     <tr><td>Spatial Master</td><td>One per set, on the Main track</td></tr>
@@ -965,6 +980,16 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <div class="cap">01 — Installation</div>
   <h2>설치</h2>
   <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#02-install">튜토리얼 02 설치와 첫 소리</a></p>
+  <div class="card dlc" id="ko-download">
+    <div class="k">Download</div>
+    <div class="v">Orbit Score v0.9 beta</div>
+    <ul>
+      <li><code>OrbitScore M4L</code> — Ableton Live용 Max for Live 디바이스</li>
+      <li><code>OrbitScore.tox</code> — TouchDesigner에 넣는 컴포넌트</li>
+      <li><code>OrbitLink_In.tox</code> · <code>OrbitLink_Out.tox</code> — 선택. 다른 프로젝트와 위치를 주고받을 때 (<a href="#ko-link">06</a>)</li>
+    </ul>
+    <span class="btn dl" aria-disabled="true">준비 중</span>
+  </div>
   <h3>요구 사항</h3>
   <ul>
     <li>Ableton Live 12 Suite 또는 Max for Live가 포함된 Standard</li>
@@ -985,7 +1010,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <section id="ko-setup-live" class="sub">
   <div class="cap">01.1 — Live 디바이스</div>
   <h3 class="subh">Live 디바이스</h3>
-  <p>디바이스는 <code>Spatialize M4L</code> 폴더에 있습니다. Live 브라우저의 <strong>Places → Add Folder…</strong>로 추가합니다.</p>
+  <p>디바이스는 <code>OrbitScore M4L</code> 폴더에 있습니다. Live 브라우저의 <strong>Places → Add Folder…</strong>로 추가합니다.</p>
   <div class="tw"><table>
     <tr><th>디바이스</th><th>위치</th></tr>
     <tr><td>Spatial Master</td><td>세트에 하나. Main 트랙에 둡니다</td></tr>
