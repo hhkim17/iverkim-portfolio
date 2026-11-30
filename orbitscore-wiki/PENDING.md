@@ -9,6 +9,7 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 (nothing)
 
 
+- 2026-12-01 · Trademark line in the footer (EN and KO), next to the HRTF credit: "Ableton and Live are trademarks of Ableton AG; Max and Max for Live of Cycling '74; TouchDesigner of Derivative Inc. Orbit Score is an independent product, not affiliated with or endorsed by them or by other spatial audio software makers." Where the wiki names SPAT Revolution, 4DSOUND or WFSCollider, keep it factual. Always write the full name "Orbit Score", never "Orbit" alone.
 - 2026-12-01 · **HRTF credit (required)** (a Credits / third-party line in the wiki, e.g. in the overview footer or the Binaural section, EN and KO): "Binaural rendering uses the MIT Media Lab KEMAR HRTF measurements: Bill Gardner and Keith Martin, *HRTF Measurements of a KEMAR Dummy-Head Microphone*, MIT Media Lab Perceptual Computing Technical Report #280, 1994." The data is free for commercial use on condition that the authors are cited, so this must be visible. Same line added to LICENSE.txt and the device README.
 
 ## Pending (screenshots only)
