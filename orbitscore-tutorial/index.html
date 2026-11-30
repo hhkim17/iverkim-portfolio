@@ -36,14 +36,26 @@
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 14px/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 ::selection{background:var(--drop);color:#0f0f0f}
-.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.ob{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;
-  background:radial-gradient(circle at 42% 40%,color-mix(in srgb,var(--c) 80%,#fff) 0,var(--c) 18%,transparent 66%);opacity:.45;animation:drift 50s ease-in-out infinite alternate}
+.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:1400px}
+/* four cubes of slightly different sizes: each drifts (.ob) and turns slowly (.cube) */
+.ob{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d;
+  opacity:.5;animation:drift 50s ease-in-out infinite alternate}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:spin var(--t,70s) linear infinite}
+.cube i{position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--c) 85%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 42%,transparent),color-mix(in srgb,var(--c) 14%,transparent));backface-visibility:visible}
+.cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 .ob:nth-child(2){animation-duration:64s;animation-delay:-20s}.ob:nth-child(3){animation-duration:58s;animation-delay:-35s}.ob:nth-child(4){animation-duration:71s;animation-delay:-10s}
-@keyframes drift{from{transform:translate(-8vw,-6vh) scale(.8)}to{transform:translate(8vw,6vh) scale(1.05)}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob{opacity:.22}}
-:root[data-theme="dark"] .ob{opacity:.22}
-@media (prefers-reduced-motion: reduce){.ob{animation:none}}
+.ob:nth-child(2) .cube{animation-direction:reverse}.ob:nth-child(4) .cube{animation-direction:reverse}
+@keyframes drift{from{transform:translate(-8vw,-6vh) scale(.9)}to{transform:translate(8vw,6vh) scale(1.05)}}
+@keyframes spin{from{transform:rotateX(-24deg) rotateY(0) rotateZ(12deg)}to{transform:rotateX(336deg) rotateY(360deg) rotateZ(12deg)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob{opacity:.3}}
+:root[data-theme="dark"] .ob{opacity:.3}
+@media (prefers-reduced-motion: reduce){.ob,.cube{animation:none}.cube{transform:rotateX(-24deg) rotateY(38deg) rotateZ(12deg)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--touch:#8db07a}}
 :root[data-theme="dark"]{--touch:#8db07a}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -195,10 +207,10 @@ h2.hit{animation:hit 1.6s ease-out}
 </head>
 <body>
 <div class="orbs" aria-hidden="true">
-  <i class="ob" style="--c:#b4c97a;--x:22%;--y:30%;--s:42vmax"></i>
-  <i class="ob" style="--c:#a9ada4;--x:78%;--y:18%;--s:30vmax"></i>
-  <i class="ob" style="--c:#cfdc8e;--x:64%;--y:72%;--s:36vmax"></i>
-  <i class="ob" style="--c:#9ea596;--x:30%;--y:88%;--s:28vmax"></i>
+  <div class="ob" style="--c:#9fb85c;--x:20%;--y:28%;--s:15vmax"><div class="cube" style="--t:84s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="ob" style="--c:#9a9f94;--x:80%;--y:20%;--s:11vmax"><div class="cube" style="--t:66s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="ob" style="--c:#b9ca74;--x:66%;--y:74%;--s:13vmax"><div class="cube" style="--t:76s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="ob" style="--c:#8f9886;--x:28%;--y:86%;--s:9.5vmax"><div class="cube" style="--t:58s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 <div class="page">
 <nav class="side" aria-label="Tutorials">
