@@ -20,18 +20,18 @@
    COLOUR and TYPE: the wiki's tokens (light sheet / night), Roboto 300 + PT Mono labels.
    LAYOUT: the wiki's left panel listing the series; one reading column of about 680px. */
 :root{
-  --sheet:#dcdfea;--bg:#eef0f5;--card:#e7e9f0;--ink:#0f0f0f;--mid:#5d6270;--faint:#b9bdca;--hair:#d3d7e1;--fill:#e1e4ec;
-  --btn:#c8ccda;--drop:#f5ad2b;
+  --sheet:#dfe1dc;--bg:#eff1ec;--card:#e6e9e1;--ink:#0f0f0f;--mid:#5b6056;--faint:#bcc2b3;--hair:#d4d8cd;--fill:#e2e6dc;
+  --btn:#cdd2c4;--drop:#f5ad2b;
   --f-mono:"PT Mono",ui-monospace,Menlo,Consolas,monospace;
   --f-body:"Roboto","Noto Sans KR",system-ui,sans-serif;
-  --grad:linear-gradient(180deg,#d3d9ec 0%,#dcdfea 42%,#e4dde4 78%,#f1dcc6 100%);
+  --grad:linear-gradient(180deg,#d9dbd7 0%,#e0e2dd 40%,#e2e7d6 76%,#e7efc8 100%);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --sheet:#080808;--bg:#101012;--card:#18181a;--ink:#ededed;--mid:#9a9da6;--faint:#3b3d43;--hair:#26272c;--fill:#1e1f23;--btn:#3d3d40;
-  --grad:linear-gradient(180deg,#070910 0%,#080808 50%,#100c0b 82%,#21160c 100%);color-scheme:dark}}
-:root[data-theme="dark"]{--sheet:#080808;--bg:#101012;--card:#18181a;--ink:#ededed;--mid:#9a9da6;--faint:#3b3d43;--hair:#26272c;--fill:#1e1f23;--btn:#3d3d40;
-  --grad:linear-gradient(180deg,#070910 0%,#080808 50%,#100c0b 82%,#21160c 100%);color-scheme:dark}
+  --sheet:#080808;--bg:#101110;--card:#181a17;--ink:#ededed;--mid:#9da196;--faint:#3b3e38;--hair:#262924;--fill:#1e201c;--btn:#3d403a;
+  --grad:linear-gradient(180deg,#0a0b0a 0%,#080808 50%,#0c0f0a 82%,#161d0d 100%);color-scheme:dark}}
+:root[data-theme="dark"]{--sheet:#080808;--bg:#101110;--card:#181a17;--ink:#ededed;--mid:#9da196;--faint:#3b3e38;--hair:#262924;--fill:#1e201c;--btn:#3d403a;
+  --grad:linear-gradient(180deg,#0a0b0a 0%,#080808 50%,#0c0f0a 82%,#161d0d 100%);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 14px/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -127,10 +127,10 @@ main[lang="ko"]{word-break:keep-all}
 </head>
 <body>
 <div class="orbs" aria-hidden="true">
-  <i class="ob" style="--c:#9f93d2;--x:22%;--y:30%;--s:42vmax"></i>
-  <i class="ob" style="--c:#b4c97a;--x:78%;--y:18%;--s:30vmax"></i>
-  <i class="ob" style="--c:#7fa9dc;--x:64%;--y:72%;--s:36vmax"></i>
-  <i class="ob" style="--c:#f29ba6;--x:30%;--y:88%;--s:28vmax"></i>
+  <i class="ob" style="--c:#b4c97a;--x:22%;--y:30%;--s:42vmax"></i>
+  <i class="ob" style="--c:#a9ada4;--x:78%;--y:18%;--s:30vmax"></i>
+  <i class="ob" style="--c:#cfdc8e;--x:64%;--y:72%;--s:36vmax"></i>
+  <i class="ob" style="--c:#9ea596;--x:30%;--y:88%;--s:28vmax"></i>
 </div>
 <div class="page">
 <nav class="side" aria-label="Tutorials">
