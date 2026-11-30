@@ -34,7 +34,7 @@
   --grad:linear-gradient(180deg,#070910 0%,#080808 50%,#100c0b 82%,#21160c 100%);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 16px/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 14px/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 ::selection{background:var(--drop);color:#0f0f0f}
 .orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .ob{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;
@@ -76,9 +76,9 @@ main{min-width:0;background:color-mix(in srgb,var(--bg) 32%,transparent);border-
 .col{max-width:680px;margin:0 auto}
 .cap{font:400 11px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--mid);text-transform:uppercase;margin:0 0 14px}
 .cap .d{color:var(--drop)}
-h1{font:300 clamp(34px,5vw,48px)/1.08 var(--f-body);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
-.lede{font-size:19px;line-height:1.6;margin:0 0 30px;color:var(--ink)}
-h2{font:400 22px/1.3 var(--f-body);margin:52px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+h1{font:300 clamp(26px,3.6vw,34px)/1.12 var(--f-body);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+.lede{font-size:16px;line-height:1.65;margin:0 0 30px;color:var(--ink)}
+h2{font:400 17px/1.35 var(--f-body);margin:46px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
 h2 .n{font:400 13px/1 var(--f-mono);color:var(--drop);margin-right:10px;vertical-align:3px}
 p{margin:0 0 16px}
 ul,ol{padding-left:22px;margin:0 0 18px}li{margin:4px 0}
@@ -88,28 +88,28 @@ figure{margin:26px 0 32px}
 .shot.narrow{max-width:420px}.shot.mid{max-width:520px}
 .ring{position:absolute;border:2.5px solid var(--drop);border-radius:8px;box-shadow:0 0 0 3px rgba(245,173,43,.18)}
 .tag{position:absolute;right:10px;bottom:10px;font:400 10.5px/1 var(--f-mono);letter-spacing:.05em;color:#fff;background:rgba(15,15,15,.82);border-radius:999px;padding:6px 10px}
-figcaption{font:400 11.5px/1.55 var(--f-mono);color:var(--mid);margin-top:10px}
+figcaption{font:400 11px/1.55 var(--f-mono);color:var(--mid);margin-top:10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .todo{border:1.5px dashed var(--faint);border-radius:10px;padding:34px 22px;text-align:center;font:400 12px/1.6 var(--f-mono);color:var(--mid)}
-.note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:15px}
+.note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:13.5px}
 .note b{font:400 10.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--mid);display:block;margin-bottom:6px;text-transform:uppercase}
-table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:13.5px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--hair)}
 th{font:400 10.5px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--mid);text-transform:uppercase;border-bottom:1px solid var(--ink)}
-td:first-child{font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+td:first-child{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
 .recap{counter-reset:r;list-style:none;padding:0}
 .recap li{counter-increment:r;display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair)}
 .recap li::before{content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;background:var(--drop);color:#0f0f0f;font:500 13px/26px var(--f-body);text-align:center}
-.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:1px solid var(--ink);font-size:15px}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:1px solid var(--ink);font-size:13.5px}
 .next a{text-decoration:none}.next a:hover .t{text-decoration:underline;text-decoration-color:var(--drop)}
 .next .k{display:block;font:400 10.5px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--mid)}
-.next .t{font-size:19px}
+.next .t{font-size:15px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:8px 0 24px}
 .card{background:var(--card);border-radius:10px;padding:16px 18px;text-decoration:none;display:block}
 a.card:hover{outline:1px solid var(--drop)}
 .card .k{font:400 10.5px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--mid)}
-.card .v{font-size:18px;margin:6px 0 4px;line-height:1.3}
-.card p{font-size:14px;margin:0;color:var(--mid)}
+.card .v{font-size:15px;margin:6px 0 4px;line-height:1.3}
+.card p{font-size:12.5px;margin:0;color:var(--mid)}
 .card.soon{opacity:.55}
 .hp{display:inline-flex;gap:8px;align-items:center;font:400 11px/1 var(--f-mono);letter-spacing:.06em;color:var(--mid);margin-bottom:26px}
 article[hidden],section[hidden],main[hidden]{display:none}
@@ -122,7 +122,7 @@ main[lang="ko"]{word-break:keep-all}
   .series{display:none}
   main{padding-top:36px}
 }
-@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.lede{font-size:17px}td:first-child{white-space:normal}}
+@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.lede{font-size:15px}td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -332,8 +332,8 @@ main[lang="ko"]{word-break:keep-all}
 <main data-lang="ko" lang="ko" hidden>
 <section class="col" data-route="">
   <p class="cap">Orbit Score <span class="d">·</span> 튜토리얼</p>
-  <h1>Orbit Score를 기능 하나씩 배웁니다.</h1>
-  <p class="lede">스크린샷과 함께 단계별로 따라 하는 짧은 글입니다. 결과를 먼저 보여 주고, 어디에 있는지 짚은 뒤, 순서대로 따라 합니다. 글마다 짧은 영상도 함께 올라갑니다.</p>
+  <h1>Orbit Score를 기능별로 하나씩 익혀 봅니다.</h1>
+  <p class="lede">한 편에 기능 하나씩, 스크린샷을 보며 따라 하는 짧은 글입니다. 먼저 결과를 보고, 어디에 있는지 확인한 다음, 순서대로 해 봅니다. 편마다 짧은 영상도 함께 올릴 예정입니다.</p>
   <div class="hp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>영상은 헤드폰으로 들어 주세요</div>
   <div class="homeList"></div>
 </section>
@@ -341,51 +341,51 @@ main[lang="ko"]{word-break:keep-all}
 <article class="col" data-route="01-what-it-is" hidden>
   <p class="cap">01 <span class="d">·</span> 시작하기</p>
   <h1>Orbit Score 소개</h1>
-  <p class="lede">Orbit Score는 Ableton Live 세트의 트랙들을 청취자 주위의 공간에 놓습니다. 헤드폰(바이노럴)이나 최대 64개의 스피커로 듣고, 각 트랙의 움직임은 TouchDesigner 화면에서 보고 편집합니다.</p>
+  <p class="lede">Orbit Score는 Ableton Live 세트의 트랙들을 듣는 사람 주위 공간에 배치합니다. 헤드폰(바이노럴)으로도, 스피커 최대 64개로도 들을 수 있고, 트랙이 어떻게 움직이는지는 TouchDesigner 화면에서 보면서 편집합니다.</p>
   <figure>
     <div class="shot"><img src="media/ui-3d.jpg" alt="3D 뷰: 청취자 주위의 오브젝트 네 개와 오른쪽의 LIVE 탭" width="1280" height="718" loading="lazy"></div>
-    <figcaption>그림 1.1 · Live 세트의 트랙 네 개가 청취자 주위에 놓인 3D 뷰.</figcaption>
+    <figcaption>그림 1.1 · Live 세트의 트랙 네 개를 청취자 주위에 배치한 3D 뷰.</figcaption>
   </figure>
 
-  <h2><span class="n">01</span>두 부분, 각자의 일</h2>
-  <p>Orbit Score는 Max for Live 디바이스 세 개와 TouchDesigner 프로젝트 하나로 되어 있습니다. 소리는 모두 Live 안에서 만들어집니다. 디바이스가 각 트랙을 공간에 놓고 헤드폰이나 스피커로 보냅니다.</p>
-  <p>TouchDesigner 프로젝트는 보고 편집하는 곳입니다. 공간을 보여 주는 3D 뷰, 오브젝트 에디터, 그리고 스피커·룸·씬 등의 탭이 있습니다.</p>
+  <h2><span class="n">01</span>Live 디바이스와 TouchDesigner 화면</h2>
+  <p>Orbit Score는 Max for Live 디바이스 세 개와 TouchDesigner 프로젝트 하나로 이루어져 있습니다. 소리는 모두 Live 안에서 만들어집니다. 디바이스가 트랙마다 공간 속 위치를 정하고, 그 결과를 헤드폰이나 스피커로 보냅니다.</p>
+  <p>TouchDesigner 프로젝트에서는 이 공간을 보면서 편집합니다. 3D 뷰와 오브젝트 에디터가 있고, 스피커·룸·씬 같은 설정은 탭으로 나뉘어 있습니다.</p>
 
-  <h2><span class="n">02</span>트랙 하나가 오브젝트 하나</h2>
-  <p>Live에서 트랙 맨 끝에 <strong>Spatial Object</strong> 디바이스를 넣습니다. 그 트랙이 오브젝트가 되어 <strong>LIVE</strong> 탭과 3D 뷰에 점으로 나타납니다.</p>
+  <h2><span class="n">02</span>트랙마다 오브젝트 하나</h2>
+  <p>Live에서 트랙 맨 끝에 <strong>Spatial Object</strong>를 넣으면 그 트랙이 오브젝트가 됩니다. <strong>LIVE</strong> 탭 목록에 이름이 뜨고, 3D 뷰에는 점으로 나타납니다.</p>
   <figure>
     <div class="shot"><img src="media/dev-object.jpg" alt="Ableton Live의 Spatial Object 디바이스" width="863" height="198" loading="lazy"><span class="tag">ABLETON LIVE</span></div>
-    <figcaption>그림 1.2 · Ableton Live 트랙에 들어간 Spatial Object.</figcaption>
+    <figcaption>그림 1.2 · Live 트랙에 넣은 Spatial Object.</figcaption>
   </figure>
   <figure>
     <div class="shot narrow"><img src="media/ui-live.jpg" alt="트랙 네 개가 보이는 LIVE 탭" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
-    <figcaption>그림 1.3 · 같은 트랙이 Live의 트랙 순서대로 LIVE 탭에 나옵니다.</figcaption>
+    <figcaption>그림 1.3 · LIVE 탭. 트랙은 Live에서와 같은 순서로 나옵니다.</figcaption>
   </figure>
 
   <h2><span class="n">03</span>할 수 있는 것</h2>
-  <p><strong>움직이기.</strong> 오브젝트를 그대로 두거나, CIRCLE·FIG 8 같은 패턴을 주거나, 곡에 맞춰 따라갈 경로를 직접 그립니다.</p>
+  <p><strong>움직임.</strong> 제자리에 두거나, CIRCLE·FIG 8 같은 패턴을 주거나, 경로를 직접 그려서 곡에 맞춰 따라가게 할 수 있습니다.</p>
   <figure>
     <div class="shot"><img src="media/ui-editor.jpg" alt="오브젝트 에디터: 오브젝트 목록, 캔버스, MOTION이 있는 설정" width="1280" height="718" loading="lazy"><i class="ring" style="left:61%;top:13.5%;width:17.2%;height:20%"></i></div>
-    <figcaption>그림 1.4 · 오브젝트 에디터. MOTION에서 선택한 오브젝트의 움직임을 정합니다.</figcaption>
+    <figcaption>그림 1.4 · 오브젝트 에디터. 선택한 오브젝트의 움직임은 MOTION에서 정합니다.</figcaption>
   </figure>
-  <p><strong>방 만들기.</strong> 리버브와 초기 반사음으로 소리를 방향뿐 아니라 공간 안에 놓습니다.</p>
+  <p><strong>공간감.</strong> 리버브와 초기 반사음을 더하면, 방향만 있던 소리가 방 안에서 울리는 것처럼 들립니다.</p>
   <figure>
     <div class="shot narrow"><img src="media/ui-space.jpg" alt="패닝 모델과 룸 설정이 있는 SPACE 탭" width="376" height="412" loading="lazy"><i class="ring" style="left:2%;top:27%;width:96%;height:29%"></i></div>
-    <figcaption>그림 1.5 · SPACE 탭. ROOM에 리버브와 반사음이 있습니다.</figcaption>
+    <figcaption>그림 1.5 · SPACE 탭. 리버브와 반사음은 ROOM에 있습니다.</figcaption>
   </figure>
-  <p><strong>곡에 맞춰 바꾸기.</strong> 지금 배치와 움직임을 씬으로 저장하고, 곡이 진행되면서 씬을 옮겨 갑니다.</p>
+  <p><strong>씬 전환.</strong> 지금의 배치와 움직임을 씬으로 저장해 두고, 곡 흐름에 맞춰 씬을 바꿉니다.</p>
   <figure>
     <div class="shot"><img src="media/ui-scenes.jpg" alt="씬 두 개가 있는 SCENES 탭과 아래쪽 타임라인" width="1280" height="718" loading="lazy"><i class="ring" style="left:78.6%;top:22.4%;width:21%;height:6.4%"></i><i class="ring" style="left:.4%;top:89%;width:19.6%;height:8.6%"></i></div>
     <figcaption>그림 1.6 · SCENES 탭과 타임라인의 Intro, Verse 두 씬.</figcaption>
   </figure>
-  <p><strong>헤드폰으로 만들고 스피커로 재생하기.</strong> 같은 Live 세트를 헤드폰에서는 바이노럴로, 스피커 레이아웃에서는 스피커로 재생합니다. MONITOR로 바꿉니다.</p>
+  <p><strong>헤드폰에서 스피커로.</strong> 헤드폰으로 작업한 세트를 그대로 스피커로 틀 수 있습니다. 전환은 MONITOR에서 합니다.</p>
   <div class="two">
     <figure style="margin:0"><div class="shot"><img src="media/ui-live.jpg" alt="MONITOR: 끄기, 헤드폰용 바이노럴, 스피커" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:20.5%;width:96%;height:8%"></i></div><figcaption>그림 1.7 · LIVE 탭의 MONITOR.</figcaption></figure>
     <figure style="margin:0"><div class="shot"><img src="media/ui-speakerout.jpg" alt="스피커 레이아웃이 있는 SPEAKERS 탭" width="376" height="356" loading="lazy"><i class="ring" style="left:2%;top:21%;width:96%;height:7.6%"></i></div><figcaption>그림 1.8 · SPEAKERS 탭의 스피커 레이아웃.</figcaption></figure>
   </div>
 
   <h2><span class="n">04</span>시리즈 안내</h2>
-  <p>다섯 부분, 열여섯 편의 짧은 글입니다. 한 편에 기능 하나씩 다루고, 짧은 영상이 함께 올라갑니다.</p>
+  <p>모두 열여섯 편이고, 다섯 묶음으로 나뉩니다. 편마다 기능 하나를 다루고, 짧은 영상도 함께 올라갑니다.</p>
   <div class="seriesInPost"></div>
   <div class="next"><span></span><a href="#02-install"><span class="k">다음 · 02</span><span class="t">설치와 첫 소리 →</span></a></div>
 </article>
@@ -393,61 +393,61 @@ main[lang="ko"]{word-break:keep-all}
 <article class="col" data-route="02-install" hidden>
   <p class="cap">02 <span class="d">·</span> 시작하기</p>
   <h1>설치와 첫 소리</h1>
-  <p class="lede">이 글을 마치면 헤드폰으로 트랙 하나가 머리 주위를 도는 소리를 듣게 됩니다. 디바이스와 프로젝트만 있으면 되고, 스피커는 시리즈 뒤쪽에서 다룹니다.</p>
+  <p class="lede">이번 편을 따라 하면 헤드폰에서 트랙 하나가 머리 주위를 도는 소리를 들을 수 있습니다. 디바이스와 프로젝트만 있으면 되고, 스피커 설정은 나중 편에서 다룹니다.</p>
   <figure>
-    <div class="shot"><img src="media/c-canvas.jpg" alt="오브젝트 에디터에서 청취자 주위를 도는 오브젝트와 점선 경로" width="605" height="440" loading="lazy"></div>
-    <figcaption>그림 2.1 · 오늘의 목표: 청취자 주위로 옮길 수 있는 트랙.</figcaption>
+    <div class="shot"><img src="media/c-canvas.jpg" alt="오브젝트 에디터에서 청취자 주위를 도는 오브젝트와 점선 궤적" width="605" height="440" loading="lazy"></div>
+    <figcaption>그림 2.1 · 목표: 청취자 주위로 자유롭게 옮길 수 있는 트랙.</figcaption>
   </figure>
 
-  <h2><span class="n">01</span>내려받은 것</h2>
-  <p>두 부분입니다. <code>Spatialize M4L</code> 폴더에는 Ableton Live용 Max for Live 디바이스가, Orbit Score 프로젝트 폴더에는 TouchDesigner 프로젝트(<code>.toe</code>)가 들어 있습니다.</p>
-  <div class="note"><b>프로젝트는 폴더째로</b><code>.toe</code>는 전용 폴더에 두고, 옮길 때는 파일만이 아니라 폴더 전체를 옮기세요.</div>
+  <h2><span class="n">01</span>받은 파일 확인</h2>
+  <p>두 가지가 들어 있습니다. <code>Spatialize M4L</code> 폴더에는 Ableton Live에서 쓸 Max for Live 디바이스가 있고, Orbit Score 프로젝트 폴더에는 TouchDesigner 프로젝트(<code>.toe</code>)가 있습니다.</p>
+  <div class="note"><b>프로젝트는 폴더째로</b>옮길 때는 <code>.toe</code> 파일만 빼 가지 말고 폴더 전체를 옮기세요.</div>
 
-  <h2><span class="n">02</span>Live에 디바이스 추가</h2>
-  <p>Live 브라우저에서 <strong>Places → Add Folder…</strong>를 고르고 <code>Spatialize M4L</code> 폴더를 선택합니다. 이제 브라우저에 디바이스가 보입니다.</p>
+  <h2><span class="n">02</span>Live에 디바이스 폴더 추가</h2>
+  <p>Live 브라우저의 Places에서 <strong>Add Folder…</strong>를 눌러 <code>Spatialize M4L</code> 폴더를 고릅니다. 그러면 브라우저에서 디바이스를 바로 꺼내 쓸 수 있습니다.</p>
   <figure>
     <div class="two">
-      <div class="shot"><img src="media/live-addfolder.png" alt="Live's Places list with Spatialize M4L added, above Add Folder…" width="296" height="128" loading="lazy"></div>
-      <div class="shot"><img src="media/live-devices.png" alt="Spatial Renderer, Spatial Output, Spatial Object and Spatial Master in the Spatialize M4L folder" width="410" height="148" loading="lazy"></div>
+      <div class="shot"><img src="media/live-addfolder.png" alt="Live의 Places에 추가한 Spatialize M4L과 그 아래 Add Folder…" width="296" height="128" loading="lazy"></div>
+      <div class="shot"><img src="media/live-devices.png" alt="Spatialize M4L 폴더 안의 Spatial Renderer, Spatial Output, Spatial Object, Spatial Master" width="410" height="148" loading="lazy"></div>
     </div>
-    <figcaption>그림 2.2 · Places에 추가된 Spatialize M4L과 그 안의 디바이스.</figcaption>
+    <figcaption>그림 2.2 · Places에 추가한 Spatialize M4L 폴더와 그 안의 디바이스.</figcaption>
   </figure>
 
   <h2><span class="n">03</span>Main 트랙에 Spatial Master</h2>
-  <p><strong>Spatial Master</strong>를 Main 트랙에 끌어다 놓습니다. 세트에 하나면 됩니다. 헤드폰으로 들으려면 <strong>Render mode</strong>를 <strong>Binaural</strong>로 둡니다.</p>
+  <p><strong>Spatial Master</strong>는 세트에 하나만 있으면 됩니다. Main 트랙에 끌어다 놓고, 헤드폰으로 들을 거라면 <strong>Render mode</strong>를 <strong>Binaural</strong>로 바꿉니다.</p>
   <figure>
     <div class="shot mid"><img src="media/dev-master.jpg" alt="Ableton Live의 Spatial Master 디바이스" width="437" height="199" loading="lazy"><i class="ring" style="left:21%;top:52.5%;width:17.4%;height:14%"></i><span class="tag">ABLETON LIVE</span></div>
-    <figcaption>그림 2.3 · Spatial Master. 헤드폰이면 Render mode를 Binaural로.</figcaption>
+    <figcaption>그림 2.3 · Spatial Master. 헤드폰으로 들을 때는 Render mode를 Binaural로.</figcaption>
   </figure>
-  <figure><div class="todo">ABLETON 캡처 추가 예정<br>Main 트랙의 Spatial Master, Binaural 켠 상태</div></figure>
+  <figure><div class="todo">ABLETON 캡처 추가 예정<br>Main 트랙에 넣은 Spatial Master (Binaural 선택)</div></figure>
 
   <h2><span class="n">04</span>트랙 끝에 Spatial Object</h2>
-  <p>소리가 있는 트랙의 디바이스 체인 맨 끝에 <strong>Spatial Object</strong>를 넣습니다. 타악기 루프처럼 짧고 또렷한 소리가 방향을 듣기 쉽습니다.</p>
+  <p>소리가 나는 트랙의 디바이스 체인 맨 끝에 <strong>Spatial Object</strong>를 넣습니다. 방향을 확인하기에는 타악기 루프처럼 짧고 또렷한 소리가 좋습니다.</p>
   <figure>
     <div class="shot"><img src="media/dev-object.jpg" alt="Ableton Live의 Spatial Object 디바이스" width="863" height="198" loading="lazy"><span class="tag">ABLETON LIVE</span></div>
-    <figcaption>그림 2.4 · Spatial Object. 체인의 맨 끝에 둡니다.</figcaption>
+    <figcaption>그림 2.4 · Spatial Object는 체인 맨 끝에 둡니다.</figcaption>
   </figure>
-  <figure><div class="todo">ABLETON 캡처 추가 예정<br>Spatial Object가 맨 끝에 있는 트랙의 디바이스 체인</div></figure>
+  <figure><div class="todo">ABLETON 캡처 추가 예정<br>디바이스 체인 맨 끝에 Spatial Object를 넣은 트랙</div></figure>
 
   <h2><span class="n">05</span>프로젝트 열기</h2>
-  <p>TouchDesigner에서 Orbit Score <code>.toe</code>를 엽니다. 둘 다 열려 있으면 Live와 자동으로 연결됩니다. 트랙이 <strong>LIVE</strong> 탭과 3D 뷰에 색깔 점으로 나타납니다.</p>
+  <p>TouchDesigner에서 Orbit Score <code>.toe</code> 파일을 엽니다. Live가 켜져 있으면 따로 설정하지 않아도 연결됩니다. 연결되면 <strong>LIVE</strong> 탭에 트랙이 뜨고, 3D 뷰에 색깔 점이 나타납니다.</p>
   <figure>
     <div class="shot narrow"><img src="media/ui-live.jpg" alt="트랙 목록이 보이는 LIVE 탭" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
-    <figcaption>그림 2.5 · Spatial Object가 있는 트랙이 LIVE 탭에 나옵니다.</figcaption>
+    <figcaption>그림 2.5 · Spatial Object를 넣은 트랙이 LIVE 탭에 나타납니다.</figcaption>
   </figure>
 
   <h2><span class="n">06</span>움직여 보기</h2>
-  <p>Live에서 재생합니다. 화면 위쪽에서 <strong>OBJECT EDITOR</strong>로 바꾸고 점을 청취자 주위로 끌어 봅니다. 소리가 옆으로, 뒤로, 다시 앞으로 따라옵니다.</p>
+  <p>Live에서 재생을 누릅니다. 화면 위쪽에서 <strong>OBJECT EDITOR</strong>로 넘어가 점을 청취자 주위로 끌어 보세요. 점을 옆으로, 뒤로 옮기면 소리도 그쪽으로 따라갑니다.</p>
 
   <h2><span class="n">07</span>Live 세트 저장</h2>
-  <p>화면에서 바꾼 것은 Live 세트에 저장됩니다. <kbd>Ctrl</kbd> + <kbd>S</kbd>(macOS는 <kbd>Cmd</kbd> + <kbd>S</kbd>)로 저장해야 남습니다.</p>
+  <p>화면에서 바꾼 설정은 Live 세트에 저장됩니다. <kbd>Ctrl</kbd> + <kbd>S</kbd>(macOS는 <kbd>Cmd</kbd> + <kbd>S</kbd>)로 저장해 두세요. 저장하지 않으면 남지 않습니다.</p>
 
   <h2><span class="n">—</span>정리</h2>
   <ol class="recap">
-    <li>Main 트랙에 Spatial Master, Render mode는 Binaural.</li>
-    <li>공간에 놓을 트랙마다 맨 끝에 Spatial Object.</li>
-    <li>프로젝트를 열면 Live와 자동으로 연결.</li>
-    <li>점을 끌어 보고, Live 세트를 저장.</li>
+    <li>Main 트랙에 Spatial Master를 넣고 Render mode를 Binaural로</li>
+    <li>공간에 놓을 트랙마다 맨 끝에 Spatial Object</li>
+    <li>프로젝트를 열면 Live와 알아서 연결</li>
+    <li>점을 끌어 보고 Live 세트 저장</li>
   </ol>
   <div class="next"><a href="#01-what-it-is"><span class="k">이전 · 01</span><span class="t">← Orbit Score 소개</span></a><span><span class="k">다음 예정 · 03</span><span class="t">화면 한 바퀴</span></span></div>
 </article>
@@ -455,60 +455,60 @@ main[lang="ko"]{word-break:keep-all}
 <article class="col" data-route="05-motion" hidden>
   <p class="cap">05 <span class="d">·</span> 오브젝트</p>
   <h1>움직임 패턴</h1>
-  <p class="lede">오브젝트는 가만히 있거나, 패턴을 따르거나, 직접 그린 경로를 따릅니다. 이 글에서는 패턴 여섯 가지와 그 모양을 정하는 RATE, SIZE를 다룹니다.</p>
+  <p class="lede">오브젝트는 제자리에 있을 수도 있고, 정해진 패턴이나 직접 그린 경로를 따라 움직일 수도 있습니다. 이번 편에서는 패턴 여섯 가지와, 움직임의 속도와 범위를 정하는 RATE, SIZE를 다룹니다.</p>
   <figure>
-    <div class="shot"><img src="media/c-canvas.jpg" alt="오브젝트 에디터에 보이는 여러 오브젝트의 점선 움직임" width="605" height="440" loading="lazy"></div>
-    <figcaption>그림 5.1 · 패턴마다 오브젝트 색의 점선 도형이 남습니다.</figcaption>
+    <div class="shot"><img src="media/c-canvas.jpg" alt="오브젝트 에디터에 그려진 여러 오브젝트의 점선 궤적" width="605" height="440" loading="lazy"></div>
+    <figcaption>그림 5.1 · 패턴을 주면 오브젝트 색깔의 점선으로 궤적이 그려집니다.</figcaption>
   </figure>
 
   <h2><span class="n">01</span>어디에 있나</h2>
-  <p>화면 위쪽에서 <strong>OBJECT EDITOR</strong>로 바꾸고 목록에서 오브젝트를 고릅니다. 오른쪽 설정 열에 <strong>MOTION</strong>이 있습니다.</p>
+  <p>화면 위쪽에서 <strong>OBJECT EDITOR</strong>로 넘어가 목록에서 오브젝트를 고릅니다. <strong>MOTION</strong>은 오른쪽 설정 칸에 있습니다.</p>
   <figure>
     <div class="shot"><img src="media/ui-editor.jpg" alt="오브젝트 에디터. OBJECT EDITOR 전환 버튼과 MOTION 영역 표시" width="1280" height="718" loading="lazy"><i class="ring" style="left:6.6%;top:.6%;width:8.6%;height:3.6%"></i><i class="ring" style="left:61%;top:13.5%;width:17.2%;height:20%"></i></div>
-    <figcaption>그림 5.2 · OBJECT EDITOR 전환 버튼과 오른쪽의 MOTION.</figcaption>
+    <figcaption>그림 5.2 · OBJECT EDITOR 전환 버튼과 오른쪽 MOTION.</figcaption>
   </figure>
 
   <h2><span class="n">02</span>패턴 고르기</h2>
-  <p>MOTION에는 세 가지가 있습니다. <strong>STATIC</strong>은 제자리에 둡니다. 가운데 목록에 패턴이 들어 있고, 눌러서 바꿉니다. <strong>PATH</strong>는 직접 그린 경로를 따르며, 다음 글에서 다룹니다.</p>
+  <p>MOTION에는 버튼이 세 개 있습니다. <strong>STATIC</strong>은 움직이지 않게 고정하고, 가운데 목록을 누르면 패턴을 고를 수 있습니다. <strong>PATH</strong>는 직접 그린 경로를 따라가는 기능으로, 다음 편에서 다룹니다.</p>
   <figure>
-    <div class="shot mid"><img src="media/c-motion.jpg" alt="MOTION 영역: STATIC, FIG 8로 된 패턴 목록, PATH, X Y Z, RATE, SIZE" width="310" height="147" loading="lazy"><i class="ring" style="left:31.5%;top:22%;width:38.5%;height:18%"></i></div>
-    <figcaption>그림 5.3 · 패턴 목록. 여기서는 FIG 8.</figcaption>
+    <div class="shot mid"><img src="media/c-motion.jpg" alt="MOTION 영역: STATIC, FIG 8이 선택된 패턴 목록, PATH, X Y Z, RATE, SIZE" width="310" height="147" loading="lazy"><i class="ring" style="left:31.5%;top:22%;width:38.5%;height:18%"></i></div>
+    <figcaption>그림 5.3 · 패턴 목록. 지금은 FIG 8이 선택된 상태입니다.</figcaption>
   </figure>
   <table>
     <thead><tr><th>패턴</th><th>움직임</th></tr></thead>
     <tbody>
-      <tr><td>CIRCLE</td><td>제자리를 중심으로 원을 그립니다.</td></tr>
-      <tr><td>FIG 8</td><td>8자를 그립니다.</td></tr>
-      <tr><td>SPIRAL</td><td>나선을 그립니다.</td></tr>
-      <tr><td>PING</td><td>앞뒤로 오갑니다.</td></tr>
-      <tr><td>RANDOM</td><td>제자리 근처를 부드럽게 떠돕니다.</td></tr>
-      <tr><td>CHAOS</td><td>부드럽지만 반복되지 않고, 가끔 청취자 가까이 지나갑니다.</td></tr>
+      <tr><td>CIRCLE</td><td>자기 위치를 중심으로 원을 그리며 돕니다.</td></tr>
+      <tr><td>FIG 8</td><td>8자를 그리며 움직입니다.</td></tr>
+      <tr><td>SPIRAL</td><td>나선을 그리며 움직입니다.</td></tr>
+      <tr><td>PING</td><td>앞뒤로 왔다 갔다 합니다.</td></tr>
+      <tr><td>RANDOM</td><td>자기 위치 근처를 부드럽게 떠돕니다.</td></tr>
+      <tr><td>CHAOS</td><td>부드럽게 움직이지만 같은 궤적을 되풀이하지 않고, 가끔 청취자 바로 옆을 스쳐 갑니다.</td></tr>
     </tbody>
   </table>
 
   <h2><span class="n">03</span>RATE와 SIZE</h2>
-  <p><strong>RATE</strong>는 속도, <strong>SIZE</strong>는 움직임의 폭입니다. 값을 위아래로 끌거나, 더블클릭해서 입력합니다. <kbd>Enter</kbd>는 적용, <kbd>Esc</kbd>는 취소입니다. SIZE 슬라이더는 0에서 1까지지만, 입력하면 8까지 넣을 수 있습니다.</p>
+  <p><strong>RATE</strong>는 속도, <strong>SIZE</strong>는 움직이는 범위입니다. 값을 위아래로 끌어서 바꾸거나, 더블클릭해서 숫자를 직접 넣습니다. <kbd>Enter</kbd>로 적용하고 <kbd>Esc</kbd>로 취소합니다. SIZE 슬라이더는 0~1까지만 움직이지만, 숫자로 넣으면 8까지 키울 수 있습니다.</p>
   <figure>
     <div class="shot mid"><img src="media/c-motion.jpg" alt="MOTION 영역의 RATE와 SIZE" width="310" height="147" loading="lazy"><i class="ring" style="left:.6%;top:59%;width:98.6%;height:38.5%"></i></div>
-    <figcaption>그림 5.4 · RATE(속도)와 SIZE(폭).</figcaption>
+    <figcaption>그림 5.4 · RATE(속도)와 SIZE(범위).</figcaption>
   </figure>
 
-  <h2><span class="n">04</span>중심: X · Y · Z</h2>
-  <p>패턴을 켜면 <strong>X · Y · Z</strong> 줄이 나타납니다. 움직임의 중심을 정하는 값이라, 머리 둘레가 아니라 한쪽 옆에서 원을 그리게 할 수도 있습니다.</p>
+  <h2><span class="n">04</span>중심 옮기기: X · Y · Z</h2>
+  <p>패턴을 고르면 <strong>X · Y · Z</strong> 줄이 생깁니다. 움직임의 중심점을 정하는 값이라, 머리 둘레가 아니라 한쪽 옆에서 원을 그리게 할 수도 있습니다.</p>
   <figure>
     <div class="shot mid"><img src="media/c-motion.jpg" alt="MOTION 영역의 X Y Z 줄" width="310" height="147" loading="lazy"><i class="ring" style="left:.6%;top:41%;width:98.6%;height:18%"></i></div>
-    <figcaption>그림 5.5 · X · Y · Z로 움직임의 중심을 정합니다.</figcaption>
+    <figcaption>그림 5.5 · X · Y · Z로 움직임의 중심을 옮깁니다.</figcaption>
   </figure>
 
-  <h2><span class="n">05</span>여러 개를 한 번에</h2>
-  <p><kbd>Shift</kbd> 또는 <kbd>Ctrl</kbd> + 클릭(macOS는 <kbd>Cmd</kbd>)으로 오브젝트를 더 고르면, 설정이 고른 오브젝트 모두에 적용됩니다. 한 오브젝트의 움직임을 다른 오브젝트에 그대로 주려면 <strong>COPY SETTINGS</strong>와 <strong>PASTE</strong>를 씁니다. 위치는 복사되지 않습니다.</p>
+  <h2><span class="n">05</span>여러 개를 한꺼번에</h2>
+  <p><kbd>Shift</kbd>나 <kbd>Ctrl</kbd>을 누른 채(macOS는 <kbd>Cmd</kbd>) 클릭하면 오브젝트를 여러 개 고를 수 있고, 이때 바꾼 설정은 고른 오브젝트 모두에 들어갑니다. 한 오브젝트의 움직임을 다른 오브젝트에 똑같이 주고 싶다면 <strong>COPY SETTINGS</strong>로 복사해 <strong>PASTE</strong>로 붙여 넣으세요. 위치는 복사되지 않습니다.</p>
 
   <h2><span class="n">—</span>정리</h2>
   <ol class="recap">
-    <li>OBJECT EDITOR → 오브젝트 선택 → MOTION.</li>
-    <li>목록에서 패턴을 고릅니다.</li>
-    <li>RATE는 속도, SIZE는 폭.</li>
-    <li>X · Y · Z로 중심을 옮깁니다.</li>
+    <li>OBJECT EDITOR에서 오브젝트를 고르고 MOTION으로</li>
+    <li>목록에서 패턴 선택</li>
+    <li>RATE로 속도, SIZE로 범위 조절</li>
+    <li>X · Y · Z로 중심 이동</li>
   </ol>
   <div class="next"><a href="#02-install"><span class="k">이전 · 02</span><span class="t">← 설치와 첫 소리</span></a><span><span class="k">다음 예정 · 06</span><span class="t">PATH 그리기</span></span></div>
 </article>
@@ -518,8 +518,8 @@ main[lang="ko"]{word-break:keep-all}
 <script>
 {
   const S = [
-    [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['Tracks as objects in space, and what you can do with them.','트랙이 공간 속 오브젝트가 되는 방식과 할 수 있는 것.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','내려받기부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴']]]],
-    [['Objects','오브젝트'], [['04',['Position','위치']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지, RATE와 SIZE, 그리고 중심.']],['06',['Drawing a PATH','PATH 그리기']],['07',['Shape and rotation','모양과 회전']],['08',['Modulators','모듈레이터']]]],
+    [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['Tracks as objects in space, and what you can do with them.','Orbit Score가 무엇이고 무엇을 할 수 있는지.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴']]]],
+    [['Objects','오브젝트'], [['04',['Position','위치']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','PATH 그리기']],['07',['Shape and rotation','모양과 회전']],['08',['Modulators','모듈레이터']]]],
     [['Space','공간'], [['09',['Speakers','스피커']],['10',['Room','룸']],['11',['Distance','거리감']]]],
     [['Song structure','곡 구성'], [['12',['Groups','그룹']],['13',['Scenes','씬']],['14',['Timeline and AUTO SCENE','타임라인과 AUTO SCENE']],['15',['Morph pad','모프 패드']]]],
     [['Visuals','비주얼'], [['16',['Orbit Link','Orbit Link']]]],
