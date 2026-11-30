@@ -1060,10 +1060,31 @@ if (fs.existsSync(ASSETS)) {
 }
 // Standalone pages kept outside the site's templates and nav, published at
 // their own path (iverkim.com/<dir>/) exactly as they are. Not linked from the site.
-for (const dir of ['td-workshop', 'td-beginner-course', 'orbitscore-wiki', 'orbitscore-tutorial']) {
+for (const dir of ['td-workshop', 'td-beginner-course']) {
   const src = path.join(__dirname, dir), dest = path.join(OUT, dir);
   fs.rmSync(dest, { recursive: true, force: true });
   if (fs.existsSync(src)) fs.cpSync(src, dest, { recursive: true });
+}
+// Orbit Score: one site at iverkim.com/orbitscore/ — home, tutorials, wiki — built from three source folders.
+// The old addresses (/orbitscore-wiki/, /orbitscore-tutorial/) forward to the new ones, keeping ?lang= and #section.
+{
+  const OS = path.join(OUT, 'orbitscore');
+  fs.rmSync(OS, { recursive: true, force: true });
+  for (const [dir, to] of [['orbitscore-home', ''], ['orbitscore-wiki', 'wiki'], ['orbitscore-tutorial', 'tutorials']]) {
+    const src = path.join(__dirname, dir);
+    if (fs.existsSync(src)) fs.cpSync(src, path.join(OS, to), { recursive: true });
+  }
+  for (const f of ['PENDING.md']) fs.rmSync(path.join(OS, 'wiki', f), { force: true });
+  const forward = to => `<!doctype html><meta charset="utf-8"><title>Orbit Score</title><link rel="canonical" href="${to}">` +
+    `<script>location.replace('${to}'+location.search+location.hash)</script>` +
+    `<meta http-equiv="refresh" content="0;url=${to}"><a href="${to}">${to}</a>`;
+  for (const [old, to] of [['orbitscore-wiki', '/orbitscore/wiki/'], ['orbitscore-tutorial', '/orbitscore/tutorials/'],
+                           [path.join('orbitscore', 'orbitscore-wiki'), '/orbitscore/wiki/']]) {
+    const d = path.join(OUT, old);
+    fs.rmSync(d, { recursive: true, force: true });
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'index.html'), forward(to));
+  }
 }
 fs.writeFileSync(path.join(OUT, CSS_FILE), CSS);
 fs.writeFileSync(path.join(OUT, JS_FILE), JS);

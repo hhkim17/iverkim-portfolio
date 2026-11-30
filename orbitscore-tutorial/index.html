@@ -8,8 +8,8 @@
 <meta property="og:title" content="Orbit Score Tutorials">
 <meta property="og:description" content="Step-by-step tutorials for Orbit Score: spatial audio for Ableton Live and TouchDesigner">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://iverkim.com/orbitscore-tutorial/">
-<meta property="og:image" content="https://iverkim.com/orbitscore-tutorial/media/ui-3d.jpg">
+<meta property="og:url" content="https://iverkim.com/orbitscore/tutorials/">
+<meta property="og:image" content="https://iverkim.com/orbitscore/tutorials/media/ui-3d.jpg">
 <meta name="description" content="Step-by-step tutorials for Orbit Score, a spatial audio tool for Ableton Live and TouchDesigner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Roboto:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -174,6 +174,16 @@ h2.hit{animation:hit 1.6s ease-out}
 @keyframes hit{0%,30%{background:color-mix(in srgb,var(--drop) 30%,transparent)}100%{background:transparent}}
 .next .end .k,.next .end .t{color:var(--mid)}
 .lang select{appearance:none;-webkit-appearance:none;width:100%;font:400 11px/1 var(--f-body);letter-spacing:.06em;color:var(--ink);background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23777'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:3px;padding:10px 32px 10px 10px;cursor:pointer;min-height:36px}
+/* one bar on every Orbit Score page: home · tutorials · wiki · download */
+.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+.osnav a{text-decoration:none;color:var(--mid)}
+.osnav a:hover,.osnav a.on{color:var(--ink)}
+.osnav a.on{box-shadow:inset 0 -2px 0 var(--drop);padding-bottom:4px}
+.osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
+.osnav .lng{display:flex;gap:2px;margin-left:8px}
+.osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
+.osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
+@media (max-width:560px){.osnav{gap:14px;padding:12px 14px 2px;font-size:10px}.osnav .home{letter-spacing:.08em}}
 @media (max-width:860px){
   .page{grid-template-columns:minmax(0,1fr)}
   nav.side{position:static;height:auto;padding:20px 16px 6px}
@@ -212,12 +222,16 @@ h2.hit{animation:hit 1.6s ease-out}
   <div class="ob" style="--c:#b9ca74;--x:66%;--y:74%;--s:13vmax"><div class="cube" style="--t:76s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="ob" style="--c:#8f9886;--x:28%;--y:86%;--s:9.5vmax"><div class="cube" style="--t:58s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
+<header class="osnav" aria-label="Orbit Score">
+  <a class="home" href="/orbitscore/">Orbit Score</a>
+  <a class="on" href="/orbitscore/tutorials/">Tutorials</a><a href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/#download">Download</a>
+</header>
 <div class="page">
 <nav class="side" aria-label="Tutorials">
   <a href="#" class="brand"><img class="logo" src="media/logo.png" alt="Orbit Score" width="520" height="248"></a>
   <svg class="pname" viewBox="0 0 220 40" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Orbit Score" fill="currentColor"><rect x="11" y="1" width="8" height="8"/><rect x="51" y="1" width="8" height="8"/><rect x="91" y="1" width="8" height="8"/><rect x="141" y="1" width="8" height="8"/><rect x="161" y="1" width="8" height="8"/><rect x="211" y="1" width="8" height="8"/><rect x="1" y="11" width="8" height="8"/><rect x="21" y="11" width="8" height="8"/><rect x="51" y="11" width="8" height="8"/><rect x="61" y="11" width="8" height="8"/><rect x="81" y="11" width="8" height="8"/><rect x="91" y="11" width="8" height="8"/><rect x="101" y="11" width="8" height="8"/><rect x="131" y="11" width="8" height="8"/><rect x="151" y="11" width="8" height="8"/><rect x="171" y="11" width="8" height="8"/><rect x="201" y="11" width="8" height="8"/><rect x="211" y="11" width="8" height="8"/><rect x="11" y="21" width="8" height="8"/><rect x="31" y="21" width="8" height="8"/><rect x="41" y="21" width="8" height="8"/><rect x="71" y="21" width="8" height="8"/><rect x="91" y="21" width="8" height="8"/><rect x="111" y="21" width="8" height="8"/><rect x="121" y="21" width="8" height="8"/><rect x="141" y="21" width="8" height="8"/><rect x="161" y="21" width="8" height="8"/><rect x="181" y="21" width="8" height="8"/><rect x="191" y="21" width="8" height="8"/><rect x="211" y="21" width="8" height="8"/><rect x="31" y="31" width="8" height="8"/><rect x="71" y="31" width="8" height="8"/><rect x="101" y="31" width="8" height="8"/><rect x="111" y="31" width="8" height="8"/><rect x="181" y="31" width="8" height="8"/></svg>
   <div class="status">v0.9 BETA · 2026.11</div>
-  <div class="credit"><a href="https://iverkim.com/orbitscore-wiki/">go to Wiki</a><span class="dot"> · </span><span class="by">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span></div>
+  <div class="credit"><a href="/orbitscore/wiki/">go to Wiki</a><span class="dot"> · </span><span class="by">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span></div>
   <label class="lang"><select id="langSel" aria-label="Language"><option value="en">ENGLISH</option><option value="ko">한국어</option></select></label>
   <button type="button" class="sbtn" id="sbtn" aria-label="Search" aria-expanded="false" aria-controls="q"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
   <div class="sback" id="sback" aria-hidden="true"></div>
@@ -1048,7 +1062,7 @@ h2.hit{animation:hit 1.6s ease-out}
       <tr><td>/orbit/set/n/pos</td><td>Received: moves object n; send at least every 0.5 s</td></tr>
     </tbody>
   </table>
-  <p>The full list is in the <a href="../orbitscore-wiki/">wiki</a>. The example project <em>test Audiovisual.toe</em> opens on a START HERE panel that wires all of this for you.</p>
+  <p>The full list is in the <a href="/orbitscore/wiki/">wiki</a>. The example project <em>test Audiovisual.toe</em> opens on a START HERE panel that wires all of this for you.</p>
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
@@ -1879,7 +1893,7 @@ h2.hit{animation:hit 1.6s ease-out}
       <tr><td>/orbit/set/n/pos</td><td>받는 쪽: 오브젝트 n을 움직임. 0.5초 안에 한 번 이상 보내기</td></tr>
     </tbody>
   </table>
-  <p>전체 목록은 <a href="../orbitscore-wiki/">위키</a>에 있습니다. 예제 프로젝트 <em>test Audiovisual.toe</em>를 열면 START HERE 패널이 나오고, 여기서 고르기만 하면 연결을 알아서 해 줍니다.</p>
+  <p>전체 목록은 <a href="/orbitscore/wiki/">위키</a>에 있습니다. 예제 프로젝트 <em>test Audiovisual.toe</em>를 열면 START HERE 패널이 나오고, 여기서 고르기만 하면 연결을 알아서 해 줍니다.</p>
 
   <h2><span class="n">—</span>정리</h2>
   <ol class="recap">

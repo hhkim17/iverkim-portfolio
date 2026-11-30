@@ -8,9 +8,12 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 (nothing)
 
+## Addresses (from 2026-12-01)
 
-- 2026-12-01 · Trademark line in the footer (EN and KO), next to the HRTF credit: "Ableton and Live are trademarks of Ableton AG; Max and Max for Live of Cycling '74; TouchDesigner of Derivative Inc. Orbit Score is an independent product, not affiliated with or endorsed by them or by other spatial audio software makers." Where the wiki names SPAT Revolution, 4DSOUND or WFSCollider, keep it factual. Always write the full name "Orbit Score", never "Orbit" alone.
-- 2026-12-01 · **HRTF credit (required)** (a Credits / third-party line in the wiki, e.g. in the overview footer or the Binaural section, EN and KO): "Binaural rendering uses the MIT Media Lab KEMAR HRTF measurements: Bill Gardner and Keith Martin, *HRTF Measurements of a KEMAR Dummy-Head Microphone*, MIT Media Lab Perceptual Computing Technical Report #280, 1994." The data is free for commercial use on condition that the authors are cited, so this must be visible. Same line added to LICENSE.txt and the device README.
+- Home: iverkim.com/orbitscore/ (source folder `orbitscore-home/`)
+- Tutorials: iverkim.com/orbitscore/tutorials/ (source `orbitscore-tutorial/`)
+- Wiki: iverkim.com/orbitscore/wiki/ (source `orbitscore-wiki/`)
+- The old /orbitscore-wiki/ and /orbitscore-tutorial/ forward to the new ones (build-c.js). Tutorial edits are now made in the wiki chat.
 
 ## Screenshot and video theme (from 2026-12-01)
 
@@ -25,6 +28,7 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 ## Done
 
+- 2026-12-01 · Trademark line and HRTF credit in the wiki footer (EN and KO), and on the home page footer. No mention of SPAT Revolution, 4DSOUND or WFSCollider in the wiki; "Orbit Score" written in full.
 - 2026-12-01 · Wiki trimmed to reference: step-by-step text moved to the tutorial; each section links its tutorial posts ("Step by step →"). Removed: 3D-view how-to (01.2), motion/group how-to prose, the morph pad paragraphs (now a table), the Orbit Link examples with FIG. 6.1–6.3, and the pictures ui-group, ui-editor-set, ui-speakerout, ui-space, ui-transition, ui-palette. New pictures from the 2x set: ui-editor (2.1), ui-scenes (5.1), ui-3d (7.1), ui-live (7.2). SPACE tab, SCENES tab, Orbit Link viewer and new-logo items are closed by this.
 - 2026-11-30 · `steered` renamed to `orblink_out` (06 OSC sent table, and the Position row of the OrbitLink_In channel table).
 - 2026-11-30 · Read channels by name (06, after the OrbitLink_In channel table).

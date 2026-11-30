@@ -9,8 +9,8 @@
 <meta property="og:title" content="Orbit Score Wiki">
 <meta property="og:description" content="Spatial audio for Ableton Live · Max for Live · TouchDesigner">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://iverkim.com/orbitscore-wiki/">
-<meta property="og:image" content="https://iverkim.com/orbitscore-wiki/media/ui-3d.jpg">
+<meta property="og:url" content="https://iverkim.com/orbitscore/wiki/">
+<meta property="og:image" content="https://iverkim.com/orbitscore/wiki/media/ui-3d.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Roboto:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
@@ -202,6 +202,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 .foot{display:flex;flex-wrap:wrap;gap:8px 28px}
 .foot a{color:var(--ink)}
 .copy{margin-top:10px}
+.legal{margin:10px 0 0;font:300 10px/1.6 var(--f-body);letter-spacing:0;color:var(--mid);max-width:720px}
 
 /* search: sidebar field, results float over the page */
 .srch{position:relative;margin:0 0 18px}
@@ -225,6 +226,16 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 @keyframes hit{0%,35%{background:color-mix(in srgb,var(--drop) 30%,transparent)}100%{background:transparent}}
 :root[data-view="classic"] .srch-r{box-shadow:none;border-color:#000;border-radius:0}
 :root[data-view="classic"] .srch input{border-radius:0}
+/* one bar on every Orbit Score page: home · tutorials · wiki · download */
+.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 var(--f-title);letter-spacing:.1em;text-transform:uppercase}
+.osnav a{text-decoration:none;color:var(--mid)}
+.osnav a:hover,.osnav a.on{color:var(--ink)}
+.osnav a.on{box-shadow:inset 0 -2px 0 var(--drop);padding-bottom:4px}
+.osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
+.osnav .lng{display:flex;gap:2px;margin-left:8px}
+.osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
+.osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
+@media (max-width:560px){.osnav{gap:14px;padding:12px 14px 2px;font-size:10px}.osnav .home{letter-spacing:.08em}}
 .menu{display:none}
 @media (max-width:860px){
   .page{display:block}
@@ -315,12 +326,16 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <span class="ob plane" style="--c:#7fa9dc;--r:-16deg;--rd:116.7s;--d:44.2s;--o:-36.7s"><i></i></span>
   <span class="ob line" style="--c:#f29ba6;--r:28deg;--rd:79.2s;--d:60s;--o:-14.2s"><i></i></span>
 </div>
+<header class="osnav" aria-label="Orbit Score">
+  <a class="home" href="/orbitscore/">Orbit Score</a>
+  <a href="/orbitscore/tutorials/">Tutorials</a><a class="on" href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/#download">Download</a>
+</header>
 <div class="page">
 <nav class="side" aria-label="Contents">
   <div class="brand logo"><img class="logo-img" src="media/orbs-logo.png?v=1130c" alt="ORBIT SCORE" width="120" height="57"></div>
   <svg class="pname" viewBox="0 0 220 40" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Orbit Score" fill="currentColor"><rect x="11" y="1" width="8" height="8"/><rect x="51" y="1" width="8" height="8"/><rect x="91" y="1" width="8" height="8"/><rect x="141" y="1" width="8" height="8"/><rect x="161" y="1" width="8" height="8"/><rect x="211" y="1" width="8" height="8"/><rect x="1" y="11" width="8" height="8"/><rect x="21" y="11" width="8" height="8"/><rect x="51" y="11" width="8" height="8"/><rect x="61" y="11" width="8" height="8"/><rect x="81" y="11" width="8" height="8"/><rect x="91" y="11" width="8" height="8"/><rect x="101" y="11" width="8" height="8"/><rect x="131" y="11" width="8" height="8"/><rect x="151" y="11" width="8" height="8"/><rect x="171" y="11" width="8" height="8"/><rect x="201" y="11" width="8" height="8"/><rect x="211" y="11" width="8" height="8"/><rect x="11" y="21" width="8" height="8"/><rect x="31" y="21" width="8" height="8"/><rect x="41" y="21" width="8" height="8"/><rect x="71" y="21" width="8" height="8"/><rect x="91" y="21" width="8" height="8"/><rect x="111" y="21" width="8" height="8"/><rect x="121" y="21" width="8" height="8"/><rect x="141" y="21" width="8" height="8"/><rect x="161" y="21" width="8" height="8"/><rect x="181" y="21" width="8" height="8"/><rect x="191" y="21" width="8" height="8"/><rect x="211" y="21" width="8" height="8"/><rect x="31" y="31" width="8" height="8"/><rect x="71" y="31" width="8" height="8"/><rect x="101" y="31" width="8" height="8"/><rect x="111" y="31" width="8" height="8"/><rect x="181" y="31" width="8" height="8"/></svg>
   <div class="status">v0.9 BETA · 2026.11</div>
-  <div class="credit"><a href="https://iverkim.com/orbitscore-tutorial/">go to Tutorial</a><span class="dot"> · </span><span class="by">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span></div>
+  <div class="credit"><a href="/orbitscore/tutorials/">go to Tutorial</a><span class="dot"> · </span><span class="by">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span></div>
   <button type="button" class="sbtn" id="sbtn" aria-label="Search" aria-expanded="false" aria-controls="q"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
   <div class="sback" id="sback" aria-hidden="true"></div>
   <div class="srch" role="search"><input id="q" type="search" placeholder="Search" aria-label="Search the wiki" autocomplete="off" spellcheck="false" aria-controls="qres" aria-expanded="false"><kbd>/</kbd><div class="srch-r" id="qres" role="listbox" hidden></div></div>
@@ -408,7 +423,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="setup">
   <div class="cap">01 — Installation</div>
   <h2>Installation</h2>
-  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#02-install">Tutorial 02 Install and first sound</a></p>
+  <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#02-install">Tutorial 02 Install and first sound</a></p>
   <div class="card dlc" id="download">
     <div class="k">Download</div>
     <div class="v">Orbit Score v0.9 beta</div>
@@ -416,7 +431,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
       <li><code>OrbitScore M4L</code> — the Max for Live devices for Ableton Live</li>
       <li><code>OrbitScore.tox</code> — the component you drop into TouchDesigner</li>
     </ul>
-    <span class="btn dl" aria-disabled="true">COMING SOON</span>
+    <a class="btn dl" href="/orbitscore/#download">GO TO DOWNLOAD →</a>
   </div>
   <h3>Requirements</h3>
   <ul>
@@ -474,7 +489,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="editor">
   <div class="cap">02 — Object editor</div>
   <h2>Object editor</h2>
-  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#04-position">Tutorial 04 Position</a> · <a href="https://iverkim.com/orbitscore-tutorial/#05-motion">05 Motion</a> · <a href="https://iverkim.com/orbitscore-tutorial/#06-path">06 PATH</a> · <a href="https://iverkim.com/orbitscore-tutorial/#07-shape">07 Shape</a> · <a href="https://iverkim.com/orbitscore-tutorial/#08-modulators">08 Modulators</a> · <a href="https://iverkim.com/orbitscore-tutorial/#12-groups">12 Groups</a></p>
+  <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#04-position">Tutorial 04 Position</a> · <a href="/orbitscore/tutorials/#05-motion">05 Motion</a> · <a href="/orbitscore/tutorials/#06-path">06 PATH</a> · <a href="/orbitscore/tutorials/#07-shape">07 Shape</a> · <a href="/orbitscore/tutorials/#08-modulators">08 Modulators</a> · <a href="/orbitscore/tutorials/#12-groups">12 Groups</a></p>
   <figure><img src="media/ui-editor.jpg?v=1201" alt="OBJECT EDITOR: object list on the left, canvas in the centre, settings on the right" loading="lazy" width="1600" height="900"><figcaption>FIG. 2.1 — Object list · canvas · settings</figcaption></figure>
   <p>The canvas shows the space from above: listener in the centre, front at the top. Edits are written to the Spatial Object in Live; changes made in Live appear here.</p>
 
@@ -557,7 +572,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="speakers">
   <div class="cap">03 — Speakers</div>
   <h2>Speaker playback</h2>
-  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#09-speakers">Tutorial 09 Speakers</a></p>
+  <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#09-speakers">Tutorial 09 Speakers</a></p>
   <p>Signal path: <strong>Spatial Objects → Spatial Renderer → OUT tracks → audio interface</strong>, entirely inside Live. An interface with one output per speaker is required; Dante and MADI devices appear as a single multichannel device.</p>
   <h3>Audio interface</h3>
   <div class="grid2">
@@ -598,7 +613,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="render">
   <div class="cap">04 — Room and distance</div>
   <h2>Room and distance</h2>
-  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#10-room">Tutorial 10 Room</a> · <a href="https://iverkim.com/orbitscore-tutorial/#11-distance">11 Distance</a></p>
+  <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#10-room">Tutorial 10 Room</a> · <a href="/orbitscore/tutorials/#11-distance">11 Distance</a></p>
   <h3>Room</h3>
   <p>One room is shared by all objects, on headphones and speakers. SPACE tab → <strong>ROOM</strong>: presets OFF · STUDIO · ROOM · HALL · CATHEDRAL; changing a value switches to CUSTOM. In CUSTOM, <span class="pill">SAVE PRESET</span> keeps the room under a name of its own; saved rooms appear in the preset list, and <span class="pill">DELETE</span> (click twice) removes the selected one.</p>
   <div class="tw"><table>
@@ -628,7 +643,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="scenes">
   <div class="cap">05 — Scenes</div>
   <h2>Scenes</h2>
-  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#13-scenes">Tutorial 13 Scenes</a> · <a href="https://iverkim.com/orbitscore-tutorial/#14-timeline">14 Timeline</a> · <a href="https://iverkim.com/orbitscore-tutorial/#15-morph">15 Morph pad</a></p>
+  <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#13-scenes">Tutorial 13 Scenes</a> · <a href="/orbitscore/tutorials/#14-timeline">14 Timeline</a> · <a href="/orbitscore/tutorials/#15-morph">15 Morph pad</a></p>
   <figure><img src="media/ui-scenes.jpg?v=1201" alt="SCENES tab in the sidebar and the timeline bar along the bottom with two linked locators, Intro and Verse" loading="lazy" width="1600" height="900"><figcaption>FIG. 5.1 — SCENES tab and the timeline with the arrangement clips</figcaption></figure>
   <p>A scene stores the position and motion of every object. Recalling it moves all objects there with a crossfade. Each scene is linked to a Live locator of the same name. Scenes are saved in the Live set and work without TouchDesigner.</p>
   <h3>SCENES tab</h3>
@@ -691,7 +706,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="link">
   <div class="cap">06 — Orbit Link</div>
   <h2>Orbit Link</h2>
-  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#16-orbit-link">Tutorial 16 Orbit Link</a></p>
+  <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#16-orbit-link">Tutorial 16 Orbit Link</a></p>
   <p>Orbit Link sends the objects' positions, levels, colours and the scene state as OSC to other projects, and receives positions and settings from them. Both components have an About page (product, version, author, copyright) with <strong>Open Wiki</strong>, which opens this page.</p>
   <h3>OrbitLink_In.tox</h3>
   <p>A TouchDesigner component that receives Orbit Score's data. Output <strong>objects_chop</strong> is a CHOP with <code>count</code> and <code>o1_x o1_y o1_z</code>, <code>o2_x</code> … per object, in Live's track order. Status shows <span class="mono">3 objects · live</span> while data arrives.</p>
@@ -773,7 +788,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ui">
   <div class="cap">07 — Screen reference</div>
   <h2>Screen reference</h2>
-  <p class="tl"><span>Step by step →</span> <a href="https://iverkim.com/orbitscore-tutorial/#03-screen">Tutorial 03 A tour of the screen</a></p>
+  <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#03-screen">Tutorial 03 A tour of the screen</a></p>
   <figure><img src="media/ui-3d.jpg?v=1201" alt="Orbit Score, 3D VIEW: the 3D space with the objects, the sidebar on the right, the timeline along the bottom" loading="lazy" width="1600" height="900"><figcaption>FIG. 7.1 — 3D VIEW, sidebar and timeline</figcaption></figure>
   <div class="tw"><table>
     <tr><th>Sidebar tab</th><th>Contents</th></tr>
@@ -915,6 +930,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <a href="mailto:studio@iverkim.com">STUDIO@IVERKIM.COM</a>
   </div>
   <div class="copy">© 2026 Iver Kim. All rights reserved.</div>
+  <p class="legal">Binaural rendering uses the MIT Media Lab KEMAR HRTF measurements: Bill Gardner and Keith Martin, <em>HRTF Measurements of a KEMAR Dummy-Head Microphone</em>, MIT Media Lab Perceptual Computing Technical Report #280, 1994.</p>
+  <p class="legal">Ableton and Live are trademarks of Ableton AG; Max and Max for Live of Cycling '74; TouchDesigner of Derivative Inc. Orbit Score is an independent product, not affiliated with or endorsed by them or by other spatial audio software makers.</p>
 </footer>
 </main>
 <main data-lang="ko" lang="ko" hidden>
@@ -978,7 +995,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-setup">
   <div class="cap">01 — Installation</div>
   <h2>설치</h2>
-  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#02-install">튜토리얼 02 설치와 첫 소리</a></p>
+  <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#02-install">튜토리얼 02 설치와 첫 소리</a></p>
   <div class="card dlc" id="ko-download">
     <div class="k">Download</div>
     <div class="v">Orbit Score v0.9 beta</div>
@@ -986,7 +1003,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
       <li><code>OrbitScore M4L</code> — Ableton Live용 Max for Live 디바이스</li>
       <li><code>OrbitScore.tox</code> — TouchDesigner에 넣는 컴포넌트</li>
     </ul>
-    <span class="btn dl" aria-disabled="true">준비 중</span>
+    <a class="btn dl" href="/orbitscore/#ko-download">다운로드 페이지로 →</a>
   </div>
   <h3>요구 사항</h3>
   <ul>
@@ -1044,7 +1061,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-editor">
   <div class="cap">02 — Object editor</div>
   <h2>오브젝트 에디터</h2>
-  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#04-position">튜토리얼 04 위치</a> · <a href="https://iverkim.com/orbitscore-tutorial/#05-motion">05 움직임</a> · <a href="https://iverkim.com/orbitscore-tutorial/#06-path">06 PATH</a> · <a href="https://iverkim.com/orbitscore-tutorial/#07-shape">07 모양</a> · <a href="https://iverkim.com/orbitscore-tutorial/#08-modulators">08 모듈레이터</a> · <a href="https://iverkim.com/orbitscore-tutorial/#12-groups">12 그룹</a></p>
+  <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#04-position">튜토리얼 04 위치</a> · <a href="/orbitscore/tutorials/#05-motion">05 움직임</a> · <a href="/orbitscore/tutorials/#06-path">06 PATH</a> · <a href="/orbitscore/tutorials/#07-shape">07 모양</a> · <a href="/orbitscore/tutorials/#08-modulators">08 모듈레이터</a> · <a href="/orbitscore/tutorials/#12-groups">12 그룹</a></p>
   <figure><img src="media/ui-editor.jpg?v=1201" alt="OBJECT EDITOR: 왼쪽 오브젝트 목록, 가운데 캔버스, 오른쪽 설정" loading="lazy" width="1600" height="900"><figcaption>FIG. 2.1 — 오브젝트 목록 · 캔버스 · 설정</figcaption></figure>
   <p>캔버스는 위에서 본 공간입니다(가운데가 청취자, 위쪽이 정면). 편집한 값은 Live의 Spatial Object에 기록되고, Live에서 바꾼 값은 여기 반영됩니다.</p>
 
@@ -1127,7 +1144,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-speakers">
   <div class="cap">03 — Speakers</div>
   <h2>스피커 재생</h2>
-  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#09-speakers">튜토리얼 09 스피커</a></p>
+  <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#09-speakers">튜토리얼 09 스피커</a></p>
   <p>신호 경로: <strong>Spatial Object → Spatial Renderer → OUT 트랙 → 오디오 인터페이스</strong>. 모두 Live 안에서 처리됩니다. 스피커 수만큼 출력이 있는 인터페이스가 필요하며, Dante와 MADI 장치는 하나의 다채널 장치로 인식됩니다.</p>
   <h3>오디오 인터페이스</h3>
   <div class="grid2">
@@ -1168,7 +1185,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-render">
   <div class="cap">04 — Room and distance</div>
   <h2>룸과 거리감</h2>
-  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#10-room">튜토리얼 10 룸</a> · <a href="https://iverkim.com/orbitscore-tutorial/#11-distance">11 거리감</a></p>
+  <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#10-room">튜토리얼 10 룸</a> · <a href="/orbitscore/tutorials/#11-distance">11 거리감</a></p>
   <h3>룸</h3>
   <p>모든 오브젝트가 하나의 룸을 공유하며 헤드폰과 스피커 모두에서 동작합니다. SPACE 탭 → <strong>ROOM</strong>: 프리셋 OFF · STUDIO · ROOM · HALL · CATHEDRAL. 값을 바꾸면 CUSTOM이 됩니다. CUSTOM에서 <span class="pill">SAVE PRESET</span>을 누르면 룸을 이름을 붙여 저장하고, 저장한 룸은 프리셋 목록에 나타납니다. <span class="pill">DELETE</span>(두 번 클릭)는 선택한 룸을 지웁니다.</p>
   <div class="tw"><table>
@@ -1198,7 +1215,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-scenes">
   <div class="cap">05 — Scenes</div>
   <h2>씬</h2>
-  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#13-scenes">튜토리얼 13 씬</a> · <a href="https://iverkim.com/orbitscore-tutorial/#14-timeline">14 타임라인</a> · <a href="https://iverkim.com/orbitscore-tutorial/#15-morph">15 모프 패드</a></p>
+  <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#13-scenes">튜토리얼 13 씬</a> · <a href="/orbitscore/tutorials/#14-timeline">14 타임라인</a> · <a href="/orbitscore/tutorials/#15-morph">15 모프 패드</a></p>
   <figure><img src="media/ui-scenes.jpg?v=1201" alt="사이드바 SCENES 탭과 아래쪽 타임라인 바, 연결된 로케이터 Intro와 Verse" loading="lazy" width="1600" height="900"><figcaption>FIG. 5.1 — SCENES 탭과 어레인지먼트 클립이 보이는 타임라인</figcaption></figure>
   <p>씬은 모든 오브젝트의 위치와 움직임을 저장합니다. 불러오면 오브젝트가 크로스페이드로 이동합니다. 씬은 같은 이름의 Live 로케이터와 연결되며, Live 세트에 저장되어 TouchDesigner 없이도 동작합니다.</p>
   <h3>SCENES 탭</h3>
@@ -1261,7 +1278,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-link">
   <div class="cap">06 — Orbit Link</div>
   <h2>Orbit Link</h2>
-  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#16-orbit-link">튜토리얼 16 Orbit Link</a></p>
+  <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#16-orbit-link">튜토리얼 16 Orbit Link</a></p>
   <p>Orbit Link는 오브젝트의 위치, 레벨, 색, 씬 상태를 OSC로 다른 프로젝트에 보내고, 다른 프로젝트에서 위치와 설정을 받습니다. 두 컴포넌트에는 About 페이지(제품, 버전, 제작자, 저작권)가 있고, <strong>Open Wiki</strong>를 누르면 이 위키가 열립니다.</p>
   <h3>OrbitLink_In.tox</h3>
   <p>Orbit Score의 데이터를 받는 TouchDesigner 컴포넌트입니다. 출력 <strong>objects_chop</strong>은 <code>count</code>와 오브젝트별 <code>o1_x o1_y o1_z</code>, <code>o2_x</code> …가 담긴 CHOP입니다(Live 트랙 순서). 데이터가 들어오는 동안 Status에 <span class="mono">3 objects · live</span>가 표시됩니다.</p>
@@ -1343,7 +1360,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-ui">
   <div class="cap">07 — Screen reference</div>
   <h2>화면 구성</h2>
-  <p class="tl"><span>따라 하기 →</span> <a href="https://iverkim.com/orbitscore-tutorial/#03-screen">튜토리얼 03 화면 한 바퀴</a></p>
+  <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#03-screen">튜토리얼 03 화면 한 바퀴</a></p>
   <figure><img src="media/ui-3d.jpg?v=1201" alt="Orbit Score 3D VIEW: 가운데 3D 공간과 오브젝트, 오른쪽 사이드바, 아래 타임라인" loading="lazy" width="1600" height="900"><figcaption>FIG. 7.1 — 3D VIEW, 사이드바, 타임라인</figcaption></figure>
   <div class="tw"><table>
     <tr><th>사이드바 탭</th><th>내용</th></tr>
@@ -1485,6 +1502,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <a href="mailto:studio@iverkim.com">STUDIO@IVERKIM.COM</a>
   </div>
   <div class="copy">© 2026 Iver Kim. All rights reserved.</div>
+  <p class="legal">바이노럴 렌더링에는 MIT Media Lab의 KEMAR HRTF 측정 데이터를 사용합니다: Bill Gardner, Keith Martin, <em>HRTF Measurements of a KEMAR Dummy-Head Microphone</em>, MIT Media Lab Perceptual Computing Technical Report #280, 1994.</p>
+  <p class="legal">Ableton과 Live는 Ableton AG의, Max와 Max for Live는 Cycling '74의, TouchDesigner는 Derivative Inc.의 상표입니다. Orbit Score는 독립 제품이며, 이들 회사나 다른 공간음향 소프트웨어 제작사와 제휴하거나 보증을 받지 않았습니다.</p>
 </footer>
 </main>
 
@@ -1535,7 +1554,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   var lang=(q==='ko'||q==='en')?q:(saved||'en');
   if(!q&&location.hash.indexOf('#ko-')===0) lang='ko';
   setLang(lang,false);
-  document.querySelectorAll('a[href*="orbitscore-tutorial/"]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('orbit-score-lang',sel.value);}catch(e){}});});
+  document.querySelectorAll('a[href*="/orbitscore/"]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('orbit-score-lang',sel.value);}catch(e){}});});
   sel.addEventListener('change',function(){
     var l=sel.value, id=(location.hash||'').replace('#','').replace(/^ko-/,'');
     setLang(l,true);
