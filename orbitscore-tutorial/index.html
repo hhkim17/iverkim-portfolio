@@ -334,7 +334,49 @@ main[lang="ko"]{word-break:keep-all}
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap"><li>The view in the middle: 3D VIEW to look, OBJECT EDITOR to work.</li><li>Drag to orbit, scroll to zoom, RESET VIEW to go back.</li><li>The sidebar tabs hold the settings.</li><li>The timeline follows the song.</li></ol>
-  <div class="next"><a href="#02-install"><span class="k">PREVIOUS · 02</span><span class="t">← Install and first sound</span></a><span><span class="k">COMING NEXT · 04</span><span class="t">Position</span></span></div>
+  <div class="next"><a href="#02-install"><span class="k">PREVIOUS · 02</span><span class="t">← Install and first sound</span></a><a href="#04-position"><span class="k">NEXT · 04</span><span class="t">Position →</span></a></div>
+</article>
+
+<article class="col" data-route="04-position" hidden>
+  <p class="cap">04 <span class="d">·</span> Objects</p>
+  <h1>Position</h1>
+  <p class="lede">Every object has a place around the listener. This post places one: by dragging, by typing exact values, or from its device in Live.</p>
+  <figure>
+    <div class="shot" style="max-width:607px"><img src="media/c-canvas.jpg" alt="Objects around the listener on the object editor canvas" width="605" height="440" loading="lazy"></div>
+    <figcaption>FIG. 4.1 · The object editor canvas, seen from above.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>Reading the canvas</h2>
+  <p>In <strong>OBJECT EDITOR</strong>, the canvas shows the space from above: the listener in the centre, the front at the top. The axes are coloured X red, Y green and Z blue, and the grid is the floor. The ball at the top right, with <strong>T · F · S</strong> under it, switches to a top, front or side view; drag inside the ball for any angle.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="The object editor with the view ball and the T F S buttons marked" width="1280" height="718" loading="lazy"><i class="ring" style="left:53.2%;top:9%;width:5.4%;height:11.6%"></i></div>
+    <figcaption>FIG. 4.2 · The view ball and T · F · S: top, front and side views.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>Drag the point</h2>
+  <p>Select an object in the list and set MOTION to <strong>STATIC</strong>, so it stays where you put it. Then drag its point on the canvas. The change goes straight to the Spatial Object in Live.</p>
+
+  <h2><span class="n">03</span>Type exact values</h2>
+  <p>The numbers at the top of the settings show where the object is. The button on the right switches them between <strong>AZIMUTH · ELEVATION · DISTANCE</strong> and <strong>X · Y · Z</strong>. Drag a number up or down, or double-click it to type one.</p>
+  <figure>
+    <div class="shot" style="max-width:314px"><img src="media/c-pos.png" alt="The position readout at the top of the settings, showing X Y Z, with the switch button marked" width="312" height="92" loading="lazy"><i class="ring" style="left:81%;top:10%;width:17.6%;height:26%"></i></div>
+    <figcaption>FIG. 4.3 · The position readout and its AED / XYZ switch.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+    <tbody><tr><td>AZIMUTH</td><td>Direction around you, ±180°. 0 is the front, plus is to the left</td></tr><tr><td>ELEVATION</td><td>Height, ±90°. 0 is ear level</td></tr><tr><td>DISTANCE</td><td>0 to 2. 1 is the speaker ring</td></tr></tbody>
+  </table>
+
+  <h2><span class="n">04</span>From the device in Live</h2>
+  <p>The same position is on the Spatial Object as the <strong>Azimuth</strong>, <strong>Elevation</strong> and <strong>Distance</strong> dials. They are ordinary Live parameters, so you can automate them or map them to a controller. With STATIC, the label above them reads POSITION; with a pattern, they set the centre of the motion instead.</p>
+  <figure>
+    <div class="shot"><img src="media/live-chain.jpg" alt="The Spatial Object device in Live with the Azimuth, Elevation and Distance dials marked" width="1450" height="254" loading="lazy"><i class="ring" style="left:23.4%;top:22%;width:13.4%;height:35%"></i><span class="tag" style="right:auto;left:10px;top:10px;bottom:auto">ABLETON LIVE</span></div>
+    <figcaption>FIG. 4.4 · Azimuth, Elevation and Distance on the Spatial Object. Here a pattern is on, so they set the centre of the motion.</figcaption>
+  </figure>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap"><li>OBJECT EDITOR: the canvas is seen from above, front at the top.</li><li>STATIC, then drag the point.</li><li>Type AZIMUTH · ELEVATION · DISTANCE for exact values.</li><li>Or use the dials on the Spatial Object in Live.</li></ol>
+  <div class="next"><a href="#03-screen"><span class="k">PREVIOUS · 03</span><span class="t">← A tour of the screen</span></a><a href="#05-motion"><span class="k">NEXT · 05</span><span class="t">Motion patterns →</span></a></div>
 </article>
 
 <!-- 05 -->
@@ -396,7 +438,7 @@ main[lang="ko"]{word-break:keep-all}
     <li>RATE for speed, SIZE for width.</li>
     <li>X · Y · Z to move the centre.</li>
   </ol>
-  <div class="next"><a href="#02-install"><span class="k">PREVIOUS · 02</span><span class="t">← Install and first sound</span></a><span><span class="k">COMING NEXT · 06</span><span class="t">Draw your own PATH</span></span></div>
+  <div class="next"><a href="#04-position"><span class="k">PREVIOUS · 04</span><span class="t">← Position</span></a><span><span class="k">COMING NEXT · 06</span><span class="t">Draw your own PATH</span></span></div>
 </article>
 </main>
 <main data-lang="ko" lang="ko" hidden>
@@ -570,7 +612,49 @@ main[lang="ko"]{word-break:keep-all}
 
   <h2><span class="n">—</span>정리</h2>
   <ol class="recap"><li>가운데 뷰: 볼 때는 3D VIEW, 작업할 때는 OBJECT EDITOR</li><li>드래그로 돌리고, 스크롤로 확대, RESET VIEW로 원위치</li><li>설정은 사이드바 탭에</li><li>타임라인은 곡 진행을 따라감</li></ol>
-  <div class="next"><a href="#02-install"><span class="k">이전 · 02</span><span class="t">← 설치와 첫 소리</span></a><span><span class="k">다음 예정 · 04</span><span class="t">위치</span></span></div>
+  <div class="next"><a href="#02-install"><span class="k">이전 · 02</span><span class="t">← 설치와 첫 소리</span></a><a href="#04-position"><span class="k">다음 · 04</span><span class="t">위치 →</span></a></div>
+</article>
+
+<article class="col" data-route="04-position" hidden>
+  <p class="cap">04 <span class="d">·</span> 오브젝트</p>
+  <h1>위치</h1>
+  <p class="lede">오브젝트마다 청취자 주위에 자리가 있습니다. 이번 편에서는 오브젝트를 끌어서, 숫자로, 또는 Live의 디바이스에서 원하는 자리에 놓아 봅니다.</p>
+  <figure>
+    <div class="shot" style="max-width:607px"><img src="media/c-canvas.jpg" alt="오브젝트 에디터 캔버스에 보이는 청취자 주위의 오브젝트" width="605" height="440" loading="lazy"></div>
+    <figcaption>그림 4.1 · 위에서 내려다본 오브젝트 에디터 캔버스.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>캔버스 읽기</h2>
+  <p><strong>OBJECT EDITOR</strong>의 캔버스는 공간을 위에서 내려다본 모습입니다. 가운데가 청취자이고 위쪽이 앞입니다. 축은 X 빨강, Y 초록, Z 파랑이고, 격자는 바닥입니다. 오른쪽 위의 공과 그 아래 <strong>T · F · S</strong> 버튼으로 위·앞·옆에서 보는 시점으로 바꿀 수 있고, 공 안을 드래그하면 원하는 각도로 돌려 볼 수 있습니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="시점 공과 T F S 버튼을 표시한 오브젝트 에디터" width="1280" height="718" loading="lazy"><i class="ring" style="left:53.2%;top:9%;width:5.4%;height:11.6%"></i></div>
+    <figcaption>그림 4.2 · 시점 공과 T · F · S(위, 앞, 옆).</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>점을 끌어서 옮기기</h2>
+  <p>목록에서 오브젝트를 고르고 MOTION을 <strong>STATIC</strong>으로 둡니다. 그래야 놓은 자리에 그대로 있습니다. 그다음 캔버스의 점을 끌어 옮기면, 바뀐 위치가 바로 Live의 Spatial Object에 들어갑니다.</p>
+
+  <h2><span class="n">03</span>숫자로 정확하게</h2>
+  <p>설정 칸 맨 위의 숫자가 지금 위치입니다. 오른쪽 버튼으로 <strong>AZIMUTH · ELEVATION · DISTANCE</strong>와 <strong>X · Y · Z</strong> 표시를 바꿀 수 있습니다. 숫자를 위아래로 끌거나, 더블클릭해서 직접 입력합니다.</p>
+  <figure>
+    <div class="shot" style="max-width:314px"><img src="media/c-pos.png" alt="설정 칸 맨 위의 위치 표시(X Y Z)와 전환 버튼" width="312" height="92" loading="lazy"><i class="ring" style="left:81%;top:10%;width:17.6%;height:26%"></i></div>
+    <figcaption>그림 4.3 · 위치 표시와 AED / XYZ 전환 버튼.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>값</th><th>뜻</th></tr></thead>
+    <tbody><tr><td>AZIMUTH</td><td>청취자 둘레의 방향, ±180°. 0이 정면이고 +는 왼쪽</td></tr><tr><td>ELEVATION</td><td>높이, ±90°. 0이 귀 높이</td></tr><tr><td>DISTANCE</td><td>0~2. 1이 스피커 링 거리</td></tr></tbody>
+  </table>
+
+  <h2><span class="n">04</span>Live 디바이스에서</h2>
+  <p>같은 위치가 Spatial Object의 <strong>Azimuth</strong>, <strong>Elevation</strong>, <strong>Distance</strong> 다이얼에도 있습니다. 일반 Live 파라미터라서 오토메이션을 그리거나 컨트롤러에 매핑할 수 있습니다. STATIC일 때는 다이얼 위에 POSITION이라고 표시되고, 패턴을 켜면 움직임의 중심을 정하는 값으로 바뀝니다.</p>
+  <figure>
+    <div class="shot"><img src="media/live-chain.jpg" alt="Azimuth, Elevation, Distance 다이얼을 표시한 Live의 Spatial Object" width="1450" height="254" loading="lazy"><i class="ring" style="left:23.4%;top:22%;width:13.4%;height:35%"></i><span class="tag" style="right:auto;left:10px;top:10px;bottom:auto">ABLETON LIVE</span></div>
+    <figcaption>그림 4.4 · Spatial Object의 Azimuth, Elevation, Distance. 지금은 패턴이 켜져 있어서 움직임의 중심을 정합니다.</figcaption>
+  </figure>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap"><li>OBJECT EDITOR 캔버스는 위에서 본 모습, 위쪽이 앞</li><li>STATIC으로 두고 점을 끌어 옮기기</li><li>정확한 값은 AZIMUTH · ELEVATION · DISTANCE에 입력</li><li>Live의 Spatial Object 다이얼로도 가능</li></ol>
+  <div class="next"><a href="#03-screen"><span class="k">이전 · 03</span><span class="t">← 화면 한 바퀴</span></a><a href="#05-motion"><span class="k">다음 · 05</span><span class="t">움직임 패턴 →</span></a></div>
 </article>
 
 <article class="col" data-route="05-motion" hidden>
@@ -631,7 +715,7 @@ main[lang="ko"]{word-break:keep-all}
     <li>RATE로 속도, SIZE로 범위 조절</li>
     <li>X · Y · Z로 중심 이동</li>
   </ol>
-  <div class="next"><a href="#02-install"><span class="k">이전 · 02</span><span class="t">← 설치와 첫 소리</span></a><span><span class="k">다음 예정 · 06</span><span class="t">PATH 그리기</span></span></div>
+  <div class="next"><a href="#04-position"><span class="k">이전 · 04</span><span class="t">← 위치</span></a><span><span class="k">다음 예정 · 06</span><span class="t">PATH 그리기</span></span></div>
 </article>
 </main>
 </div>
@@ -641,7 +725,7 @@ main[lang="ko"]{word-break:keep-all}
 {
   const S = [
     [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['How it works, and what you can do with it.','어떻게 돌아가는지, 무엇을 할 수 있는지.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴'],'03-screen',['The view, the sidebar, the timeline, and moving around.','뷰, 사이드바, 타임라인과 화면 조작.']]]],
-    [['Objects','오브젝트'], [['04',['Position','위치']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','PATH 그리기']],['07',['Shape and rotation','모양과 회전']],['08',['Modulators','모듈레이터']]]],
+    [['Objects','오브젝트'], [['04',['Position','위치'],'04-position',['Drag, type or automate where an object is.','끌기, 숫자 입력, 오토메이션으로 위치 정하기.']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','PATH 그리기']],['07',['Shape and rotation','모양과 회전']],['08',['Modulators','모듈레이터']]]],
     [['Space','공간'], [['09',['Speakers','스피커']],['10',['Room','룸']],['11',['Distance','거리감']]]],
     [['Song structure','곡 구성'], [['12',['Groups','그룹']],['13',['Scenes','씬']],['14',['Timeline and AUTO SCENE','타임라인과 AUTO SCENE']],['15',['Morph pad','모프 패드']]]],
     [['Visuals','비주얼'], [['16',['Orbit Link','Orbit Link']]]],
