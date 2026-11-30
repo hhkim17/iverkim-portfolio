@@ -770,6 +770,15 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>/orbit/set/morph</td><td>x y [on] — moves the morph pad and switches it on; on 0 switches it off</td></tr>
     <tr><td>/orbit/set/room/&lt;key&gt;</td><td>value; key = reverb · time · amount · reflections · walls · level</td></tr>
   </table></div>
+  <h3 id="two-computers">Two computers</h3>
+  <p>Live and the Orbit Score screen (<code>OrbitScore.tox</code>) run on the same computer; they connect over local UDP. Visuals can run on a second computer on the same network.</p>
+  <ol>
+    <li>On the visuals computer, find its IP address (for example 192.168.0.20).</li>
+    <li>On the audio computer, <strong>LOG</strong> tab → <strong>OSC OUT</strong>: set the host to that address and the port to 9010, then turn it ON.</li>
+    <li>On the visuals computer, drop in <code>OrbitLink_In.tox</code>, or listen on port 9010 in any OSC software. Status shows <em>3 objects · live</em> once data arrives.</li>
+    <li>To move objects from the visuals computer, send <code>/orbit/set/n/pos</code> to the audio computer's address, port 9011.</li>
+  </ol>
+  <p>For shows, use a wired network rather than Wi-Fi, and allow UDP 9010 and 9011 through the firewall on both computers.</p>
 </section>
 
 <!-- 07 -->
@@ -1311,6 +1320,15 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>/orbit/set/morph</td><td>x y [on] — Morph 패드를 움직이고 켭니다. on 0이면 끕니다</td></tr>
     <tr><td>/orbit/set/room/&lt;key&gt;</td><td>값. key = reverb · time · amount · reflections · walls · level</td></tr>
   </table></div>
+  <h3 id="ko-two-computers">Two computers</h3>
+  <p>Live와 Orbit Score 화면(<code>OrbitScore.tox</code>)은 같은 컴퓨터에서 실행합니다. 둘은 로컬 UDP로 연결됩니다. 비주얼은 같은 네트워크의 두 번째 컴퓨터에서 실행할 수 있습니다.</p>
+  <ol>
+    <li>비주얼 컴퓨터의 IP 주소를 확인합니다(예: 192.168.0.20).</li>
+    <li>오디오 컴퓨터에서 <strong>LOG</strong> 탭 → <strong>OSC OUT</strong>의 호스트를 그 주소로, 포트를 9010으로 두고 ON으로 켭니다.</li>
+    <li>비주얼 컴퓨터에 <code>OrbitLink_In.tox</code>를 넣거나, 다른 OSC 프로그램에서 9010번 포트를 받습니다. 데이터가 들어오면 Status에 <em>3 objects · live</em>가 표시됩니다.</li>
+    <li>비주얼 컴퓨터에서 오브젝트를 움직이려면 오디오 컴퓨터 주소의 9011번 포트로 <code>/orbit/set/n/pos</code>를 보냅니다.</li>
+  </ol>
+  <p>공연에서는 Wi-Fi보다 유선 네트워크를 쓰고, 두 컴퓨터 모두 방화벽에서 UDP 9010, 9011을 허용하세요.</p>
 </section>
 
 <!-- 07 -->
