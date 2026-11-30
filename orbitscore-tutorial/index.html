@@ -60,8 +60,9 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 .logo{width:104px;filter:invert(1)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo{filter:none}}
 :root[data-theme="dark"] .logo{filter:none}
-.status{font:400 10.5px/1.6 var(--f-mono);color:var(--mid);margin:10px 0 26px}
-.status a{text-decoration:none}.status a:hover{color:var(--ink)}
+.ttl{font:400 13px/1.4 var(--f-body);letter-spacing:.04em;margin:14px 0 4px}
+.status{font:400 10.5px/1.6 var(--f-mono);color:var(--mid);margin:0 0 26px}
+.status a{text-decoration:underline;text-decoration-color:var(--faint)}.status a:hover{color:var(--ink);text-decoration-color:var(--drop)}
 .grp{font:400 10.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--mid);margin:20px 0 6px 8px;text-transform:uppercase}
 .toc{list-style:none;margin:0;padding:0}
 .toc a,.toc span{display:flex;gap:10px;font:400 12.5px/1.4 var(--f-body);padding:6px 8px;text-decoration:none;color:var(--mid);border-radius:6px}
@@ -134,7 +135,8 @@ main[lang="ko"]{word-break:keep-all}
 <div class="page">
 <nav class="side" aria-label="Tutorials">
   <a href="#"><img class="logo" src="media/logo.png" alt="Orbit Score" width="520" height="248"></a>
-  <div class="status"><span id="stTut">Tutorials</span> · <a href="https://iverkim.com/orbitscore-wiki" id="stWiki">Wiki</a> · <a href="https://iverkim.com">Iver Kim</a></div>
+  <div class="ttl">Orbit Score Tutorials</div>
+  <div class="status">go to <a href="https://iverkim.com/orbitscore-wiki">Wiki</a> · Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></div>
   <label class="lang"><select id="langSel" aria-label="Language"><option value="en">ENGLISH</option><option value="ko">한국어</option></select></label>
   <div class="series" id="series"></div>
 </nav>
@@ -522,8 +524,6 @@ main[lang="ko"]{word-break:keep-all}
       items.map(([n, t, r, d]) => r ? '<a class="card" href="#' + r + '"><span class="k">' + n + '</span><div class="v">' + esc(t[k]) + '</div><p>' + esc(d[k]) + '</p></a>'
                                     : '<div class="card soon"><span class="k">' + n + ' · ' + soon + '</span><div class="v">' + esc(t[k]) + '</div></div>').join('') + '</div>').join('');
     document.querySelectorAll('.homeList,.seriesInPost').forEach(el => el.innerHTML = cards);
-    document.getElementById('stTut').textContent = k ? '튜토리얼' : 'Tutorials';
-    document.getElementById('stWiki').textContent = k ? '위키' : 'Wiki';
   }
   function route(top) {
     const m = mains.find(x => x.dataset.lang === lang);
