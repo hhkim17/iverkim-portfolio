@@ -137,7 +137,7 @@ a.card:hover{outline:1px solid var(--drop)}
 article[hidden],section[hidden],main[hidden]{display:none}
 main[lang="ko"]{word-break:keep-all}
 .lang{display:block;margin:0 0 8px}
-.sbtn{display:none}
+.sbtn,.sback{display:none}
 .srch{position:relative;margin:0 0 8px}
 .srch input{appearance:none;-webkit-appearance:none;width:100%;font:400 12px/1 var(--f-body);color:var(--ink);background:transparent;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:3px;padding:10px 30px 10px 30px;min-height:36px;outline:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' fill='none' stroke='%23777' stroke-width='1.6'%3E%3Ccircle cx='5.5' cy='5.5' r='4.5'/%3E%3Cpath d='M9 9l3.2 3.2'/%3E%3C/svg%3E") no-repeat 10px center}
@@ -167,10 +167,22 @@ h2.hit{animation:hit 1.6s ease-out}
   nav.side>.pname{margin-top:6px}
   nav.side>.credit{margin-bottom:16px}
   .credit .dot{display:inline}.credit .by{display:inline}
-  nav.side{position:relative}
+  nav.side{position:relative;overflow:visible}
   .sbtn{display:flex;align-items:center;justify-content:center;position:absolute;top:14px;right:10px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
   .sbtn:active,nav.side.s-open .sbtn{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-  .srch{display:none}nav.side.s-open .srch{display:block}   /* phones: the magnifier at the top right opens the search */
+  /* phones: the magnifier at the top right opens a rounded field just left of it, over a softly blurred page */
+  .srch{display:none}
+  nav.side.s-open{z-index:30}
+  nav.side.s-open .sback{display:block;position:fixed;inset:0;z-index:1;background:color-mix(in srgb,var(--sheet) 18%,transparent);
+    -webkit-backdrop-filter:blur(3.5px);backdrop-filter:blur(3.5px);animation:sfade .18s ease-out}
+  nav.side.s-open .sbtn{z-index:2}
+  nav.side.s-open .srch{display:block;position:absolute;z-index:2;top:14px;left:16px;right:56px;margin:0;animation:sgrow .2s ease-out;transform-origin:right center}
+  nav.side.s-open .srch input{height:40px;border-radius:12px;background-color:var(--bg);border-color:color-mix(in srgb,var(--ink) 30%,transparent);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+  nav.side.s-open .sres{position:absolute;z-index:2;top:62px;left:16px;right:16px;margin:0;max-height:calc(100vh - 90px);overflow-y:auto;
+    background:var(--bg);border:1px solid var(--hair);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:4px 0}
+  nav.side.s-open .sres a:last-child{border-bottom:0}
+  @keyframes sfade{from{opacity:0}}
+  @keyframes sgrow{from{opacity:0;transform:scaleX(.6)}}
   .srch input{font-size:16px}  /* 16px stops iOS zooming in */
   .srch kbd{display:none}
   main{padding-top:36px}
@@ -193,6 +205,7 @@ h2.hit{animation:hit 1.6s ease-out}
   <div class="credit"><a href="https://iverkim.com/orbitscore-wiki/">go to Wiki</a><span class="dot"> · </span><span class="by">Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span></div>
   <label class="lang"><select id="langSel" aria-label="Language"><option value="en">ENGLISH</option><option value="ko">한국어</option></select></label>
   <button type="button" class="sbtn" id="sbtn" aria-label="Search" aria-expanded="false" aria-controls="q"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
+  <div class="sback" id="sback" aria-hidden="true"></div>
   <div class="srch"><input type="search" id="q" autocomplete="off" spellcheck="false" aria-label="Search the tutorials" aria-controls="sres"><kbd aria-hidden="true">/</kbd></div>
   <div class="sres" id="sres" hidden role="listbox" aria-label="Search results"></div>
   <div class="series" id="series"></div>
@@ -1992,6 +2005,7 @@ h2.hit{animation:hit 1.6s ease-out}
     if (on) qIn.focus(); else { qIn.value = ''; search(); qIn.blur(); }
   }
   sbtn.addEventListener('click', () => openSearch(!nav.classList.contains('s-open')));
+  document.getElementById('sback').addEventListener('click', () => openSearch(false));
   qIn.addEventListener('input', search);
   qIn.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); mark(cur + 1); }
