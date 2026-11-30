@@ -17,9 +17,9 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 ## Screenshot and video theme (from 2026-12-01)
 
-- Wiki screenshots: WHITE theme (VIEW → THEME: WHITE)
-- Tutorial screenshots: BLACK theme
-- Tutorial videos: WHITE theme
+- Every screenshot (home, overview, wiki, tutorials) in BOTH themes: name.jpg = BLACK, name-light.jpg = WHITE (VIEW → THEME).
+  The page shows the one that matches its own light/dark mode; until a -light file exists, the BLACK one is shown.
+- Tutorial videos: WHITE theme only
 
 ## Pending (screenshots only)
 
