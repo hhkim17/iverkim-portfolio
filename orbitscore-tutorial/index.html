@@ -112,6 +112,17 @@ a.card:hover{outline:1px solid var(--drop)}
 .card p{font-size:12.5px;margin:0;color:var(--mid)}
 .card.soon{opacity:.55}
 .hp{display:inline-flex;gap:8px;align-items:center;font:400 11px/1 var(--f-mono);letter-spacing:.06em;color:var(--mid);margin-bottom:26px}
+.flow{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:22px 0 10px}
+.lane{background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--hair);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.lt{font:400 10.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--mid);margin:2px 2px 4px}
+.bx{background:var(--bg);border:1px solid var(--hair);border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.4}
+.bx b{font-weight:500;display:block}.bx span{color:var(--mid);font-size:12px}
+.bx.dim{border-style:dashed}
+.to{font:400 11px/1.4 var(--f-mono);color:var(--mid);padding:0 4px}
+.to i{font-style:normal;color:var(--drop)}
+.mid{font:400 11px/1.5 var(--f-mono);color:var(--mid);text-align:center}
+.mid i{display:block;font-style:normal;color:var(--drop);font-size:18px;line-height:1.2}
+@media (max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}.mid i{transform:rotate(90deg)}}
 article[hidden],section[hidden],main[hidden]{display:none}
 main[lang="ko"]{word-break:keep-all}
 .lang{display:block;margin:0 0 8px}
@@ -155,51 +166,42 @@ main[lang="ko"]{word-break:keep-all}
 <article class="col" data-route="01-what-it-is" hidden>
   <p class="cap">01 <span class="d">·</span> Getting started</p>
   <h1>What Orbit Score is</h1>
-  <p class="lede">Orbit Score places the tracks of an Ableton Live set in space around the listener. You hear it on headphones (binaural) or on up to 64 speakers, and you see and edit each track's movement on a TouchDesigner screen.</p>
+  <p class="lede">Orbit Score places the tracks of an Ableton Live set in space around the listener. You hear it on headphones or on speakers, and you see and edit the movement on a TouchDesigner screen.</p>
   <figure>
-    <div class="shot"><img src="media/ui-3d.jpg" alt="The 3D view: four tracks as objects around a listener, with the LIVE tab on the right" width="1280" height="718" loading="lazy"></div>
-    <figcaption>FIG. 1.1 · Four tracks of a Live set, placed around the listener in the 3D view.</figcaption>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="The 3D view: four tracks as objects around a listener" width="1280" height="718" loading="lazy"></div>
+    <figcaption>FIG. 1.1 · Four tracks of a Live set, placed around the listener.</figcaption>
   </figure>
 
-  <h2><span class="n">01</span>Two parts, two jobs</h2>
-  <p>Orbit Score is three Max for Live devices and one TouchDesigner component, <code>OrbitScore.tox</code>. All the sound is made inside Live. The devices place each track in space and send it to headphones or speakers.</p>
-  <p>The component is where you look and edit: a 3D view of the space, an object editor, and tabs for speakers, room, scenes and more.</p>
-
-  <h2><span class="n">02</span>One track, one object</h2>
-  <p>Put a <strong>Spatial Object</strong> device at the end of a track in Live. That track becomes an object: it shows up on the <strong>LIVE</strong> tab and as a point in the 3D view.</p>
-  <figure>
-    <div class="shot"><img src="media/dev-object.jpg" alt="The Spatial Object device in Ableton Live" width="863" height="198" loading="lazy"><span class="tag">ABLETON LIVE</span></div>
-    <figcaption>FIG. 1.2 · The Spatial Object device on a track in Ableton Live.</figcaption>
-  </figure>
-  <figure>
-    <div class="shot narrow"><img src="media/ui-live.jpg" alt="The LIVE tab listing four tracks" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
-    <figcaption>FIG. 1.3 · The same tracks on the LIVE tab, in Live's track order.</figcaption>
-  </figure>
-
-  <h2><span class="n">03</span>What you can do with it</h2>
-  <p><strong>Move it.</strong> Leave an object still, give it a pattern such as CIRCLE or FIG 8, or draw a path it follows in time with the song.</p>
-  <figure>
-    <div class="shot"><img src="media/ui-editor.jpg" alt="The object editor: object list, canvas, and settings with MOTION" width="1280" height="718" loading="lazy"><i class="ring" style="left:61%;top:13.5%;width:17.2%;height:20%"></i></div>
-    <figcaption>FIG. 1.4 · The object editor. MOTION sets how the selected object moves.</figcaption>
-  </figure>
-  <p><strong>Give it a room.</strong> Reverb and early reflections put the sounds in a space, not just in a direction.</p>
-  <figure>
-    <div class="shot narrow"><img src="media/ui-space.jpg" alt="The SPACE tab with panning model and room settings" width="376" height="412" loading="lazy"><i class="ring" style="left:2%;top:27%;width:96%;height:29%"></i></div>
-    <figcaption>FIG. 1.5 · The SPACE tab. ROOM holds reverb and reflections.</figcaption>
-  </figure>
-  <p><strong>Change it with the song.</strong> Save where everything is and how it moves as a scene, and move between scenes as the song goes on.</p>
-  <figure>
-    <div class="shot"><img src="media/ui-scenes.jpg" alt="The SCENES tab with two scenes, and the timeline at the bottom" width="1280" height="718" loading="lazy"><i class="ring" style="left:78.6%;top:22.4%;width:21%;height:6.4%"></i><i class="ring" style="left:.4%;top:89%;width:19.6%;height:8.6%"></i></div>
-    <figcaption>FIG. 1.6 · Two scenes, Intro and Verse, in the SCENES tab and on the timeline.</figcaption>
-  </figure>
-  <p><strong>Make it on headphones, play it on speakers.</strong> The same Live set plays binaurally on headphones or on a speaker layout, switched with MONITOR.</p>
-  <div class="two">
-    <figure style="margin:0"><div class="shot"><img src="media/ui-live.jpg" alt="MONITOR: off, binaural for headphones, speakers" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:20.5%;width:96%;height:8%"></i></div><figcaption>FIG. 1.7 · MONITOR on the LIVE tab.</figcaption></figure>
-    <figure style="margin:0"><div class="shot"><img src="media/ui-speakerout.jpg" alt="The SPEAKERS tab with the speaker layout" width="376" height="356" loading="lazy"><i class="ring" style="left:2%;top:21%;width:96%;height:7.6%"></i></div><figcaption>FIG. 1.8 · The speaker layout on the SPEAKERS tab.</figcaption></figure>
+  <h2><span class="n">01</span>How it works</h2>
+  <p>The sound never leaves Live. A <strong>Spatial Object</strong> on each track places that track in space and decides how it moves. The <strong>Spatial Master</strong> on the Main track switches between headphones (binaural) and speakers and links Live to the screen. For speakers, the <strong>Spatial Renderer</strong> mixes the objects onto your speaker layout.</p>
+  <p>In TouchDesigner, <code>OrbitScore.tox</code> is the screen. It shows where every object is, and when you move one there, the change goes back to its device in Live and is saved with the Live set.</p>
+  <div class="flow" role="img" aria-label="Diagram: each Live track has a Spatial Object; the Spatial Master switches between headphones and speakers, and the Spatial Renderer mixes for speakers; OrbitScore.tox in TouchDesigner shows positions and sends edits back.">
+    <div class="lane"><p class="lt">ABLETON LIVE</p>
+      <div class="bx"><b>Track 1 · Spatial Object</b><span>where it is, how it moves</span></div>
+      <div class="bx"><b>Track 2 · Spatial Object</b><span>where it is, how it moves</span></div>
+      <div class="bx m"><b>Spatial Master</b><span>on Main · headphones or speakers</span></div>
+      <div class="to"><i>→</i> headphones (binaural)</div>
+      <div class="bx dim"><b>Spatial Renderer</b><span>speakers only · up to 64</span></div>
+      <div class="to"><i>→</i> speakers</div>
+    </div>
+    <div class="mid">positions<i>⇄</i>edits</div>
+    <div class="lane"><p class="lt">TOUCHDESIGNER</p>
+      <div class="bx"><b>OrbitScore.tox</b><span>3D view · object editor · scenes</span></div>
+    </div>
   </div>
+  <figcaption>FIG. 1.2 · Sound stays in Live; TouchDesigner shows the positions and sends your edits back.</figcaption>
 
-  <h2><span class="n">04</span>The series</h2>
-  <p>Sixteen short posts, in five parts. Each one covers a single feature, with a short video to go with it.</p>
+  <h2><span class="n">02</span>What you can do</h2>
+  <ul>
+    <li><strong>Move sounds:</strong> patterns such as CIRCLE or FIG 8, or a path you draw.</li>
+    <li><strong>Add a room:</strong> reverb and reflections around the listener.</li>
+    <li><strong>Follow the song:</strong> save layouts as scenes and change them as the song goes.</li>
+    <li><strong>Play anywhere:</strong> make it on headphones, play the same set on speakers.</li>
+    <li><strong>Drive visuals:</strong> send the positions to your own visuals with Orbit Link.</li>
+  </ul>
+
+  <h2><span class="n">03</span>The series</h2>
+  <p>Sixteen short posts in five parts, one feature each, with a short video to go with each one.</p>
   <div class="seriesInPost"></div>
   <div class="next"><span></span><a href="#02-install"><span class="k">NEXT · 02</span><span class="t">Install and first sound →</span></a></div>
 </article>
@@ -215,17 +217,17 @@ main[lang="ko"]{word-break:keep-all}
   </figure>
 
   <h2><span class="n">01</span>What you downloaded</h2>
-  <p>There are two parts. The <code>Spatialize M4L</code> folder holds the Max for Live devices for Ableton Live. <code>OrbitScore.tox</code> is the component you drop into TouchDesigner.</p>
+  <p>There are two parts. The <code>OrbitScore M4L</code> folder holds the Max for Live devices for Ableton Live. <code>OrbitScore.tox</code> is the component you drop into TouchDesigner.</p>
   <div class="note"><b>Give the project its own folder</b>Save your TouchDesigner project (<code>.toe</code>) in a folder of its own, and move the whole folder, not just the file. Orbit Score keeps its backups in that folder.</div>
 
   <h2><span class="n">02</span>Add the devices to Live</h2>
-  <p>In Live's browser, choose <strong>Places → Add Folder…</strong> and pick the <code>Spatialize M4L</code> folder. The devices now show in the browser.</p>
+  <p>In Live's browser, choose <strong>Places → Add Folder…</strong> and pick the <code>OrbitScore M4L</code> folder. The devices now show in the browser.</p>
   <figure>
     <div class="two">
-      <div class="shot"><img src="media/live-addfolder.png" alt="Live's Places list with Spatialize M4L added, above Add Folder…" width="296" height="128" loading="lazy"></div>
-      <div class="shot"><img src="media/live-devices.png" alt="Spatial Renderer, Spatial Output, Spatial Object and Spatial Master in the Spatialize M4L folder" width="410" height="148" loading="lazy"></div>
+      <div class="shot"><img src="media/live-addfolder.png" alt="Live's Places list with OrbitScore M4L added, above Add Folder…" width="296" height="128" loading="lazy"></div>
+      <div class="shot"><img src="media/live-devices.png" alt="Spatial Renderer, Spatial Output, Spatial Object and Spatial Master in the OrbitScore M4L folder" width="410" height="148" loading="lazy"></div>
     </div>
-    <figcaption>FIG. 2.2 · Spatialize M4L under Places, and the devices inside it.</figcaption>
+    <figcaption>FIG. 2.2 · OrbitScore M4L under Places, and the devices inside it.</figcaption>
   </figure>
 
   <h2><span class="n">03</span>Spatial Master on the Main track</h2>
@@ -341,51 +343,42 @@ main[lang="ko"]{word-break:keep-all}
 <article class="col" data-route="01-what-it-is" hidden>
   <p class="cap">01 <span class="d">·</span> 시작하기</p>
   <h1>Orbit Score 소개</h1>
-  <p class="lede">Orbit Score는 Ableton Live 세트의 트랙들을 듣는 사람 주위 공간에 배치합니다. 헤드폰(바이노럴)으로도, 스피커 최대 64개로도 들을 수 있고, 트랙이 어떻게 움직이는지는 TouchDesigner 화면에서 보면서 편집합니다.</p>
+  <p class="lede">Orbit Score는 Ableton Live 세트의 트랙들을 듣는 사람 주위 공간에 배치합니다. 헤드폰으로도 스피커로도 들을 수 있고, 움직임은 TouchDesigner 화면에서 보면서 편집합니다.</p>
   <figure>
-    <div class="shot"><img src="media/ui-3d.jpg" alt="3D 뷰: 청취자 주위의 오브젝트 네 개와 오른쪽의 LIVE 탭" width="1280" height="718" loading="lazy"></div>
-    <figcaption>그림 1.1 · Live 세트의 트랙 네 개를 청취자 주위에 배치한 3D 뷰.</figcaption>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="3D 뷰: 청취자 주위의 오브젝트 네 개" width="1280" height="718" loading="lazy"></div>
+    <figcaption>그림 1.1 · Live 세트의 트랙 네 개를 청취자 주위에 배치한 모습.</figcaption>
   </figure>
 
-  <h2><span class="n">01</span>Live 디바이스와 TouchDesigner 화면</h2>
-  <p>Orbit Score는 Max for Live 디바이스 세 개와 TouchDesigner 컴포넌트 하나(<code>OrbitScore.tox</code>)로 이루어져 있습니다. 소리는 모두 Live 안에서 만들어집니다. 디바이스가 트랙마다 공간 속 위치를 정하고, 그 결과를 헤드폰이나 스피커로 보냅니다.</p>
-  <p>TouchDesigner에 넣은 컴포넌트에서는 이 공간을 보면서 편집합니다. 3D 뷰와 오브젝트 에디터가 있고, 스피커·룸·씬 같은 설정은 탭으로 나뉘어 있습니다.</p>
-
-  <h2><span class="n">02</span>트랙마다 오브젝트 하나</h2>
-  <p>Live에서 트랙 맨 끝에 <strong>Spatial Object</strong>를 넣으면 그 트랙이 오브젝트가 됩니다. <strong>LIVE</strong> 탭 목록에 이름이 뜨고, 3D 뷰에는 점으로 나타납니다.</p>
-  <figure>
-    <div class="shot"><img src="media/dev-object.jpg" alt="Ableton Live의 Spatial Object 디바이스" width="863" height="198" loading="lazy"><span class="tag">ABLETON LIVE</span></div>
-    <figcaption>그림 1.2 · Live 트랙에 넣은 Spatial Object.</figcaption>
-  </figure>
-  <figure>
-    <div class="shot narrow"><img src="media/ui-live.jpg" alt="트랙 네 개가 보이는 LIVE 탭" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
-    <figcaption>그림 1.3 · LIVE 탭. 트랙은 Live에서와 같은 순서로 나옵니다.</figcaption>
-  </figure>
-
-  <h2><span class="n">03</span>할 수 있는 것</h2>
-  <p><strong>움직임.</strong> 제자리에 두거나, CIRCLE·FIG 8 같은 패턴을 주거나, 경로를 직접 그려서 곡에 맞춰 따라가게 할 수 있습니다.</p>
-  <figure>
-    <div class="shot"><img src="media/ui-editor.jpg" alt="오브젝트 에디터: 오브젝트 목록, 캔버스, MOTION이 있는 설정" width="1280" height="718" loading="lazy"><i class="ring" style="left:61%;top:13.5%;width:17.2%;height:20%"></i></div>
-    <figcaption>그림 1.4 · 오브젝트 에디터. 선택한 오브젝트의 움직임은 MOTION에서 정합니다.</figcaption>
-  </figure>
-  <p><strong>공간감.</strong> 리버브와 초기 반사음을 더하면, 방향만 있던 소리가 방 안에서 울리는 것처럼 들립니다.</p>
-  <figure>
-    <div class="shot narrow"><img src="media/ui-space.jpg" alt="패닝 모델과 룸 설정이 있는 SPACE 탭" width="376" height="412" loading="lazy"><i class="ring" style="left:2%;top:27%;width:96%;height:29%"></i></div>
-    <figcaption>그림 1.5 · SPACE 탭. 리버브와 반사음은 ROOM에 있습니다.</figcaption>
-  </figure>
-  <p><strong>씬 전환.</strong> 지금의 배치와 움직임을 씬으로 저장해 두고, 곡 흐름에 맞춰 씬을 바꿉니다.</p>
-  <figure>
-    <div class="shot"><img src="media/ui-scenes.jpg" alt="씬 두 개가 있는 SCENES 탭과 아래쪽 타임라인" width="1280" height="718" loading="lazy"><i class="ring" style="left:78.6%;top:22.4%;width:21%;height:6.4%"></i><i class="ring" style="left:.4%;top:89%;width:19.6%;height:8.6%"></i></div>
-    <figcaption>그림 1.6 · SCENES 탭과 타임라인의 Intro, Verse 두 씬.</figcaption>
-  </figure>
-  <p><strong>헤드폰에서 스피커로.</strong> 헤드폰으로 작업한 세트를 그대로 스피커로 틀 수 있습니다. 전환은 MONITOR에서 합니다.</p>
-  <div class="two">
-    <figure style="margin:0"><div class="shot"><img src="media/ui-live.jpg" alt="MONITOR: 끄기, 헤드폰용 바이노럴, 스피커" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:20.5%;width:96%;height:8%"></i></div><figcaption>그림 1.7 · LIVE 탭의 MONITOR.</figcaption></figure>
-    <figure style="margin:0"><div class="shot"><img src="media/ui-speakerout.jpg" alt="스피커 레이아웃이 있는 SPEAKERS 탭" width="376" height="356" loading="lazy"><i class="ring" style="left:2%;top:21%;width:96%;height:7.6%"></i></div><figcaption>그림 1.8 · SPEAKERS 탭의 스피커 레이아웃.</figcaption></figure>
+  <h2><span class="n">01</span>어떻게 돌아가나</h2>
+  <p>소리는 처음부터 끝까지 Live 안에서 처리됩니다. 트랙마다 넣은 <strong>Spatial Object</strong>가 그 트랙을 공간에 놓고 움직임을 정합니다. Main 트랙의 <strong>Spatial Master</strong>는 헤드폰(바이노럴)과 스피커 사이를 전환하고 Live와 화면을 이어 줍니다. 스피커로 틀 때는 <strong>Spatial Renderer</strong>가 오브젝트들을 스피커 배치에 맞게 섞어 보냅니다.</p>
+  <p>TouchDesigner에 넣은 <code>OrbitScore.tox</code>는 화면 역할을 합니다. 오브젝트가 지금 어디 있는지 보여 주고, 화면에서 옮기면 그 값이 Live의 디바이스로 돌아가 Live 세트에 저장됩니다.</p>
+  <div class="flow" role="img" aria-label="도식: Live의 각 트랙에 Spatial Object가 있고, Spatial Master가 헤드폰과 스피커를 전환하며, 스피커일 때는 Spatial Renderer가 소리를 섞어 보냅니다. TouchDesigner의 OrbitScore.tox가 위치를 보여 주고 편집한 값을 Live로 돌려보냅니다.">
+    <div class="lane"><p class="lt">ABLETON LIVE</p>
+      <div class="bx"><b>Track 1 · Spatial Object</b><span>위치와 움직임</span></div>
+      <div class="bx"><b>Track 2 · Spatial Object</b><span>위치와 움직임</span></div>
+      <div class="bx m"><b>Spatial Master</b><span>Main 트랙 · 헤드폰/스피커 전환</span></div>
+      <div class="to"><i>→</i> 헤드폰 (바이노럴)</div>
+      <div class="bx dim"><b>Spatial Renderer</b><span>스피커용 · 최대 64개</span></div>
+      <div class="to"><i>→</i> 스피커</div>
+    </div>
+    <div class="mid">위치<i>⇄</i>편집</div>
+    <div class="lane"><p class="lt">TOUCHDESIGNER</p>
+      <div class="bx"><b>OrbitScore.tox</b><span>3D 뷰 · 오브젝트 에디터 · 씬</span></div>
+    </div>
   </div>
+  <figcaption>그림 1.2 · 소리는 Live에 있고, TouchDesigner는 위치를 보여 주며 편집한 값을 돌려보냅니다.</figcaption>
 
-  <h2><span class="n">04</span>시리즈 안내</h2>
-  <p>모두 열여섯 편이고, 다섯 묶음으로 나뉩니다. 편마다 기능 하나를 다루고, 짧은 영상도 함께 올라갑니다.</p>
+  <h2><span class="n">02</span>할 수 있는 것</h2>
+  <ul>
+    <li><strong>소리 움직이기:</strong> CIRCLE, FIG 8 같은 패턴이나 직접 그린 경로로.</li>
+    <li><strong>공간감 더하기:</strong> 청취자를 둘러싼 리버브와 반사음.</li>
+    <li><strong>곡에 맞춰 바꾸기:</strong> 배치를 씬으로 저장해 두고 곡 흐름에 따라 전환.</li>
+    <li><strong>어디서든 재생:</strong> 헤드폰으로 만든 세트를 그대로 스피커로.</li>
+    <li><strong>비주얼과 연결:</strong> Orbit Link로 위치 값을 내 비주얼 작업에 보내기.</li>
+  </ul>
+
+  <h2><span class="n">03</span>시리즈 안내</h2>
+  <p>모두 열여섯 편, 다섯 묶음입니다. 편마다 기능 하나를 다루고 짧은 영상이 함께 올라갑니다.</p>
   <div class="seriesInPost"></div>
   <div class="next"><span></span><a href="#02-install"><span class="k">다음 · 02</span><span class="t">설치와 첫 소리 →</span></a></div>
 </article>
@@ -400,17 +393,17 @@ main[lang="ko"]{word-break:keep-all}
   </figure>
 
   <h2><span class="n">01</span>받은 파일 확인</h2>
-  <p>두 가지가 들어 있습니다. <code>Spatialize M4L</code> 폴더에는 Ableton Live에서 쓸 Max for Live 디바이스가 있고, <code>OrbitScore.tox</code>는 TouchDesigner에 끌어다 놓는 컴포넌트입니다.</p>
+  <p>두 가지가 들어 있습니다. <code>OrbitScore M4L</code> 폴더에는 Ableton Live에서 쓸 Max for Live 디바이스가 있고, <code>OrbitScore.tox</code>는 TouchDesigner에 끌어다 놓는 컴포넌트입니다.</p>
   <div class="note"><b>프로젝트는 전용 폴더에</b>TouchDesigner 프로젝트(<code>.toe</code>)는 전용 폴더에 저장하고, 옮길 때도 파일만 빼 가지 말고 폴더째 옮기세요. Orbit Score가 이 폴더에 백업을 남깁니다.</div>
 
   <h2><span class="n">02</span>Live에 디바이스 폴더 추가</h2>
-  <p>Live 브라우저의 Places에서 <strong>Add Folder…</strong>를 눌러 <code>Spatialize M4L</code> 폴더를 고릅니다. 그러면 브라우저에서 디바이스를 바로 꺼내 쓸 수 있습니다.</p>
+  <p>Live 브라우저의 Places에서 <strong>Add Folder…</strong>를 눌러 <code>OrbitScore M4L</code> 폴더를 고릅니다. 그러면 브라우저에서 디바이스를 바로 꺼내 쓸 수 있습니다.</p>
   <figure>
     <div class="two">
-      <div class="shot"><img src="media/live-addfolder.png" alt="Live의 Places에 추가한 Spatialize M4L과 그 아래 Add Folder…" width="296" height="128" loading="lazy"></div>
-      <div class="shot"><img src="media/live-devices.png" alt="Spatialize M4L 폴더 안의 Spatial Renderer, Spatial Output, Spatial Object, Spatial Master" width="410" height="148" loading="lazy"></div>
+      <div class="shot"><img src="media/live-addfolder.png" alt="Live의 Places에 추가한 OrbitScore M4L과 그 아래 Add Folder…" width="296" height="128" loading="lazy"></div>
+      <div class="shot"><img src="media/live-devices.png" alt="OrbitScore M4L 폴더 안의 Spatial Renderer, Spatial Output, Spatial Object, Spatial Master" width="410" height="148" loading="lazy"></div>
     </div>
-    <figcaption>그림 2.2 · Places에 추가한 Spatialize M4L 폴더와 그 안의 디바이스.</figcaption>
+    <figcaption>그림 2.2 · Places에 추가한 OrbitScore M4L 폴더와 그 안의 디바이스.</figcaption>
   </figure>
 
   <h2><span class="n">03</span>Main 트랙에 Spatial Master</h2>
@@ -518,7 +511,7 @@ main[lang="ko"]{word-break:keep-all}
 <script>
 {
   const S = [
-    [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['Tracks as objects in space, and what you can do with them.','Orbit Score가 무엇이고 무엇을 할 수 있는지.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴']]]],
+    [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['How it works, and what you can do with it.','어떻게 돌아가는지, 무엇을 할 수 있는지.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴']]]],
     [['Objects','오브젝트'], [['04',['Position','위치']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','PATH 그리기']],['07',['Shape and rotation','모양과 회전']],['08',['Modulators','모듈레이터']]]],
     [['Space','공간'], [['09',['Speakers','스피커']],['10',['Room','룸']],['11',['Distance','거리감']]]],
     [['Song structure','곡 구성'], [['12',['Groups','그룹']],['13',['Scenes','씬']],['14',['Timeline and AUTO SCENE','타임라인과 AUTO SCENE']],['15',['Morph pad','모프 패드']]]],
