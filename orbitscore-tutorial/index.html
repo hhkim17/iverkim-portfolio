@@ -63,7 +63,8 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 .ttl{font:400 13px/1.4 var(--f-body);letter-spacing:.04em;margin:14px 0 4px}
 .status{font:400 10.5px/1.6 var(--f-mono);color:var(--mid);margin:0 0 26px}
 .status a{text-decoration:underline;text-decoration-color:var(--faint)}.status a:hover{color:var(--ink);text-decoration-color:var(--drop)}
-.grp{font:400 10.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--mid);margin:20px 0 6px 8px;text-transform:uppercase}
+.grp{font:500 13px/1.2 var(--f-body);letter-spacing:.01em;color:var(--ink);margin:22px 0 6px;padding:12px 8px 0;border-top:1px solid var(--hair)}
+.gh{font:500 16px/1.3 var(--f-body);margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .toc{list-style:none;margin:0;padding:0}
 .toc a,.toc span{display:flex;gap:10px;font:400 12.5px/1.4 var(--f-body);padding:6px 8px;text-decoration:none;color:var(--mid);border-radius:6px}
 .toc a{color:var(--ink)}
@@ -224,7 +225,7 @@ main[lang="ko"]{word-break:keep-all}
   <p>In Live's browser, choose <strong>Places → Add Folder…</strong> and pick the <code>OrbitScore M4L</code> folder. The devices now show in the browser.</p>
   <figure>
     <div class="two">
-      <div class="shot"><img src="media/live-addfolder.png" alt="Live's Places list with OrbitScore M4L added, above Add Folder…" width="296" height="128" loading="lazy"></div>
+      <div class="shot"><img src="media/live-addfolder.png?v=2" alt="Live's Places list with OrbitScore M4L added, above Add Folder…" width="270" height="100" loading="lazy"></div>
       <div class="shot"><img src="media/live-devices.png" alt="Spatial Renderer, Spatial Output, Spatial Object and Spatial Master in the OrbitScore M4L folder" width="410" height="148" loading="lazy"></div>
     </div>
     <figcaption>FIG. 2.2 · OrbitScore M4L under Places, and the devices inside it.</figcaption>
@@ -247,16 +248,24 @@ main[lang="ko"]{word-break:keep-all}
   <figure><div class="todo">ABLETON CAPTURE TO ADD<br>A track's device chain with Spatial Object at the end</div></figure>
 
   <h2><span class="n">05</span>Drop OrbitScore.tox into TouchDesigner</h2>
-  <p>In TouchDesigner, drag <code>OrbitScore.tox</code> into the network; a new, empty project is fine. Save the project in a folder of its own. Orbit Score connects to Live by itself while both are open. Your track appears on the <strong>LIVE</strong> tab and as a coloured point in the 3D view.</p>
+  <p>In TouchDesigner, drag <code>OrbitScore.tox</code> into the network; a new, empty project is fine. Save the project in a folder of its own. Orbit Score connects to Live by itself while both are open.</p>
+
+  <h2><span class="n">06</span>Turn on Perform Mode</h2>
+  <p>Click the button at the left end of the bar under the <strong>File</strong> menu, or press <kbd>F1</kbd>. TouchDesigner switches to Perform Mode and the Orbit Score screen fills the window. To go back to editing the network, press <kbd>Esc</kbd> with the cursor over that window.</p>
+  <figure>
+    <div class="shot mid"><img src="media/td-perform.png" alt="The Perform Mode button at the left of the bar under the File menu in TouchDesigner" width="550" height="290" loading="lazy"><i class="ring" style="left:1%;top:27.5%;width:7.6%;height:13%"></i><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>FIG. 2.5 · The Perform Mode button. <kbd>F1</kbd> turns Perform Mode on, <kbd>Esc</kbd> turns it off.</figcaption>
+  </figure>
+  <p>Your track appears on the <strong>LIVE</strong> tab and as a coloured point in the 3D view.</p>
   <figure>
     <div class="shot narrow"><img src="media/ui-live.jpg" alt="The LIVE tab listing tracks" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
-    <figcaption>FIG. 2.5 · Tracks with a Spatial Object, listed on the LIVE tab.</figcaption>
+    <figcaption>FIG. 2.6 · Tracks with a Spatial Object, listed on the LIVE tab.</figcaption>
   </figure>
 
-  <h2><span class="n">06</span>Move it</h2>
+  <h2><span class="n">07</span>Move it</h2>
   <p>Press play in Live. Switch to <strong>OBJECT EDITOR</strong> at the top of the screen and drag the point around the listener. The sound follows: to the side, behind you, back to the front.</p>
 
-  <h2><span class="n">07</span>Save the Live set</h2>
+  <h2><span class="n">08</span>Save the Live set</h2>
   <p>What you change on screen is stored in the Live set, so save it with <kbd>Ctrl</kbd> + <kbd>S</kbd> (<kbd>Cmd</kbd> + <kbd>S</kbd> on macOS) to keep it.</p>
 
   <h2><span class="n">—</span>Recap</h2>
@@ -264,6 +273,7 @@ main[lang="ko"]{word-break:keep-all}
     <li>Spatial Master on the Main track, Render mode: Binaural.</li>
     <li>Spatial Object at the end of each track you want in space.</li>
     <li>Drop OrbitScore.tox into TouchDesigner; it connects to Live by itself.</li>
+    <li>Turn on Perform Mode with <kbd>F1</kbd>.</li>
     <li>Drag the point, and save the Live set.</li>
   </ol>
   <div class="next"><a href="#01-what-it-is"><span class="k">PREVIOUS · 01</span><span class="t">← What Orbit Score is</span></a><span><span class="k">COMING NEXT · 03</span><span class="t">A tour of the screen</span></span></div>
@@ -400,7 +410,7 @@ main[lang="ko"]{word-break:keep-all}
   <p>Live 브라우저의 Places에서 <strong>Add Folder…</strong>를 눌러 <code>OrbitScore M4L</code> 폴더를 고릅니다. 그러면 브라우저에서 디바이스를 바로 꺼내 쓸 수 있습니다.</p>
   <figure>
     <div class="two">
-      <div class="shot"><img src="media/live-addfolder.png" alt="Live의 Places에 추가한 OrbitScore M4L과 그 아래 Add Folder…" width="296" height="128" loading="lazy"></div>
+      <div class="shot"><img src="media/live-addfolder.png?v=2" alt="Live의 Places에 추가한 OrbitScore M4L과 그 아래 Add Folder…" width="270" height="100" loading="lazy"></div>
       <div class="shot"><img src="media/live-devices.png" alt="OrbitScore M4L 폴더 안의 Spatial Renderer, Spatial Output, Spatial Object, Spatial Master" width="410" height="148" loading="lazy"></div>
     </div>
     <figcaption>그림 2.2 · Places에 추가한 OrbitScore M4L 폴더와 그 안의 디바이스.</figcaption>
@@ -423,16 +433,24 @@ main[lang="ko"]{word-break:keep-all}
   <figure><div class="todo">ABLETON 캡처 추가 예정<br>디바이스 체인 맨 끝에 Spatial Object를 넣은 트랙</div></figure>
 
   <h2><span class="n">05</span>TouchDesigner에 OrbitScore.tox 넣기</h2>
-  <p>TouchDesigner 네트워크에 <code>OrbitScore.tox</code>를 끌어다 놓습니다. 새 빈 프로젝트에 넣어도 됩니다. 프로젝트는 전용 폴더에 저장해 두세요. Live가 켜져 있으면 따로 설정하지 않아도 연결됩니다. 연결되면 <strong>LIVE</strong> 탭에 트랙이 뜨고, 3D 뷰에 색깔 점이 나타납니다.</p>
+  <p>TouchDesigner 네트워크에 <code>OrbitScore.tox</code>를 끌어다 놓습니다. 새 빈 프로젝트에 넣어도 됩니다. 프로젝트는 전용 폴더에 저장해 두세요. Live가 켜져 있으면 따로 설정하지 않아도 연결됩니다.</p>
+
+  <h2><span class="n">06</span>Perform Mode 켜기</h2>
+  <p><strong>File</strong> 메뉴 아래 줄의 맨 왼쪽 버튼을 누르거나 <kbd>F1</kbd>을 누릅니다. Perform Mode로 바뀌면서 창 전체에 Orbit Score 화면이 뜹니다. 네트워크 편집으로 돌아가려면 그 창 위에 커서를 두고 <kbd>Esc</kbd>를 누르세요.</p>
+  <figure>
+    <div class="shot mid"><img src="media/td-perform.png" alt="TouchDesigner의 File 메뉴 아래 줄 맨 왼쪽에 있는 Perform Mode 버튼" width="550" height="290" loading="lazy"><i class="ring" style="left:1%;top:27.5%;width:7.6%;height:13%"></i><span class="tag">TOUCHDESIGNER</span></div>
+    <figcaption>그림 2.5 · Perform Mode 버튼. <kbd>F1</kbd>로 켜고 <kbd>Esc</kbd>로 끕니다.</figcaption>
+  </figure>
+  <p><strong>LIVE</strong> 탭에 트랙이 뜨고, 3D 뷰에 색깔 점이 나타납니다.</p>
   <figure>
     <div class="shot narrow"><img src="media/ui-live.jpg" alt="트랙 목록이 보이는 LIVE 탭" width="376" height="350" loading="lazy"><i class="ring" style="left:2%;top:64%;width:96%;height:33%"></i></div>
-    <figcaption>그림 2.5 · Spatial Object를 넣은 트랙이 LIVE 탭에 나타납니다.</figcaption>
+    <figcaption>그림 2.6 · Spatial Object를 넣은 트랙이 LIVE 탭에 나타납니다.</figcaption>
   </figure>
 
-  <h2><span class="n">06</span>움직여 보기</h2>
+  <h2><span class="n">07</span>움직여 보기</h2>
   <p>Live에서 재생을 누릅니다. 화면 위쪽에서 <strong>OBJECT EDITOR</strong>로 넘어가 점을 청취자 주위로 끌어 보세요. 점을 옆으로, 뒤로 옮기면 소리도 그쪽으로 따라갑니다.</p>
 
-  <h2><span class="n">07</span>Live 세트 저장</h2>
+  <h2><span class="n">08</span>Live 세트 저장</h2>
   <p>화면에서 바꾼 설정은 Live 세트에 저장됩니다. <kbd>Ctrl</kbd> + <kbd>S</kbd>(macOS는 <kbd>Cmd</kbd> + <kbd>S</kbd>)로 저장해 두세요. 저장하지 않으면 남지 않습니다.</p>
 
   <h2><span class="n">—</span>정리</h2>
@@ -440,6 +458,7 @@ main[lang="ko"]{word-break:keep-all}
     <li>Main 트랙에 Spatial Master를 넣고 Render mode를 Binaural로</li>
     <li>공간에 놓을 트랙마다 맨 끝에 Spatial Object</li>
     <li>TouchDesigner에 OrbitScore.tox를 넣으면 Live와 알아서 연결</li>
+    <li><kbd>F1</kbd>로 Perform Mode 켜기</li>
     <li>점을 끌어 보고 Live 세트 저장</li>
   </ol>
   <div class="next"><a href="#01-what-it-is"><span class="k">이전 · 01</span><span class="t">← Orbit Score 소개</span></a><span><span class="k">다음 예정 · 03</span><span class="t">화면 한 바퀴</span></span></div>
@@ -525,7 +544,7 @@ main[lang="ko"]{word-break:keep-all}
     document.getElementById('series').innerHTML = S.map(([g, items]) => '<div class="grp">' + esc(g[k]) + '</div><ul class="toc">' +
       items.map(([n, t, r]) => r ? '<li><a href="#' + r + '" data-r="' + r + '"><b>' + n + '</b>' + esc(t[k]) + '</a></li>'
                                  : '<li><span><b>' + n + '</b>' + esc(t[k]) + '</span></li>').join('') + '</ul>').join('');
-    const cards = S.map(([g, items]) => '<p class="cap">' + esc(g[k]) + '</p><div class="cards">' +
+    const cards = S.map(([g, items]) => '<h3 class="gh">' + esc(g[k]) + '</h3><div class="cards">' +
       items.map(([n, t, r, d]) => r ? '<a class="card" href="#' + r + '"><span class="k">' + n + '</span><div class="v">' + esc(t[k]) + '</div><p>' + esc(d[k]) + '</p></a>'
                                     : '<div class="card soon"><span class="k">' + n + ' · ' + soon + '</span><div class="v">' + esc(t[k]) + '</div></div>').join('') + '</div>').join('');
     document.querySelectorAll('.homeList,.seriesInPost').forEach(el => el.innerHTML = cards);
