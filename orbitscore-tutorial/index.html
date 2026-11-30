@@ -36,23 +36,11 @@
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 14px/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 ::selection{background:var(--drop);color:#0f0f0f}
-.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.ob{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;
-  background:radial-gradient(circle at 42% 40%,color-mix(in srgb,var(--c) 80%,#fff) 0,var(--c) 18%,transparent 66%);opacity:.45;
-  animation:drift 50s ease-in-out infinite alternate;will-change:transform}
-/* the shapes an object can take in Orbit Score: point, box, line, plane - plus an orbit ring and a small dot */
-.ob.box,.ob.line,.ob.plane{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%);filter:blur(var(--b,30px))}
-.ob.box{border-radius:20%}
-.ob.line{height:calc(var(--s)*.09);margin-top:calc(var(--s)*-.045);border-radius:999px}
-.ob.plane{height:calc(var(--s)*.5);margin-top:calc(var(--s)*-.25);border-radius:6%}
-.ob.halo{background:none;border:calc(var(--s)*.045) solid var(--c);filter:blur(var(--b,14px))}
-.ob:nth-child(2){animation-duration:64s;animation-delay:-20s}.ob:nth-child(3){animation-duration:58s;animation-delay:-35s}.ob:nth-child(4){animation-duration:71s;animation-delay:-10s}
-.ob:nth-child(5){animation-duration:83s;animation-delay:-48s}.ob:nth-child(6){animation-duration:46s;animation-delay:-5s}.ob:nth-child(7){animation-duration:67s;animation-delay:-30s}
-@keyframes drift{from{transform:translate(-8vw,-6vh) rotate(calc(var(--r,0deg) - 16deg)) skewX(var(--k,0deg)) scale(.8)}
-  to{transform:translate(8vw,6vh) rotate(calc(var(--r,0deg) + 16deg)) skewX(var(--k,0deg)) scale(1.05)}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob{opacity:.22}}
-:root[data-theme="dark"] .ob{opacity:.22}
-@media (prefers-reduced-motion: reduce){.ob{animation:none}}
+/* background: a field of stars drifting slowly; green on the light sheet, white at night */
+.stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+:root{--star:#4f7d14}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--star:#f3f6ea}}
+:root[data-theme="dark"]{--star:#f3f6ea}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::after{mix-blend-mode:soft-light;opacity:.26}}
 :root[data-theme="dark"] body::after{mix-blend-mode:soft-light;opacity:.26}
@@ -201,15 +189,7 @@ h2.hit{animation:hit 1.6s ease-out}
 </style>
 </head>
 <body>
-<div class="orbs" aria-hidden="true">
-  <i class="ob" style="--c:#b4c97a;--x:20%;--y:28%;--s:40vmax"></i>
-  <i class="ob box" style="--c:#a9ada4;--x:80%;--y:16%;--s:17vmax;--r:24deg"></i>
-  <i class="ob line" style="--c:#cfdc8e;--x:62%;--y:62%;--s:52vmax;--r:-28deg;--b:22px"></i>
-  <i class="ob plane" style="--c:#9ea596;--x:26%;--y:86%;--s:30vmax;--r:-8deg;--k:-24deg"></i>
-  <i class="ob halo" style="--c:#c2d48a;--x:86%;--y:78%;--s:24vmax"></i>
-  <i class="ob" style="--c:#bcc79a;--x:48%;--y:12%;--s:11vmax"></i>
-  <i class="ob box" style="--c:#b8c98c;--x:8%;--y:60%;--s:9vmax;--r:-36deg;--b:18px"></i>
-</div>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
 <div class="page">
 <nav class="side" aria-label="Tutorials">
   <a href="#" class="brand"><img class="logo" src="media/logo.png" alt="Orbit Score" width="520" height="248"></a>
@@ -1893,6 +1873,48 @@ h2.hit{animation:hit 1.6s ease-out}
 </div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
 
+<script>
+{ // stars: three depths drifting slowly to the left, each one twinkling a little; still if the device asks for less motion
+  const cv = document.getElementById('stars'), cx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, oldW = 0, oldH = 0, dpr = 1, stars = [], col = '#fff', last = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function colour() { col = getComputedStyle(document.documentElement).getPropertyValue('--star').trim() || '#fff'; }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (stars.length && oldW) { for (const s of stars) { s.x *= W / oldW; s.y *= H / oldH; } oldW = W; oldH = H; return; }  // phones resize while scrolling: keep the sky
+    oldW = W; oldH = H;
+    const n = Math.min(640, Math.round(W * H / 2600));
+    stars = Array.from({length: n}, () => {
+      const z = Math.random();                         // 0 far .. 1 near
+      return {x: rnd(0, W), y: rnd(0, H), z, r: .35 + z * z * 1.25, a: .25 + z * .6, tw: rnd(.4, 1.6), ph: rnd(0, 6.28)};
+    });
+  }
+  function draw(t) {
+    const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t;
+    cx.clearRect(0, 0, W, H); cx.fillStyle = col;
+    for (const s of stars) {
+      if (!still.matches) {
+        s.x -= (2 + s.z * 7) * dt; s.y += (.6 + s.z * 1.8) * dt;      // a few pixels a second
+        if (s.x < -3) s.x = W + 3; if (s.y > H + 3) s.y = -3;
+      }
+      const tw = still.matches ? 1 : .72 + .28 * Math.sin(t / 1000 * s.tw + s.ph);
+      cx.globalAlpha = s.a * tw;
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.2832); cx.fill();
+      if (s.r > 1.25) { cx.globalAlpha = s.a * tw * .14; cx.beginPath(); cx.arc(s.x, s.y, s.r * 3, 0, 6.2832); cx.fill(); }
+    }
+    if (!still.matches) requestAnimationFrame(draw);
+  }
+  colour(); size();
+  addEventListener('resize', () => { size(); if (still.matches) draw(0); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colour(); if (still.matches) draw(0); });
+  still.addEventListener('change', () => { last = 0; requestAnimationFrame(draw); });
+  requestAnimationFrame(draw);
+}
+</script>
 <script>
 {
   const S = [
