@@ -144,6 +144,20 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--
 footer a{color:var(--ink)}
 .legal{margin:12px 0 0;font-size:10px;line-height:1.6;max-width:760px}
 .legal[hidden]{display:none}
+/* CLASSIC view (top bar COLOUR / CLASSIC, saved for every Orbit Score page): plain black and white, nothing moving, square edges, one typeface */
+:root[data-view="classic"]{--sheet:#fff;--bg:#fff;--card:#fff;--ink:#000;--mid:#555;--faint:#bbb;--hair:#d6d6d6;--fill:#f1f1f1;--btn:#fff;--on:#000;--drop:#000;--tint:#999;--touch:#000;--l:#000;--r:#000;--grad:none;--f-title:var(--f-mono);--f-body:var(--f-mono);color-scheme:light}
+@media (prefers-color-scheme: dark){:root[data-view="classic"]:not([data-theme="light"]){--sheet:#000;--bg:#000;--card:#000;--ink:#fff;--mid:#aaa;--faint:#555;--hair:#2c2c2c;--fill:#141414;--btn:#000;--on:#fff;--drop:#fff;--tint:#777;--touch:#fff;--l:#fff;--r:#fff;color-scheme:dark}}
+:root[data-view="classic"][data-theme="dark"]{--sheet:#000;--bg:#000;--card:#000;--ink:#fff;--mid:#aaa;--faint:#555;--hair:#2c2c2c;--fill:#141414;--btn:#000;--on:#fff;--drop:#fff;--tint:#777;--touch:#fff;--l:#fff;--r:#fff;color-scheme:dark}
+:root[data-view="classic"] body{background:var(--sheet)}
+:root[data-view="classic"] .orbs,:root[data-view="classic"] .ob,:root[data-view="classic"] body::after{display:none}
+:root[data-view="classic"] main[lang="ko"],:root[data-view="classic"] main[lang="ko"] h1,:root[data-view="classic"] main[lang="ko"] h2,:root[data-view="classic"] main[lang="ko"] h3,:root[data-view="classic"] main[lang="ko"] .v,:root[data-view="classic"] main[lang="ko"] .say{font-family:var(--f-mono)}
+:root[data-view="classic"] .sheet,:root[data-view="classic"] .card,:root[data-view="classic"] .btn,:root[data-view="classic"] .note,:root[data-view="classic"] pre,:root[data-view="classic"] .screens img,:root[data-view="classic"] .osnav .lng button{border-radius:0}
+:root[data-view="classic"] .card{border:1px solid var(--ink)}
+:root[data-view="classic"] .screens img{box-shadow:none;outline:1px solid var(--ink)}
+:root[data-view="classic"] .ov-illo,:root[data-view="classic"] svg.flow image{filter:grayscale(1)}
+:root[data-view="classic"] ::selection{background:var(--ink);color:var(--bg)}
+.osnav .vw{margin-left:14px}
+.osnav .vw+.lng{margin-left:4px}
 
 .dlh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:6px}
 .dlh h1{font:400 30px/1.2 var(--f-title);margin:0}
@@ -159,6 +173,7 @@ td:first-child{width:30%;font-weight:400}
 .two h2{font-size:16px}
 @media (max-width:760px){.two{grid-template-columns:1fr;gap:20px}}
 </style>
+<script>try{if(localStorage.getItem('orbit-score-view')==='classic')document.documentElement.dataset.view='classic';}catch(e){}</script>
 </head>
 <body>
 <div class="orbs" aria-hidden="true">
@@ -170,7 +185,7 @@ td:first-child{width:30%;font-weight:400}
 <header class="osnav" aria-label="Orbit Score">
   <a class="home" href="../">Orbit Score</a>
   <a href="../overview/">Overview</a><a href="../tutorials/">Tutorials</a><a href="../wiki/">Wiki</a><a class="on" href="./">Download</a>
-  <span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
+  <span class="lng vw"><button type="button" data-v="color" aria-pressed="true">Colour</button><button type="button" data-v="classic" aria-pressed="false">Classic</button></span><span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
 </header>
 <div class="wrap">
 <main data-lang="en" lang="en-GB">
@@ -178,29 +193,28 @@ td:first-child{width:30%;font-weight:400}
   <div class="dlh"><div><div class="cap">Orbit Score</div><h1>Download</h1></div><span class="ver">v0.9 beta · 2026.11</span></div>
   <div class="cta" style="justify-content:flex-start;margin:22px 0 30px"><span class="btn main big" aria-disabled="true">Download · coming soon</span></div>
   <div class="two">
-    <div><h2>In the download</h2><table><tr><td><code>OrbitScore M4L</code></td><td>Max for Live devices</td></tr><tr><td><code>OrbitScore.tox</code></td><td>TouchDesigner component</td></tr></table></div>
-    <div><h2>You need</h2><table><tr><td>Ableton Live 12</td><td>Suite, or Standard with Max for Live</td></tr><tr><td>TouchDesigner 2025</td><td>Non-Commercial works</td></tr><tr><td>Computer</td><td>Apple Silicon Mac, or Windows 10/11 · 16 GB</td></tr></table></div>
+    <div><h2>Package contents</h2><table><tr><td><code>OrbitScore M4L</code></td><td>Max for Live devices</td></tr><tr><td><code>OrbitScore.tox</code></td><td>TouchDesigner component</td></tr></table></div>
+    <div><h2>System requirements</h2><table><tr><td>Ableton Live 12</td><td>Suite, or Standard with Max for Live</td></tr><tr><td>TouchDesigner 2025</td><td>Non-Commercial licence supported</td></tr><tr><td>Computer</td><td>Apple Silicon Mac, or Windows 10/11 · 16 GB</td></tr></table></div>
   </div>
-  <p class="note">How to install: <a href="../tutorials/#02-install">Tutorial 02</a> · <a href="../wiki/#log">Version history</a></p>
+  <p class="note">Installation: <a href="../tutorials/#02-install">Tutorial 02</a> · <a href="../wiki/#log">Version history</a></p>
 </section>
 </main>
 <main data-lang="ko" lang="ko" hidden>
 <section class="sheet">
-  <div class="dlh"><div><div class="cap">Orbit Score</div><h1>다운로드</h1></div><span class="ver">v0.9 beta · 2026.11</span></div>
-  <div class="cta" style="justify-content:flex-start;margin:22px 0 30px"><span class="btn main big" aria-disabled="true">다운로드 · 준비 중</span></div>
+  <div class="dlh"><div><div class="cap">Orbit Score</div><h1>Download</h1></div><span class="ver">v0.9 beta · 2026.11</span></div>
+  <div class="cta" style="justify-content:flex-start;margin:22px 0 30px"><span class="btn main big" aria-disabled="true">Download · coming soon</span></div>
   <div class="two">
-    <div><h2>받는 파일</h2><table><tr><td><code>OrbitScore M4L</code></td><td>Max for Live 디바이스</td></tr><tr><td><code>OrbitScore.tox</code></td><td>TouchDesigner 컴포넌트</td></tr></table></div>
-    <div><h2>필요한 것</h2><table><tr><td>Ableton Live 12</td><td>Suite, 또는 Max for Live가 있는 Standard</td></tr><tr><td>TouchDesigner 2025</td><td>Non-Commercial도 됩니다</td></tr><tr><td>컴퓨터</td><td>Apple Silicon Mac 또는 Windows 10/11 · 메모리 16GB</td></tr></table></div>
+    <div><h2>Package contents</h2><table><tr><td><code>OrbitScore M4L</code></td><td>Max for Live 디바이스</td></tr><tr><td><code>OrbitScore.tox</code></td><td>TouchDesigner 컴포넌트</td></tr></table></div>
+    <div><h2>System requirements</h2><table><tr><td>Ableton Live 12</td><td>Suite, 또는 Max for Live가 있는 Standard</td></tr><tr><td>TouchDesigner 2025</td><td>Non-Commercial 라이선스 지원</td></tr><tr><td>Computer</td><td>Apple Silicon Mac 또는 Windows 10/11 · 메모리 16GB</td></tr></table></div>
   </div>
-  <p class="note">설치 방법: <a href="../tutorials/#02-install">튜토리얼 02</a> · <a href="../wiki/#ko-log">버전 기록</a></p>
+  <p class="note">설치: <a href="../tutorials/#02-install">튜토리얼 02</a> · <a href="../wiki/#ko-log">버전 기록</a></p>
 </section>
 </main>
 </div>
-<footer><div class="row"><span>Orbit Score · Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span><a href="mailto:orbitscore@iverkim.com">orbitscore@iverkim.com</a><span>© 2026 Iver Kim</span></div><p class="legal" data-lang="en">Binaural rendering uses the MIT Media Lab KEMAR HRTF measurements: Bill Gardner and Keith Martin, <em>HRTF Measurements of a KEMAR Dummy-Head Microphone</em>, MIT Media Lab Perceptual Computing Technical Report #280, 1994. Ableton and Live are trademarks of Ableton AG; Max and Max for Live of Cycling '74; TouchDesigner of Derivative Inc. Orbit Score is an independent product, not affiliated with or endorsed by them or by other spatial audio software makers.</p><p class="legal" data-lang="ko" hidden>바이노럴 렌더링에는 MIT Media Lab의 KEMAR HRTF 측정 데이터를 사용합니다: Bill Gardner, Keith Martin, <em>HRTF Measurements of a KEMAR Dummy-Head Microphone</em>, MIT Media Lab Perceptual Computing Technical Report #280, 1994. Ableton과 Live는 Ableton AG의, Max와 Max for Live는 Cycling '74의, TouchDesigner는 Derivative Inc.의 상표입니다. Orbit Score는 독립 제품이며, 이들 회사나 다른 공간음향 소프트웨어 제작사와 제휴하거나 보증을 받지 않았습니다.</p></footer>
 <script>
 (function(){
   // language: ?lang= / the choice saved by the wiki and tutorials / English
-  var mains=document.querySelectorAll('main[data-lang],.legal[data-lang]'), btns=document.querySelectorAll('.lng button');
+  var mains=document.querySelectorAll('main[data-lang],.legal[data-lang]'), btns=document.querySelectorAll('.lng:not(.vw) button');
   function set(l,keep){
     mains.forEach(function(m){m.hidden=m.dataset.lang!==l;});
     document.documentElement.lang=l==='ko'?'ko':'en-GB';
@@ -213,5 +227,8 @@ td:first-child{width:30%;font-weight:400}
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l,true);});});
 })();
 </script>
+<script>(function(){var r=document.documentElement,b=[].slice.call(document.querySelectorAll('.osnav .vw button'));
+function sync(){var v=r.dataset.view==='classic'?'classic':'color';b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false');});var s=document.getElementById('viewSel');if(s)s.value=v;}
+b.forEach(function(x){x.addEventListener('click',function(){if(x.dataset.v==='classic')r.dataset.view='classic';else delete r.dataset.view;try{localStorage.setItem('orbit-score-view',x.dataset.v);}catch(e){}sync();});});sync();})();</script>
 </body>
 </html>
