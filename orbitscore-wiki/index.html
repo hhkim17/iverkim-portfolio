@@ -107,6 +107,8 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 .side .btns{display:flex;gap:6px;margin-top:22px}
 .btn{font:400 10px/1 var(--f-title);letter-spacing:.06em;background:var(--btn);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:999px;padding:9px 10px;cursor:pointer;flex:1;text-align:center}
 .btn:hover{filter:brightness(1.04)}
+.tut{display:block;margin-top:22px;text-decoration:none}
+.tut:hover{color:var(--ink)}
 .lang{display:block;margin-top:22px}
 .lang .cap{display:block;margin-bottom:8px}
 .lang select{appearance:none;-webkit-appearance:none;width:100%;font:400 11px/1 var(--f-title);letter-spacing:.06em;color:var(--ink);background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23777'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:3px;padding:10px 32px 10px 10px;cursor:pointer}
@@ -212,6 +214,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   nav.side>label.lang:first-of-type{margin-left:calc((100% - 16px) / 3 + 8px)}  /* three columns, the first left empty */
   .lang .cap{display:none}
   .lang select{height:34px;padding:0 24px 0 10px;font-size:10px;background-position:right 9px center;text-overflow:ellipsis}
+  .tut{flex:0 0 100%;margin:0 0 10px;padding:11px 10px}
   .toc{order:4;flex:0 0 100%;margin-top:4px}
   main{padding:28px 16px 80px}
   .hero{padding:24px 18px}
@@ -291,6 +294,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <li><a href="#osc"><span>10</span><em class="t">FOR DEVELOPERS</em></a></li>
     <li><a href="#log"><span>11</span><em class="t">VERSION HISTORY</em></a></li>
   </ol>
+  <a class="btn tut" id="tutBtn" href="https://iverkim.com/orbitscore-tutorial/">GO TO TUTORIAL →</a>
   <label class="lang"><span class="cap">Language</span><select id="langSel" aria-label="Language"><option value="en">ENGLISH</option><option value="ko">한국어</option></select></label>
   <label class="lang"><span class="cap">View</span><select id="viewSel" aria-label="View"><option value="color">COLOUR</option><option value="classic">CLASSIC · B&amp;W</option></select></label>
 </nav>
@@ -1574,6 +1578,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   var lang=(q==='ko'||q==='en')?q:(saved||'en');
   if(!q&&location.hash.indexOf('#ko-')===0) lang='ko';
   setLang(lang,false);
+  document.getElementById('tutBtn').addEventListener('click',function(){try{localStorage.setItem('orbit-score-lang',sel.value);}catch(e){}});
   sel.addEventListener('change',function(){
     var l=sel.value, id=(location.hash||'').replace('#','').replace(/^ko-/,'');
     setLang(l,true);
