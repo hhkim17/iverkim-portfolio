@@ -130,6 +130,7 @@ a.card:hover{outline:1px solid var(--drop)}
 .lb img{max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;border-radius:6px;background:#efede6}
 .lb p{margin:0;max-width:900px;text-align:center;font:400 12px/1.5 var(--f-mono);color:#d8dbd4}
 .lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:44px;cursor:pointer}
+.badge{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:var(--drop);color:#0f0f0f;font:500 13px/24px var(--f-body);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 article[hidden],section[hidden],main[hidden]{display:none}
 main[lang="ko"]{word-break:keep-all}
 .lang{display:block;margin:0 0 8px}
@@ -284,7 +285,56 @@ main[lang="ko"]{word-break:keep-all}
     <li>Turn on Perform Mode with <kbd>F1</kbd>.</li>
     <li>Drag the point, and save the Live set.</li>
   </ol>
-  <div class="next"><a href="#01-what-it-is"><span class="k">PREVIOUS · 01</span><span class="t">← What Orbit Score is</span></a><span><span class="k">COMING NEXT · 03</span><span class="t">A tour of the screen</span></span></div>
+  <div class="next"><a href="#01-what-it-is"><span class="k">PREVIOUS · 01</span><span class="t">← What Orbit Score is</span></a><a href="#03-screen"><span class="k">NEXT · 03</span><span class="t">A tour of the screen →</span></a></div>
+</article>
+
+<article class="col" data-route="03-screen" hidden>
+  <p class="cap">03 <span class="d">·</span> Getting started</p>
+  <h1>A tour of the screen</h1>
+  <p class="lede">The Orbit Score screen has three parts: the view in the middle, the sidebar on the right and the timeline at the bottom. This post shows what each one is for and how to move around.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="The Orbit Score screen with the view, the sidebar and the timeline marked 1 to 3" width="1280" height="718" loading="lazy"><i class="ring" style="left:.4%;top:.6%;width:77.8%;height:86.8%"></i><i class="ring" style="left:78.8%;top:.6%;width:20.8%;height:98.6%"></i><i class="ring" style="left:.4%;top:88.4%;width:77.8%;height:11%"></i><span class="badge" style="left:3.2%;top:7%">1</span><span class="badge" style="left:80.6%;top:4.6%">2</span><span class="badge" style="left:3.2%;top:92%">3</span></div>
+    <figcaption>FIG. 3.1 · ① the view · ② the sidebar · ③ the timeline.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>The view: 3D VIEW and OBJECT EDITOR</h2>
+  <p>The switch at the top left changes what the view shows. <strong>3D VIEW</strong> is for looking: the listener, the objects and the speakers in space. <strong>OBJECT EDITOR</strong> is for working on objects: placing them, choosing their motion and shape. The top right of the view shows the current speaker layout.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="The object editor, with the 3D VIEW and OBJECT EDITOR switch marked" width="1280" height="718" loading="lazy"><i class="ring" style="left:1.2%;top:.5%;width:14.8%;height:4%"></i></div>
+    <figcaption>FIG. 3.2 · The switch between 3D VIEW and OBJECT EDITOR.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>Moving around the 3D view</h2>
+  <table>
+    <thead><tr><th>Do this</th><th>To</th></tr></thead>
+    <tbody><tr><td>Drag</td><td>Orbit around the listener</td></tr><tr><td>Scroll</td><td>Zoom in and out</td></tr><tr><td>Right-drag, or ▲ ▼ at the left edge</td><td>Slide the picture up or down</td></tr><tr><td>VIEW tab → RESET VIEW</td><td>Go back to the starting view</td></tr></tbody>
+  </table>
+  <p><strong>AUTO ORBIT</strong> on the VIEW tab turns the camera slowly by itself, which is handy for showing a piece.</p>
+
+  <h2><span class="n">03</span>The sidebar</h2>
+  <p>The tabs along the top of the sidebar hold the settings. Most posts in this series start on one of them.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-live.jpg" alt="The LIVE tab, with the row of sidebar tabs marked" width="380" height="350" loading="lazy"><i class="ring" style="left:1.5%;top:.8%;width:97%;height:9.5%"></i></div>
+    <figcaption>FIG. 3.3 · The sidebar tabs, here on LIVE.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Tab</th><th>What is there</th></tr></thead>
+    <tbody><tr><td>LIVE</td><td>Headphones or speakers (MONITOR), master volume, and the list of tracks with name, colour and mute</td></tr><tr><td>SPEAKERS</td><td>Speaker layout, outputs and the speaker test (post 09)</td></tr><tr><td>SPACE</td><td>Panning, room and distance (posts 10 and 11)</td></tr><tr><td>VIEW</td><td>What the 3D view shows: names, trails, room, theme</td></tr><tr><td>SCENES</td><td>Scenes, transitions and the morph pad (posts 13 to 15)</td></tr><tr><td>LOG</td><td>Connection status and messages; RESEND if a track is missing</td></tr></tbody>
+  </table>
+
+  <h2><span class="n">04</span>The timeline</h2>
+  <p>The bar at the bottom follows the song in Live. It shows the scenes along the song and the playhead in orange. Post 14 covers it.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-scenes.jpg" alt="The screen with the timeline at the bottom marked" width="1280" height="718" loading="lazy"><i class="ring" style="left:.4%;top:88.4%;width:77.8%;height:11%"></i></div>
+    <figcaption>FIG. 3.4 · The timeline, with the Intro and Verse scenes and the playhead.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>Changing values</h2>
+  <p>Value boxes such as <code>1.5 s</code> change when you press and drag up or down. Double-click one to type a number; <kbd>Enter</kbd> applies and <kbd>Esc</kbd> cancels. For the smoothest picture, use Perform Mode (<kbd>F1</kbd>).</p>
+
+  <h2><span class="n">—</span>Recap</h2>
+  <ol class="recap"><li>The view in the middle: 3D VIEW to look, OBJECT EDITOR to work.</li><li>Drag to orbit, scroll to zoom, RESET VIEW to go back.</li><li>The sidebar tabs hold the settings.</li><li>The timeline follows the song.</li></ol>
+  <div class="next"><a href="#02-install"><span class="k">PREVIOUS · 02</span><span class="t">← Install and first sound</span></a><span><span class="k">COMING NEXT · 04</span><span class="t">Position</span></span></div>
 </article>
 
 <!-- 05 -->
@@ -471,7 +521,56 @@ main[lang="ko"]{word-break:keep-all}
     <li><kbd>F1</kbd>로 Perform Mode 켜기</li>
     <li>점을 끌어 보고 Live 세트 저장</li>
   </ol>
-  <div class="next"><a href="#01-what-it-is"><span class="k">이전 · 01</span><span class="t">← Orbit Score 소개</span></a><span><span class="k">다음 예정 · 03</span><span class="t">화면 한 바퀴</span></span></div>
+  <div class="next"><a href="#01-what-it-is"><span class="k">이전 · 01</span><span class="t">← Orbit Score 소개</span></a><a href="#03-screen"><span class="k">다음 · 03</span><span class="t">화면 한 바퀴 →</span></a></div>
+</article>
+
+<article class="col" data-route="03-screen" hidden>
+  <p class="cap">03 <span class="d">·</span> 시작하기</p>
+  <h1>화면 한 바퀴</h1>
+  <p class="lede">Orbit Score 화면은 가운데 뷰, 오른쪽 사이드바, 아래 타임라인 세 부분으로 나뉩니다. 각 부분이 무슨 일을 하는지, 화면은 어떻게 돌려 보는지 살펴봅니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-3d.jpg" alt="뷰, 사이드바, 타임라인에 1~3 번호를 붙인 Orbit Score 화면" width="1280" height="718" loading="lazy"><i class="ring" style="left:.4%;top:.6%;width:77.8%;height:86.8%"></i><i class="ring" style="left:78.8%;top:.6%;width:20.8%;height:98.6%"></i><i class="ring" style="left:.4%;top:88.4%;width:77.8%;height:11%"></i><span class="badge" style="left:3.2%;top:7%">1</span><span class="badge" style="left:80.6%;top:4.6%">2</span><span class="badge" style="left:3.2%;top:92%">3</span></div>
+    <figcaption>그림 3.1 · ① 뷰 · ② 사이드바 · ③ 타임라인.</figcaption>
+  </figure>
+
+  <h2><span class="n">01</span>뷰: 3D VIEW와 OBJECT EDITOR</h2>
+  <p>왼쪽 위 전환 버튼으로 뷰에 보일 화면을 고릅니다. <strong>3D VIEW</strong>는 청취자, 오브젝트, 스피커를 공간 속에서 보는 화면입니다. <strong>OBJECT EDITOR</strong>는 오브젝트를 배치하고 움직임과 모양을 정하는 작업 화면입니다. 뷰 오른쪽 위에는 지금 쓰는 스피커 배치가 표시됩니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-editor.jpg" alt="3D VIEW와 OBJECT EDITOR 전환 버튼을 표시한 오브젝트 에디터" width="1280" height="718" loading="lazy"><i class="ring" style="left:1.2%;top:.5%;width:14.8%;height:4%"></i></div>
+    <figcaption>그림 3.2 · 3D VIEW와 OBJECT EDITOR 전환 버튼.</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>3D 뷰 돌려 보기</h2>
+  <table>
+    <thead><tr><th>조작</th><th>동작</th></tr></thead>
+    <tbody><tr><td>드래그</td><td>청취자를 중심으로 돌려 보기</td></tr><tr><td>스크롤</td><td>확대·축소</td></tr><tr><td>오른쪽 버튼 드래그, 또는 왼쪽 가장자리의 ▲ ▼</td><td>화면을 위아래로 옮기기</td></tr><tr><td>VIEW 탭 → RESET VIEW</td><td>처음 보던 시점으로 돌아가기</td></tr></tbody>
+  </table>
+  <p>VIEW 탭의 <strong>AUTO ORBIT</strong>을 켜면 카메라가 천천히 저절로 돌아갑니다. 작업을 보여 줄 때 쓰기 좋습니다.</p>
+
+  <h2><span class="n">03</span>사이드바</h2>
+  <p>사이드바 위쪽의 탭들에 설정이 모여 있습니다. 시리즈의 다른 편들도 대부분 이 탭 중 하나에서 시작합니다.</p>
+  <figure>
+    <div class="shot narrow" style="max-width:382px"><img src="media/ui-live.jpg" alt="사이드바 탭 줄을 표시한 LIVE 탭" width="380" height="350" loading="lazy"><i class="ring" style="left:1.5%;top:.8%;width:97%;height:9.5%"></i></div>
+    <figcaption>그림 3.3 · 사이드바 탭. 지금은 LIVE 탭.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>탭</th><th>들어 있는 것</th></tr></thead>
+    <tbody><tr><td>LIVE</td><td>헤드폰/스피커 전환(MONITOR), 마스터 볼륨, 트랙 목록(이름, 색, 뮤트)</td></tr><tr><td>SPEAKERS</td><td>스피커 배치, 출력, 스피커 테스트 (09편)</td></tr><tr><td>SPACE</td><td>패닝, 룸, 거리감 (10·11편)</td></tr><tr><td>VIEW</td><td>3D 뷰에 무엇을 보일지: 이름, 궤적, 룸, 테마</td></tr><tr><td>SCENES</td><td>씬, 전환, 모프 패드 (13~15편)</td></tr><tr><td>LOG</td><td>연결 상태와 메시지. 트랙이 안 보이면 RESEND</td></tr></tbody>
+  </table>
+
+  <h2><span class="n">04</span>타임라인</h2>
+  <p>아래쪽 막대는 Live의 곡 진행을 따라갑니다. 곡 위에 놓인 씬들과 주황색 재생 위치가 보입니다. 자세한 내용은 14편에서 다룹니다.</p>
+  <figure>
+    <div class="shot"><img src="media/ui-scenes.jpg" alt="아래쪽 타임라인을 표시한 화면" width="1280" height="718" loading="lazy"><i class="ring" style="left:.4%;top:88.4%;width:77.8%;height:11%"></i></div>
+    <figcaption>그림 3.4 · Intro, Verse 씬과 재생 위치가 보이는 타임라인.</figcaption>
+  </figure>
+
+  <h2><span class="n">05</span>값 바꾸기</h2>
+  <p><code>1.5 s</code> 같은 값 상자는 누른 채 위아래로 끌어서 바꿉니다. 더블클릭하면 숫자를 직접 입력할 수 있고, <kbd>Enter</kbd>로 적용, <kbd>Esc</kbd>로 취소합니다. 화면을 가장 부드럽게 보려면 Perform Mode(<kbd>F1</kbd>)를 쓰세요.</p>
+
+  <h2><span class="n">—</span>정리</h2>
+  <ol class="recap"><li>가운데 뷰: 볼 때는 3D VIEW, 작업할 때는 OBJECT EDITOR</li><li>드래그로 돌리고, 스크롤로 확대, RESET VIEW로 원위치</li><li>설정은 사이드바 탭에</li><li>타임라인은 곡 진행을 따라감</li></ol>
+  <div class="next"><a href="#02-install"><span class="k">이전 · 02</span><span class="t">← 설치와 첫 소리</span></a><span><span class="k">다음 예정 · 04</span><span class="t">위치</span></span></div>
 </article>
 
 <article class="col" data-route="05-motion" hidden>
@@ -541,7 +640,7 @@ main[lang="ko"]{word-break:keep-all}
 <script>
 {
   const S = [
-    [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['How it works, and what you can do with it.','어떻게 돌아가는지, 무엇을 할 수 있는지.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴']]]],
+    [['Getting started','시작하기'], [['01',['What Orbit Score is','Orbit Score 소개'],'01-what-it-is',['How it works, and what you can do with it.','어떻게 돌아가는지, 무엇을 할 수 있는지.']],['02',['Install and first sound','설치와 첫 소리'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','화면 한 바퀴'],'03-screen',['The view, the sidebar, the timeline, and moving around.','뷰, 사이드바, 타임라인과 화면 조작.']]]],
     [['Objects','오브젝트'], [['04',['Position','위치']],['05',['Motion patterns','움직임 패턴'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','PATH 그리기']],['07',['Shape and rotation','모양과 회전']],['08',['Modulators','모듈레이터']]]],
     [['Space','공간'], [['09',['Speakers','스피커']],['10',['Room','룸']],['11',['Distance','거리감']]]],
     [['Song structure','곡 구성'], [['12',['Groups','그룹']],['13',['Scenes','씬']],['14',['Timeline and AUTO SCENE','타임라인과 AUTO SCENE']],['15',['Morph pad','모프 패드']]]],
