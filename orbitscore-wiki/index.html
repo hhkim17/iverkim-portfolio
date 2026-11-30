@@ -227,15 +227,15 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 :root[data-view="classic"] .srch-r{box-shadow:none;border-color:#000;border-radius:0}
 :root[data-view="classic"] .srch input{border-radius:0}
 /* one bar on every Orbit Score page: home · tutorials · wiki · download */
-.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 var(--f-title);letter-spacing:.1em;text-transform:uppercase}
+.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .osnav a{text-decoration:none;color:var(--mid)}
 .osnav a:hover,.osnav a.on{color:var(--ink)}
-.osnav a.on{box-shadow:inset 0 -2px 0 var(--drop);padding-bottom:4px}
+.osnav a.on{text-decoration:underline;text-decoration-color:var(--drop);text-decoration-thickness:2px;text-underline-offset:6px}
 .osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
 .osnav .lng{display:flex;gap:2px;margin-left:8px}
 .osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
 .osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
-@media (max-width:560px){.osnav{gap:14px;padding:12px 14px 2px;font-size:10px}.osnav .home{letter-spacing:.08em}}
+@media (max-width:560px){.osnav{flex-wrap:wrap;gap:12px 18px;padding:12px 14px 4px;font-size:10px}.osnav .home{letter-spacing:.08em;white-space:nowrap}.osnav .lng{order:1}.osnav::after{content:"";order:2;flex-basis:100%;height:0}.osnav a:not(.home){order:3}}
 .menu{display:none}
 @media (max-width:860px){
   .page{display:block}
@@ -328,7 +328,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 </div>
 <header class="osnav" aria-label="Orbit Score">
   <a class="home" href="/orbitscore/">Orbit Score</a>
-  <a href="/orbitscore/tutorials/">Tutorials</a><a class="on" href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/download/">Download</a>
+  <a href="/orbitscore/overview/">Overview</a><a href="/orbitscore/tutorials/">Tutorials</a><a class="on" href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/download/">Download</a>
+  <span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
 </header>
 <div class="page">
 <nav class="side" aria-label="Contents">
@@ -367,13 +368,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <!-- 00 -->
 <section id="overview">
   <div class="cap">00 — Overview</div>
-  <h2>What it is</h2>
-  
-  
-  
-  <p>A spatial audio engine that places and moves the tracks of Ableton Live around the listener, with their movement seen and edited on a TouchDesigner screen.</p>
-  <p>Orbit Score is three Max for Live devices and one TouchDesigner component. All the sound is made inside Live: the devices work out each track's direction and distance from its position and send it to headphones (binaural) or up to 64 speakers. Movement made in the Object Editor in TouchDesigner is saved with the Live set, so in performance Ableton Live alone is enough to play it back.</p>
-  <p>This is what lets spatial audio rendering and audiovisual projection run together in one place. The positions that move the sound can be used as they are inside TouchDesigner, so they are easy to map onto a project, which suits immersive work in spaces with both projection and multichannel speakers. Sound and image do not have to be lined up separately or synced by timecode: changing a scene or redrawing a path changes the projection at the same moment. The positions can also be sent over Orbit Link (OSC) to other software that receives OSC, such as Unreal Engine, Unity or Max/MSP.</p>
+  <h2>Parts</h2>
+  <p>Three Max for Live devices in Ableton Live and one TouchDesigner component. The sound is made in Live; TouchDesigner shows and edits the movement. What it does: <a href="/orbitscore/overview/">Overview</a>.</p>
   <figure>
   <svg class="flow" viewBox="0 0 900 326" role="img" aria-label="Signal flow: each Live track has a Spatial Object. The objects play to headphones through Main, or through the Spatial Renderer to the speakers. The Spatial Master connects them to the Orbit Score screen in TouchDesigner, which can pass positions on to other projects, such as visuals for projection.">
     <rect class="grp" x="6" y="0" width="472" height="262" rx="8"/>
@@ -927,13 +923,8 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <!-- 00 -->
 <section id="ko-overview">
   <div class="cap">00 — Overview</div>
-  <h2>소개</h2>
-  
-  
-  
-  <p>TouchDesigner 화면에서 보며 트랙의 움직임을 편집하고, Ableton Live의 트랙을 청취자 주변에 놓고 움직이는 공간음향 엔진.</p>
-  <p>Orbit Score는 Max for Live 디바이스 세 개와 TouchDesigner 컴포넌트 하나로 이루어져 있습니다. 소리는 모두 Live 안에서 만들어지며, M4L 디바이스가 각 트랙의 위치에 따라 방향과 거리감을 계산해 헤드폰(Binaural)이나 스피커(최대 64개)로 내보냅니다. TouchDesigner의 Object Editor에서 만든 움직임은 Live 세트에 함께 저장되므로, 공연 때는 Ableton Live만 켜도 그대로 재생됩니다.</p>
-  <p>이 구조 덕분에 공간음향 렌더링과 오디오비주얼 프로젝션을 한 곳에서 동시에 할 수 있습니다. 소리를 움직이는 위치 데이터를 TouchDesigner 안에서 그대로 쓸 수 있어 프로젝트에 값을 매핑하기 쉽고, 프로젝션과 다채널 스피커를 함께 쓰는 공간의 이머시브 콘텐츠 제작에 잘 맞습니다. 소리와 영상을 따로 맞추거나 타임코드로 동기화할 필요가 없으며, 씬을 바꾸거나 경로를 다시 그리면 프로젝션도 그 순간 함께 바뀝니다. 위치 데이터는 Orbit Link(OSC)로 OSC를 받을 수 있는 다른 소프트웨어(Unreal Engine, Unity, Max/MSP 등)에도 보낼 수 있습니다.</p>
+  <h2>구성</h2>
+  <p>Ableton Live의 Max for Live 디바이스 세 개와 TouchDesigner 컴포넌트 하나. 소리는 Live에서 만들고, 움직임은 TouchDesigner 화면에서 보고 고칩니다. 기능 소개: <a href="/orbitscore/overview/">Overview</a>.</p>
   <figure>
   <svg class="flow" viewBox="0 0 900 326" role="img" aria-label="신호 흐름: Live 트랙마다 Spatial Object가 있고, 헤드폰은 Main으로, 스피커는 Spatial Renderer를 거쳐 나간다. Spatial Master가 TouchDesigner의 Orbit Score 화면과 연결하고, 화면은 위치를 다른 프로젝트로 보내 프로젝션 비주얼을 만들 수 있다.">
     <rect class="grp" x="6" y="0" width="472" height="262" rx="8"/>
@@ -1616,5 +1607,9 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   }
 })();
 </script>
+<script>(function(){var s=document.getElementById('langSel'),b=[].slice.call(document.querySelectorAll('.osnav .lng button'));if(!s)return;
+function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.l===s.value?'true':'false');});}
+b.forEach(function(x){x.addEventListener('click',function(){if(s.value===x.dataset.l)return;s.value=x.dataset.l;s.dispatchEvent(new Event('change'));sync();});});
+s.addEventListener('change',sync);sync();setTimeout(sync,0);})();</script>
 </body>
 </html>

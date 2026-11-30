@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Overview — Orbit Score</title>
+<meta name="description" content="Orbit Score places the tracks of an Ableton Live set around the listener; you see and edit the movement on a TouchDesigner screen. Headphones or up to 64 speakers.">
+<meta property="og:title" content="Orbit Score">
+<meta property="og:description" content="Spatial audio for Ableton Live and TouchDesigner">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iverkim.com/orbitscore/overview/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Roboto:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>:root{
+  --sheet:#dcdfea; --bg:#eef0f5; --card:#e7e9f0; --ink:#0f0f0f; --mid:#6e7380; --faint:#b9bdca; --hair:#d3d7e1; --fill:#e1e4ec;
+  --btn:#c8ccda; --on:#888d99; --drop:#f5ad2b; --tint:#9eb8de;
+  --l:#7da2f2; --r:#f08a7a;
+  --f-mono:"PT Mono",ui-monospace,Menlo,Consolas,"Noto Sans KR",monospace;
+  --f-title:"Roboto",system-ui,sans-serif;
+  --f-body:"Roboto","Noto Sans KR",system-ui,sans-serif;
+  --grad:linear-gradient(180deg,#d3d9ec 0%,#dcdfea 42%,#e4dde4 78%,#f1dcc6 100%);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --sheet:#080808; --bg:#101012; --card:#18181a; --ink:#ededed; --mid:#8c8f98; --faint:#3b3d43; --hair:#26272c; --fill:#1e1f23;
+  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#070910 0%,#080808 50%,#100c0b 82%,#21160c 100%); color-scheme:dark;}}
+:root[data-theme="dark"]{--sheet:#080808; --bg:#101012; --card:#18181a; --ink:#ededed; --mid:#8c8f98; --faint:#3b3d43; --hair:#26272c; --fill:#1e1f23;
+  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#070910 0%,#080808 50%,#100c0b 82%,#21160c 100%); color-scheme:dark;}
+
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 13px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--drop);color:#0f0f0f}
+/* behind everything: four sound objects drifting slowly, as in the tool's 3D view; each has its own centre across the width so they never all gather on one side */
+.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.ob{position:absolute;left:var(--x,50%);top:var(--y,52%);animation:obx var(--d) ease-in-out infinite alternate;animation-delay:var(--o)}
+.ob i{display:block;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(circle at 42% 40%,color-mix(in srgb,var(--c) 85%,#fff) 0,var(--c) 18%,transparent 66%);opacity:.5;
+  animation:oby var(--d) ease-in-out infinite alternate;animation-delay:calc(var(--o) - var(--d) / 2)}
+/* where each object drifts: wide screens spread them across, tall phone screens stack them top to bottom */
+.ob:nth-child(1){--x:24%;--s:35vmax;--rx:15vw;--ry:20vh}
+.ob:nth-child(2){--x:44%;--s:27vmax;--rx:13vw;--ry:26vh}
+.ob:nth-child(3){--x:62%;--s:32vmax;--rx:13vw;--ry:30vh}
+.ob:nth-child(4){--x:80%;--s:28vmax;--rx:14vw;--ry:14vh}
+@media (orientation:portrait){
+  .ob:nth-child(1){--x:36%;--y:14%;--s:78vmin;--rx:16vw;--ry:7vh}
+  .ob:nth-child(2){--x:66%;--y:38%;--s:60vmin;--rx:14vw;--ry:8vh}
+  .ob:nth-child(3){--x:38%;--y:62%;--s:70vmin;--rx:16vw;--ry:8vh}
+  .ob:nth-child(4){--x:62%;--y:86%;--s:64vmin;--rx:14vw;--ry:6vh}
+}
+@keyframes obx{from{transform:translateX(calc(-1 * var(--rx)))}to{transform:translateX(var(--rx))}}
+@keyframes oby{from{transform:translateY(calc(-1 * var(--ry))) scale(.62)}to{transform:translateY(var(--ry)) scale(1.08)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob i{opacity:.26}}
+:root[data-theme="dark"] .ob i{opacity:.26}
+@media (prefers-reduced-motion: reduce){.ob,.ob i{animation-play-state:paused}}
+/* the other object shapes of the 3D view: BOX, PLANE, LINE */
+.ob.box i,.ob.plane i,.ob.line i{background:none}
+.ob.box i::before,.ob.plane i::before,.ob.line i::before{content:"";position:absolute;inset:0;transform:rotate(var(--r,0deg));animation:obr var(--rd,90s) linear infinite}
+.ob.box i,.ob.plane i,.ob.line i{position:relative}
+.ob.box i::before{inset:16%;border-radius:26%;filter:blur(10px);
+  background:linear-gradient(140deg,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 45%,color-mix(in srgb,var(--c) 40%,transparent) 100%)}
+.ob.plane i::before{inset:33% 4%;border-radius:999px;filter:blur(8px);
+  background:linear-gradient(90deg,transparent 0,var(--c) 22%,color-mix(in srgb,var(--c) 75%,#fff) 50%,var(--c) 78%,transparent 100%)}
+.ob.line i::before{inset:calc(50% - 7px) 0;border-radius:999px;filter:blur(2.5px);
+  background:linear-gradient(90deg,transparent 0,var(--c) 18%,color-mix(in srgb,var(--c) 70%,#fff) 50%,var(--c) 82%,transparent 100%)}
+@keyframes obr{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 360deg))}}
+@media (prefers-reduced-motion: reduce){.ob i::before{animation:none}}
+.page{position:relative;z-index:1}
+
+/* a little film grain over the whole page, like the tool's own screen */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::after{opacity:.28;mix-blend-mode:soft-light}}  /* light: multiply shows the grain on a pale page; dark: soft-light */
+:root[data-theme="dark"] body::after{opacity:.28;mix-blend-mode:soft-light}
+
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--drop)}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+main[lang="ko"]{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main[hidden]{display:none}
+
+/* one bar on every Orbit Score page: home · tutorials · wiki · download */
+.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.osnav a{text-decoration:none;color:var(--mid)}
+.osnav a:hover,.osnav a.on{color:var(--ink)}
+.osnav a.on{text-decoration:underline;text-decoration-color:var(--drop);text-decoration-thickness:2px;text-underline-offset:6px}
+.osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
+.osnav .lng{display:flex;gap:2px;margin-left:8px}
+.osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
+.osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
+@media (max-width:560px){.osnav{flex-wrap:wrap;gap:12px 18px;padding:12px 14px 4px;font-size:10px}.osnav .home{letter-spacing:.08em;white-space:nowrap}.osnav .lng{order:1}.osnav::after{content:"";order:2;flex-basis:100%;height:0}.osnav a:not(.home){order:3}}
+
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:8px 20px 40px}
+.sheet{background:color-mix(in srgb,var(--bg) 28%,transparent);border-radius:14px;padding:40px 56px}
+.sheet+.sheet{margin-top:10px}
+@media (max-width:760px){.sheet{padding:28px 20px}}
+
+/* hero: the wiki's picture, the logo low under the objects */
+.ov-logo{display:flex;justify-content:center}
+.ov-logo h1{margin:0;line-height:0}
+.ov-hero{position:relative;margin:8px auto 0;max-width:560px;width:100%}
+.ov-hero .ov-logo{position:absolute;left:0;right:0;top:82.5%;transform:translateY(-50%);z-index:2;pointer-events:none}
+.ov-hero .ov-logo h1{width:36%}
+.ov-hero .ov-logo img{width:100%}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-img{filter:none}}
+.logo-img{filter:invert(1)}
+/* overview illustration: a warm room, a listener with headphones, sound objects with little faces round them, moved from a laptop */
+.ov-illo{position:relative;width:100%;max-width:560px;aspect-ratio:1000/636;margin:0 auto 22px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 96%,transparent);mask-image:linear-gradient(#000 96%,transparent)}
+.ov-illo .il-layer{position:absolute;height:auto;overflow:visible}
+.ov-illo .il-bg{left:0;top:0;width:100%}
+.ov-illo .il-trail{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.ov-illo .il-face{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ov-illo .il-roomg{opacity:.32}:root:not([data-theme="light"]) .ov-illo .il-sh{opacity:.6}}
+
+.lede{max-width:620px;margin:10px auto 0;text-align:center;font-size:18px;line-height:1.6;font-weight:300}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 6px}
+.btn{display:inline-block;font:400 10.5px/1 var(--f-title);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--btn);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:999px;padding:12px 20px}
+.btn:hover{filter:brightness(1.04)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+.cap{font:400 10.5px/1.4 var(--f-title);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:0 0 10px}
+section{padding:72px 0;text-align:center}
+.hero{padding:10px 0 56px;min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:center}
+.say{font:300 clamp(28px,4.6vw,46px)/1.2 var(--f-title);margin:26px 0 0;letter-spacing:-.01em}
+main[lang="ko"] .say,main[lang="ko"] .shot h2{font-family:inherit;font-weight:300;letter-spacing:-.02em}
+.sub{font-size:15px;color:var(--mid);margin:14px 0 0}
+.shot h2{font:300 clamp(24px,3.4vw,34px)/1.25 var(--f-title);margin:0}
+.shot p{font-size:15px;color:var(--mid);margin:10px 0 30px}
+.shot img{width:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)}
+.feats ul{list-style:none;padding:0;margin:8px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px}
+.feats li{background:var(--card);border-radius:999px;padding:10px 18px;font-size:14px}
+.go3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.go3 a{display:block;text-decoration:none;background:var(--card);border-radius:12px;padding:22px 18px;outline:1px solid transparent;transition:outline-color .15s}
+.go3 a:hover{outline-color:var(--drop)}
+.go3 b{display:block;font:400 18px/1.3 var(--f-title)}
+main[lang="ko"] .go3 b{font-family:inherit}
+.go3 span{display:block;font-size:12.5px;color:var(--mid);margin-top:4px}
+@media (max-width:640px){.go3{grid-template-columns:1fr}section{padding:48px 0}}
+footer{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 20px 40px;font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid)}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--hair);padding-top:16px}
+footer a{color:var(--ink)}
+.legal{margin:12px 0 0;font-size:10px;line-height:1.6;max-width:760px}
+.legal[hidden]{display:none}
+
+.sheet{text-align:left}
+.sheet h1{font:300 clamp(26px,3.6vw,36px)/1.25 var(--f-title);margin:0 0 16px;letter-spacing:-.01em}
+.sheet h2{font:300 24px/1.3 var(--f-title);margin:0 0 22px}
+main[lang="ko"] .sheet h1,main[lang="ko"] .sheet h2,main[lang="ko"] .v{font-family:inherit;letter-spacing:-.02em}
+.intro p{font-size:16px;line-height:1.75;max-width:640px;margin:0 0 8px}
+.intro p+p{color:var(--mid);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.grid.g5{grid-template-columns:repeat(4,1fr)}
+.grid.g5 .card:last-child{grid-column:1/-1}
+.card{display:block;background:var(--card);border-radius:12px;padding:20px 20px 22px;text-decoration:none;color:inherit}
+.k{font:400 10px/1.4 var(--f-title);letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.v{font:400 17px/1.35 var(--f-title);margin:8px 0 6px}
+.card p{margin:0;font-size:13px;line-height:1.65;color:var(--mid)}
+a.card{outline:1px solid transparent;transition:outline-color .15s}
+a.card:hover{outline-color:var(--drop)}
+.screens{display:grid;gap:34px}
+.screens figure{margin:0}
+.screens img{width:100%;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
+.screens figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:12px;font-size:13.5px;color:var(--mid)}
+.screens figcaption b{font:400 10.5px/1.4 var(--f-title);letter-spacing:.12em;color:var(--ink)}
+.after{margin:18px 0 0;font-size:13px;color:var(--mid)}
+@media (max-width:900px){.grid.g5{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.grid.g3,.grid.g5{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true">
+  <span class="ob" style="--c:#9f93d2;--d:38.3s;--o:-6.7s"><i></i></span>
+  <span class="ob box" style="--c:#b4c97a;--r:18deg;--rd:91.7s;--d:50.8s;--o:-25.8s"><i></i></span>
+  <span class="ob plane" style="--c:#7fa9dc;--r:-16deg;--rd:116.7s;--d:44.2s;--o:-36.7s"><i></i></span>
+  <span class="ob line" style="--c:#f29ba6;--r:28deg;--rd:79.2s;--d:60s;--o:-14.2s"><i></i></span>
+</div>
+<header class="osnav" aria-label="Orbit Score">
+  <a class="home" href="../">Orbit Score</a>
+  <a class="on" href="./">Overview</a><a href="../tutorials/">Tutorials</a><a href="../wiki/">Wiki</a><a href="../download/">Download</a>
+  <span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
+</header>
+<div class="wrap">
+<main data-lang="en" lang="en-GB">
+<section class="sheet intro"><div class="cap">Overview</div><h1>Spatial audio for Ableton Live,<br>seen in TouchDesigner</h1><p>Orbit Score places the tracks of a Live set around the listener and moves them. You see and edit the movement on a TouchDesigner screen.</p><p>All the sound is made in Live, so on stage Live alone plays the set back. It is made for immersive work that uses projection and multichannel speakers together.</p></section>
+<section class="sheet"><h2>Two screens</h2><div class="screens"><figure><img src="../wiki/media/ui-3d.jpg?v=1201" alt="Orbit Score 3D VIEW: tracks as objects around the listener, the sidebar and the timeline" width="1600" height="900" loading="lazy"><figcaption><b>3D VIEW</b><span>Where every track is, and how it moves.</span></figcaption></figure><figure><img src="../wiki/media/ui-editor.jpg?v=1201" alt="Orbit Score OBJECT EDITOR: object list, canvas seen from above, settings" width="1600" height="900" loading="lazy"><figcaption><b>OBJECT EDITOR</b><span>Patterns, paths and shapes, edited on the canvas.</span></figcaption></figure></div></section>
+<section class="sheet"><h2>What it does</h2><div class="grid g5"><div class="card"><div class="k">Move</div><div class="v">Patterns and paths</div><p>CIRCLE, FIG 8 and other patterns, or a path you draw.</p></div><div class="card"><div class="k">Room</div><div class="v">Distance and room</div><p>Distance and room reverb give each sound its place.</p></div><div class="card"><div class="k">Scenes</div><div class="v">Follow the song</div><p>Save a layout as a scene and change it as the song goes.</p></div><div class="card"><div class="k">Output</div><div class="v">Headphones to speakers</div><p>Make it on headphones, play the same set on up to 64 speakers.</p></div><div class="card"><div class="k">Visuals</div><div class="v">Sound and image as one</div><p>Visuals use the same positions as the sound, with no timecode to line up. Or send them over OSC to Unity, Unreal or Max.</p></div></div></section>
+<section class="sheet"><h2>How it fits together</h2><div class="grid g3"><div class="card"><div class="k">Ableton Live</div><div class="v">One device per track</div><p>Spatial Object places its track in space. Spatial Master ties the set together.</p></div><div class="card"><div class="k">TouchDesigner</div><div class="v">The screen</div><p>OrbitScore.tox shows every object in 3D and sends your edits back to Live.</p></div><div class="card"><div class="k">Output</div><div class="v">Headphones or speakers</div><p>Binaural on headphones, or up to 64 speakers through Spatial Renderer.</p></div></div><p class="after">Every device and setting is in the <a href="../wiki/">wiki</a>.</p></section>
+<section class="sheet"><h2>Next</h2><div class="grid g3"><a class="card" href="../tutorials/"><div class="k">Start here</div><div class="v">Tutorials</div><p>From the first sound to visuals, one step at a time.</p></a><a class="card" href="../wiki/"><div class="k">Look it up</div><div class="v">Wiki</div><p>Every control, OSC and troubleshooting.</p></a><a class="card" href="../download/"><div class="k">v0.9 beta</div><div class="v">Download</div><p>The Max for Live devices and the TouchDesigner component.</p></a></div></section>
+</main>
+<main data-lang="ko" lang="ko" hidden>
+<section class="sheet intro"><div class="cap">Overview</div><h1>Ableton Live의 공간음향,<br>TouchDesigner 화면으로</h1><p>Orbit Score는 Live 세트의 트랙을 청취자 주변에 놓고 움직이는 공간음향 엔진입니다. 움직임은 TouchDesigner 화면에서 보고 편집합니다.</p><p>소리는 모두 Live 안에서 만들어지므로, 공연할 때는 Live만 있으면 됩니다. 프로젝션과 다채널 스피커를 함께 쓰는 이머시브 작업에 맞춰 만들었습니다.</p></section>
+<section class="sheet"><h2>화면 두 개</h2><div class="screens"><figure><img src="../wiki/media/ui-3d.jpg?v=1201" alt="Orbit Score 3D VIEW: 청취자 주변의 오브젝트, 사이드바, 타임라인" width="1600" height="900" loading="lazy"><figcaption><b>3D VIEW</b><span>트랙마다 지금 어디 있는지, 어떻게 움직이는지 봅니다.</span></figcaption></figure><figure><img src="../wiki/media/ui-editor.jpg?v=1201" alt="Orbit Score OBJECT EDITOR: 오브젝트 목록, 위에서 본 캔버스, 설정" width="1600" height="900" loading="lazy"><figcaption><b>OBJECT EDITOR</b><span>패턴과 경로, 모양을 캔버스에서 바로 고칩니다.</span></figcaption></figure></div></section>
+<section class="sheet"><h2>할 수 있는 것</h2><div class="grid g5"><div class="card"><div class="k">Move</div><div class="v">패턴과 경로</div><p>CIRCLE, FIG 8 같은 패턴이나 직접 그린 경로를 따라 움직입니다.</p></div><div class="card"><div class="k">Room</div><div class="v">거리감과 룸</div><p>거리감과 룸 리버브로 소리마다 자리를 만듭니다.</p></div><div class="card"><div class="k">Scenes</div><div class="v">곡을 따라가는 씬</div><p>배치를 씬으로 저장해 두고, 곡의 흐름에 맞춰 바꿉니다.</p></div><div class="card"><div class="k">Output</div><div class="v">헤드폰에서 스피커까지</div><p>헤드폰으로 만들고, 같은 세트를 스피커 최대 64개로 재생합니다.</p></div><div class="card"><div class="k">Visuals</div><div class="v">소리와 영상을 함께</div><p>영상도 소리와 같은 위치 값을 씁니다. 타임코드로 맞출 필요가 없습니다. OSC로 Unity, Unreal, Max에도 보낼 수 있습니다.</p></div></div></section>
+<section class="sheet"><h2>어떻게 연결되나</h2><div class="grid g3"><div class="card"><div class="k">Ableton Live</div><div class="v">트랙마다 디바이스 하나</div><p>Spatial Object가 트랙을 공간에 놓고, Spatial Master가 세트 전체를 묶습니다.</p></div><div class="card"><div class="k">TouchDesigner</div><div class="v">보고 고치는 화면</div><p>OrbitScore.tox가 모든 오브젝트를 3D로 보여 주고, 고친 내용을 Live로 보냅니다.</p></div><div class="card"><div class="k">Output</div><div class="v">헤드폰 또는 스피커</div><p>헤드폰은 바이노럴로, 스피커는 Spatial Renderer로 최대 64개까지.</p></div></div><p class="after">디바이스와 설정은 <a href="../wiki/">위키</a>에 모두 정리되어 있습니다.</p></section>
+<section class="sheet"><h2>다음</h2><div class="grid g3"><a class="card" href="../tutorials/"><div class="k">여기서 시작</div><div class="v">튜토리얼</div><p>첫 소리부터 비주얼까지, 한 단계씩.</p></a><a class="card" href="../wiki/"><div class="k">찾아보기</div><div class="v">위키</div><p>모든 컨트롤, OSC, 문제 해결.</p></a><a class="card" href="../download/"><div class="k">v0.9 beta</div><div class="v">다운로드</div><p>Max for Live 디바이스와 TouchDesigner 컴포넌트.</p></a></div></section>
+</main>
+</div>
+<footer><div class="row"><span>Orbit Score · Designed &amp; developed by <a href="https://iverkim.com">Iver Kim</a></span><a href="mailto:orbitscore@iverkim.com">orbitscore@iverkim.com</a><span>© 2026 Iver Kim</span></div><p class="legal" data-lang="en">Binaural rendering uses the MIT Media Lab KEMAR HRTF measurements: Bill Gardner and Keith Martin, <em>HRTF Measurements of a KEMAR Dummy-Head Microphone</em>, MIT Media Lab Perceptual Computing Technical Report #280, 1994. Ableton and Live are trademarks of Ableton AG; Max and Max for Live of Cycling '74; TouchDesigner of Derivative Inc. Orbit Score is an independent product, not affiliated with or endorsed by them or by other spatial audio software makers.</p><p class="legal" data-lang="ko" hidden>바이노럴 렌더링에는 MIT Media Lab의 KEMAR HRTF 측정 데이터를 사용합니다: Bill Gardner, Keith Martin, <em>HRTF Measurements of a KEMAR Dummy-Head Microphone</em>, MIT Media Lab Perceptual Computing Technical Report #280, 1994. Ableton과 Live는 Ableton AG의, Max와 Max for Live는 Cycling '74의, TouchDesigner는 Derivative Inc.의 상표입니다. Orbit Score는 독립 제품이며, 이들 회사나 다른 공간음향 소프트웨어 제작사와 제휴하거나 보증을 받지 않았습니다.</p></footer>
+<script>
+(function(){
+  // language: ?lang= / the choice saved by the wiki and tutorials / English
+  var mains=document.querySelectorAll('main[data-lang],.legal[data-lang]'), btns=document.querySelectorAll('.lng button');
+  function set(l,keep){
+    mains.forEach(function(m){m.hidden=m.dataset.lang!==l;});
+    document.documentElement.lang=l==='ko'?'ko':'en-GB';
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l);});
+    if(keep){try{localStorage.setItem('orbit-score-lang',l);}catch(e){}}
+  }
+  var q=(new URLSearchParams(location.search)).get('lang'), s=null;
+  try{s=localStorage.getItem('orbit-score-lang');}catch(e){}
+  set(q==='ko'||q==='en'?q:(s==='ko'?'ko':'en'),false);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l,true);});});
+})();
+</script>
+</body>
+</html>

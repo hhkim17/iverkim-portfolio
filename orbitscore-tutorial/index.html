@@ -175,15 +175,15 @@ h2.hit{animation:hit 1.6s ease-out}
 .next .end .k,.next .end .t{color:var(--mid)}
 .lang select{appearance:none;-webkit-appearance:none;width:100%;font:400 11px/1 var(--f-body);letter-spacing:.06em;color:var(--ink);background:var(--btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23777'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:3px;padding:10px 32px 10px 10px;cursor:pointer;min-height:36px}
 /* one bar on every Orbit Score page: home · tutorials · wiki · download */
-.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .osnav a{text-decoration:none;color:var(--mid)}
 .osnav a:hover,.osnav a.on{color:var(--ink)}
-.osnav a.on{box-shadow:inset 0 -2px 0 var(--drop);padding-bottom:4px}
+.osnav a.on{text-decoration:underline;text-decoration-color:var(--drop);text-decoration-thickness:2px;text-underline-offset:6px}
 .osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
 .osnav .lng{display:flex;gap:2px;margin-left:8px}
 .osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
 .osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
-@media (max-width:560px){.osnav{gap:14px;padding:12px 14px 2px;font-size:10px}.osnav .home{letter-spacing:.08em}}
+@media (max-width:560px){.osnav{flex-wrap:wrap;gap:12px 18px;padding:12px 14px 4px;font-size:10px}.osnav .home{letter-spacing:.08em;white-space:nowrap}.osnav .lng{order:1}.osnav::after{content:"";order:2;flex-basis:100%;height:0}.osnav a:not(.home){order:3}}
 @media (max-width:860px){
   .page{grid-template-columns:minmax(0,1fr)}
   nav.side{position:static;height:auto;padding:20px 16px 6px}
@@ -224,7 +224,8 @@ h2.hit{animation:hit 1.6s ease-out}
 </div>
 <header class="osnav" aria-label="Orbit Score">
   <a class="home" href="/orbitscore/">Orbit Score</a>
-  <a class="on" href="/orbitscore/tutorials/">Tutorials</a><a href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/download/">Download</a>
+  <a href="/orbitscore/overview/">Overview</a><a class="on" href="/orbitscore/tutorials/">Tutorials</a><a href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/download/">Download</a>
+  <span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
 </header>
 <div class="page">
 <nav class="side" aria-label="Tutorials">
@@ -298,14 +299,14 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="02-install" hidden>
   <p class="cap">02 <span class="d">·</span> Getting started</p>
   <h1>Install and first sound</h1>
-  <p class="lede">By the end of this post you will hear one track move around your head on headphones. You only need the devices and <code>OrbitScore.tox</code>; speakers come later in the series.</p>
+  <p class="lede">Make one track move around your head on headphones. Speakers come in post 09.</p>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg" alt="An object and its dotted motion around the listener in the object editor" width="636" height="820" loading="lazy"></div>
     <figcaption>FIG. 2.1 · Where we are going: a track you can move around the listener.</figcaption>
   </figure>
 
   <h2><span class="n">01</span>What you downloaded</h2>
-  <p>There are two parts. The <code>OrbitScore M4L</code> folder holds the Max for Live devices for Ableton Live. <code>OrbitScore.tox</code> is the component you drop into TouchDesigner.</p>
+  <p><code>OrbitScore M4L</code> holds the Max for Live devices. <code>OrbitScore.tox</code> is the TouchDesigner component.</p>
   <div class="note"><b>Give the project its own folder</b>Save your TouchDesigner project (<code>.toe</code>) in a folder of its own, and move the whole folder, not just the file. Orbit Score keeps its backups in that folder.</div>
 
   <h2><span class="n">02</span>Add the devices to Live</h2>
@@ -355,7 +356,7 @@ h2.hit{animation:hit 1.6s ease-out}
   <p>Press play in Live. Switch to <strong>OBJECT EDITOR</strong> at the top of the screen and drag the point around the listener. The sound follows: to the side, behind you, back to the front.</p>
 
   <h2><span class="n">08</span>Save the Live set</h2>
-  <p>What you change on screen is stored in the Live set, so save it with <kbd>Ctrl</kbd> + <kbd>S</kbd> (<kbd>Cmd</kbd> + <kbd>S</kbd> on macOS) to keep it.</p>
+  <p>What you change on screen is stored in the Live set. Save it with <kbd>Ctrl</kbd> + <kbd>S</kbd> (<kbd>Cmd</kbd> + <kbd>S</kbd> on macOS).</p>
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
@@ -371,7 +372,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="03-screen" hidden>
   <p class="cap">03 <span class="d">·</span> Getting started</p>
   <h1>A tour of the screen</h1>
-  <p class="lede">The Orbit Score screen has three parts: the view in the middle, the sidebar on the right and the timeline at the bottom. This post shows what each one is for and how to move around.</p>
+  <p class="lede">The Orbit Score screen has three parts: the view in the middle, the sidebar on the right and the timeline at the bottom.</p>
   <figure>
     <div class="shot"><img src="media/ui-3d.jpg" alt="The Orbit Score screen with the view, the sidebar and the timeline marked 1 to 3" width="2000" height="1125" loading="lazy"><i class="ring" style="left:0.3%;top:0.4%;width:70.6%;height:84.6%"></i><i class="ring" style="left:71.3%;top:0.4%;width:28.4%;height:99.2%"></i><i class="ring" style="left:0.3%;top:85.4%;width:70.6%;height:14.2%"></i><span class="badge" style="left:2.2%;top:12%">1</span><span class="badge" style="left:93%;top:3.4%">2</span><span class="badge" style="left:2.2%;top:92%">3</span></div>
     <figcaption>FIG. 3.1 · ① the view · ② the sidebar · ③ the timeline.</figcaption>
@@ -389,10 +390,10 @@ h2.hit{animation:hit 1.6s ease-out}
     <thead><tr><th>Do this</th><th>To</th></tr></thead>
     <tbody><tr><td>Drag</td><td>Orbit around the listener</td></tr><tr><td>Scroll</td><td>Zoom in and out</td></tr><tr><td>Right-drag, or ▲ ▼ at the left edge</td><td>Slide the picture up or down</td></tr><tr><td>VIEW tab → RESET VIEW</td><td>Go back to the starting view</td></tr></tbody>
   </table>
-  <p><strong>AUTO ORBIT</strong> on the VIEW tab turns the camera slowly by itself, which is handy for showing a piece.</p>
+  <p><strong>AUTO ORBIT</strong> on the VIEW tab turns the camera slowly by itself.</p>
 
   <h2><span class="n">03</span>The sidebar</h2>
-  <p>The tabs along the top of the sidebar hold the settings. Most posts in this series start on one of them.</p>
+  <p>The tabs along the top of the sidebar hold the settings.</p>
   <figure>
     <div class="shot narrow" style="max-width:382px"><img src="media/ui-live.jpg" alt="The LIVE tab, with the row of sidebar tabs marked" width="724" height="670" loading="lazy"><i class="ring" style="left:0.4%;top:0.4%;width:99.2%;height:9.4%"></i></div>
     <figcaption>FIG. 3.3 · The sidebar tabs, here on LIVE.</figcaption>
@@ -420,7 +421,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="04-position" hidden>
   <p class="cap">04 <span class="d">·</span> Objects</p>
   <h1>Position</h1>
-  <p class="lede">Every object has a place around the listener. This post places one: by dragging, by typing exact values, or from its device in Live.</p>
+  <p class="lede">Place an object by dragging it, by typing exact values, or from its device in Live.</p>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg" alt="Objects around the listener on the object editor canvas" width="636" height="820" loading="lazy"></div>
     <figcaption>FIG. 4.1 · The object editor canvas, seen from above.</figcaption>
@@ -463,7 +464,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="05-motion" hidden>
   <p class="cap">05 <span class="d">·</span> Objects</p>
   <h1>Motion patterns</h1>
-  <p class="lede">An object can stay still, follow a pattern, or follow a path you draw. This post covers the six patterns and the two controls that shape them: RATE and SIZE.</p>
+  <p class="lede">An object can stay still, follow a pattern, or follow a path you draw. Here: the six patterns, RATE and SIZE.</p>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg" alt="Dotted motion figures of several objects in the object editor" width="636" height="820" loading="lazy"></div>
     <figcaption>FIG. 5.1 · Each pattern leaves a dotted figure in the object's colour.</figcaption>
@@ -551,7 +552,7 @@ h2.hit{animation:hit 1.6s ease-out}
       <tr><td>CLEAR PATH</td><td>Empty the path and start again</td></tr>
     </tbody>
   </table>
-  <p>Every change to a point goes to Live at once, so you can edit while the song plays and hear the result.</p>
+  <p>Every change to a point goes to Live at once, so you can edit while the song plays.</p>
 
   <h2><span class="n">03</span>Length and ending</h2>
   <p><strong>PATH LENGTH</strong> is how many bars one pass along the path takes, from 1 to 64. The three buttons under it decide what happens at the end: <strong>LOOP</strong> starts again from the first point, <strong>PING-PONG</strong> turns round and comes back, <strong>ONCE</strong> stops at the last point. <strong>CLOSED LOOP</strong> joins the last point to the first; press it again for an open path.</p>
@@ -578,7 +579,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="07-shape" hidden>
   <p class="cap">07 <span class="d">·</span> Objects</p>
   <h1>Shape and rotation</h1>
-  <p class="lede">A sound does not have to be a point. An object can be a line, a box or a flat plane, and each of these can be turned, or set turning by itself.</p>
+  <p class="lede">An object can be a line, a box or a flat plane instead of a point, and each of these can be turned, or set turning by itself.</p>
   <figure>
     <div class="shot"><img src="media/ui-3d.jpg" alt="The 3D view with a box, a line, a plane and a point" width="2000" height="1125" loading="lazy"></div>
     <figcaption>FIG. 7.1 · A box (1 Pad), a line (2 Alienate), a plane (3 Drony) and a point (4-505 Core Kit).</figcaption>
@@ -671,7 +672,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="09-speakers" hidden>
   <p class="cap">09 <span class="d">·</span> Space</p>
   <h1>Speakers</h1>
-  <p class="lede">Everything so far works on headphones. The same Live set plays on speakers too: pick a layout, let Orbit Score make the outputs, and test each speaker.</p>
+  <p class="lede">Play the same Live set on speakers: pick a layout, let Orbit Score make the outputs, and test each speaker.</p>
   <figure>
     <div class="shot narrow" style="max-width:382px"><img src="media/ui-speakerout.jpg" alt="The SPEAKERS tab: SPEAKER LAYOUT, OUTPUTS with SET UP OUTPUTS, output map, TEST, status and DISTANCE" width="380" height="356" loading="lazy"></div>
     <figcaption>FIG. 9.1 · The SPEAKERS tab.</figcaption>
@@ -745,7 +746,7 @@ h2.hit{animation:hit 1.6s ease-out}
   <p>On the <strong>SPACE</strong> tab, choose a <strong>Preset</strong> under ROOM: OFF, STUDIO, ROOM, HALL or CATHEDRAL. Change any value and the preset turns into CUSTOM. <strong>SAVE PRESET</strong> keeps a custom room under a name of its own; it then appears in the list, and <strong>DELETE</strong> (click twice) removes the one selected.</p>
 
   <h2><span class="n">02</span>Reverb</h2>
-  <p><strong>Reverb</strong> has a switch, a time from 0.3 to 10 s, and an amount. Objects further away get more reverb and less direct sound, so distance is heard as well as seen.</p>
+  <p><strong>Reverb</strong> has a switch, a time from 0.3 to 10 s, and an amount. Objects further away get more reverb and less direct sound.</p>
 
   <h2><span class="n">03</span>Reflections</h2>
   <p><strong>Reflections</strong> are the first echoes from the walls, the floor and the ceiling, each coming from its own direction. Next to the switch and level, <strong>WALLS</strong> sets the width of the room (1.5 to 40 m, and the whole room grows with it); <strong>DEPTH</strong> sets front to back as a share of the width, and <strong>HEIGHT</strong> floor to ceiling.</p>
@@ -958,7 +959,7 @@ h2.hit{animation:hit 1.6s ease-out}
   </figure>
 
   <h2><span class="n">03</span>AUTO SCENE</h2>
-  <p>Turn on <strong>AUTO SCENE</strong> and each scene is applied when the playhead reaches its locator. The arrangement becomes the score of the movement: write the locators once and the space changes with the song.</p>
+  <p>Turn on <strong>AUTO SCENE</strong> and each scene is applied when the playhead reaches its locator.</p>
   <p>With <strong>Quantize</strong> on the SCENES tab, a recall waits for the next beat or bar; meanwhile the timeline says what is coming, such as <em>next Verse at 5.1</em>.</p>
   <div class="note"><b>Note</b>While the morph pad is on, AUTO SCENE pauses. Pressing AUTO SCENE switches the pad off (post 15).</div>
 
@@ -976,14 +977,14 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="15-morph" hidden>
   <p class="cap">15 <span class="d">·</span> Song structure</p>
   <h1>Morph pad</h1>
-  <p class="lede">Scenes jump from one arrangement to the next. The morph pad lets you sit anywhere between them: give its corners scenes and drag the dot to blend them by hand.</p>
+  <p class="lede">The morph pad blends scenes. Give its corners scenes and drag the dot.</p>
   <figure>
     <div class="shot narrow" style="max-width:400px"><img src="media/c-morph.png" alt="The morph pad on the SCENES tab, switched off: the note, four corner fields and the dot" width="751" height="530" loading="lazy"></div>
     <figcaption>FIG. 15.1 · The morph pad, still OFF. Intro and Verse are on the two bottom corners.</figcaption>
   </figure>
 
   <h2><span class="n">01</span>Where it is</h2>
-  <p>The pad is always at the bottom of the <strong>SCENES</strong> tab. While it is OFF it is dimmed and does not react; the note under <strong>MORPH PAD</strong> says what it does.</p>
+  <p>The pad is always at the bottom of the <strong>SCENES</strong> tab. While it is OFF it is dimmed and does not react.</p>
 
   <h2><span class="n">02</span>Turn it on and blend</h2>
   <p>Press <strong>OFF</strong> next to MORPH PAD so it reads ON. Click a corner to give it a scene (two corners are enough), then drag the dot. Each corner shows how much of it is in use. Nothing is overwritten: the scenes stay as they are.</p>
@@ -1019,7 +1020,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="16-orbit-link" hidden>
   <p class="cap">16 <span class="d">·</span> Visuals</p>
   <h1>Orbit Link</h1>
-  <p class="lede">Orbit Link connects Orbit Score to visuals. It sends every object's position, level, colour and shape out as OSC, and it can take positions back in, so a visual can move the sound.</p>
+  <p class="lede">Orbit Link sends every object's position, level, colour and shape out as OSC. It can also take positions in, so a visual can move the sound.</p>
   <figure>
     <div class="shot"><img src="media/link-receive.jpg" alt="OrbitLink_In POP output into an instancing Geometry COMP, rendered as four coloured spheres inside the speaker ring" width="1258" height="572" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
     <figcaption>FIG. 16.1 · Receiving: one coloured sphere per object.</figcaption>
@@ -1062,7 +1063,7 @@ h2.hit{animation:hit 1.6s ease-out}
       <tr><td>/orbit/set/n/pos</td><td>Received: moves object n; send at least every 0.5 s</td></tr>
     </tbody>
   </table>
-  <p>The full list is in the <a href="/orbitscore/wiki/">wiki</a>. The example project <em>test Audiovisual.toe</em> opens on a START HERE panel that wires all of this for you.</p>
+  <p>The full list is in the <a href="/orbitscore/wiki/">wiki</a>. The example project <em>test Audiovisual.toe</em> opens on a START HERE panel that makes these connections.</p>
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
@@ -1130,14 +1131,14 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="02-install" hidden>
   <p class="cap">02 <span class="d">·</span> 시작하기</p>
   <h1>설치와 첫 소리</h1>
-  <p class="lede">이번 편을 따라 하면 헤드폰에서 트랙 하나가 머리 주위를 도는 소리를 들을 수 있습니다. 디바이스와 <code>OrbitScore.tox</code>만 있으면 되고, 스피커 설정은 나중 편에서 다룹니다.</p>
+  <p class="lede">헤드폰에서 트랙 하나가 머리 주위를 돌게 만듭니다. 스피커는 09편에서 다룹니다.</p>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg" alt="오브젝트 에디터에서 청취자 주위를 도는 오브젝트와 점선 궤적" width="636" height="820" loading="lazy"></div>
     <figcaption>그림 2.1 · 목표: 청취자 주위로 자유롭게 옮길 수 있는 트랙.</figcaption>
   </figure>
 
   <h2><span class="n">01</span>받은 파일 확인</h2>
-  <p>두 가지가 들어 있습니다. <code>OrbitScore M4L</code> 폴더에는 Ableton Live에서 쓸 Max for Live 디바이스가 있고, <code>OrbitScore.tox</code>는 TouchDesigner에 끌어다 놓는 컴포넌트입니다.</p>
+  <p><code>OrbitScore M4L</code> 폴더에는 Max for Live 디바이스가, <code>OrbitScore.tox</code>에는 TouchDesigner 컴포넌트가 들어 있습니다.</p>
   <div class="note"><b>프로젝트는 전용 폴더에</b>TouchDesigner 프로젝트(<code>.toe</code>)는 전용 폴더에 저장하고, 옮길 때도 파일만 빼 가지 말고 폴더째 옮기세요. Orbit Score가 이 폴더에 백업을 남깁니다.</div>
 
   <h2><span class="n">02</span>Live에 디바이스 폴더 추가</h2>
@@ -1187,7 +1188,7 @@ h2.hit{animation:hit 1.6s ease-out}
   <p>Live에서 재생을 누릅니다. 화면 위쪽에서 <strong>OBJECT EDITOR</strong>로 넘어가 점을 청취자 주위로 끌어 보세요. 점을 옆으로, 뒤로 옮기면 소리도 그쪽으로 따라갑니다.</p>
 
   <h2><span class="n">08</span>Live 세트 저장</h2>
-  <p>화면에서 바꾼 설정은 Live 세트에 저장됩니다. <kbd>Ctrl</kbd> + <kbd>S</kbd>(macOS는 <kbd>Cmd</kbd> + <kbd>S</kbd>)로 저장해 두세요. 저장하지 않으면 남지 않습니다.</p>
+  <p>화면에서 바꾼 설정은 Live 세트에 저장됩니다. <kbd>Ctrl</kbd> + <kbd>S</kbd>(macOS는 <kbd>Cmd</kbd> + <kbd>S</kbd>)로 저장해 두세요.</p>
 
   <h2><span class="n">—</span>정리</h2>
   <ol class="recap">
@@ -1203,7 +1204,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="03-screen" hidden>
   <p class="cap">03 <span class="d">·</span> 시작하기</p>
   <h1>화면 한 바퀴</h1>
-  <p class="lede">Orbit Score 화면은 가운데 뷰, 오른쪽 사이드바, 아래 타임라인 세 부분으로 나뉩니다. 각 부분이 무슨 일을 하는지, 화면은 어떻게 돌려 보는지 살펴봅니다.</p>
+  <p class="lede">Orbit Score 화면은 가운데 뷰, 오른쪽 사이드바, 아래 타임라인 세 부분으로 나뉩니다.</p>
   <figure>
     <div class="shot"><img src="media/ui-3d.jpg" alt="뷰, 사이드바, 타임라인에 1~3 번호를 붙인 Orbit Score 화면" width="2000" height="1125" loading="lazy"><i class="ring" style="left:0.3%;top:0.4%;width:70.6%;height:84.6%"></i><i class="ring" style="left:71.3%;top:0.4%;width:28.4%;height:99.2%"></i><i class="ring" style="left:0.3%;top:85.4%;width:70.6%;height:14.2%"></i><span class="badge" style="left:2.2%;top:12%">1</span><span class="badge" style="left:93%;top:3.4%">2</span><span class="badge" style="left:2.2%;top:92%">3</span></div>
     <figcaption>그림 3.1 · ① 뷰 · ② 사이드바 · ③ 타임라인.</figcaption>
@@ -1221,10 +1222,10 @@ h2.hit{animation:hit 1.6s ease-out}
     <thead><tr><th>조작</th><th>동작</th></tr></thead>
     <tbody><tr><td>드래그</td><td>청취자를 중심으로 돌려 보기</td></tr><tr><td>스크롤</td><td>확대·축소</td></tr><tr><td>오른쪽 버튼 드래그, 또는 왼쪽 가장자리의 ▲ ▼</td><td>화면을 위아래로 옮기기</td></tr><tr><td>VIEW 탭 → RESET VIEW</td><td>처음 보던 시점으로 돌아가기</td></tr></tbody>
   </table>
-  <p>VIEW 탭의 <strong>AUTO ORBIT</strong>을 켜면 카메라가 천천히 저절로 돌아갑니다. 작업을 보여 줄 때 쓰기 좋습니다.</p>
+  <p>VIEW 탭의 <strong>AUTO ORBIT</strong>을 켜면 카메라가 천천히 저절로 돌아갑니다.</p>
 
   <h2><span class="n">03</span>사이드바</h2>
-  <p>사이드바 위쪽의 탭들에 설정이 모여 있습니다. 시리즈의 다른 편들도 대부분 이 탭 중 하나에서 시작합니다.</p>
+  <p>사이드바 위쪽의 탭들에 설정이 모여 있습니다.</p>
   <figure>
     <div class="shot narrow" style="max-width:382px"><img src="media/ui-live.jpg" alt="사이드바 탭 줄을 표시한 LIVE 탭" width="724" height="670" loading="lazy"><i class="ring" style="left:0.4%;top:0.4%;width:99.2%;height:9.4%"></i></div>
     <figcaption>그림 3.3 · 사이드바 탭. 지금은 LIVE 탭.</figcaption>
@@ -1252,7 +1253,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="04-position" hidden>
   <p class="cap">04 <span class="d">·</span> 오브젝트</p>
   <h1>위치</h1>
-  <p class="lede">오브젝트마다 청취자 주위에 자리가 있습니다. 이번 편에서는 오브젝트를 끌어서, 숫자로, 또는 Live의 디바이스에서 원하는 자리에 놓아 봅니다.</p>
+  <p class="lede">오브젝트의 자리는 끌어서, 숫자로, 또는 Live의 디바이스에서 정합니다.</p>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg" alt="오브젝트 에디터 캔버스에 보이는 청취자 주위의 오브젝트" width="636" height="820" loading="lazy"></div>
     <figcaption>그림 4.1 · 위에서 내려다본 오브젝트 에디터 캔버스.</figcaption>
@@ -1294,7 +1295,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="05-motion" hidden>
   <p class="cap">05 <span class="d">·</span> 오브젝트</p>
   <h1>움직임 패턴</h1>
-  <p class="lede">오브젝트는 제자리에 있을 수도 있고, 정해진 패턴이나 직접 그린 경로를 따라 움직일 수도 있습니다. 이번 편에서는 패턴 여섯 가지와, 움직임의 속도와 범위를 정하는 RATE, SIZE를 다룹니다.</p>
+  <p class="lede">오브젝트는 제자리에 있을 수도 있고, 정해진 패턴이나 직접 그린 경로를 따라 움직일 수도 있습니다. 여기서는 패턴 여섯 가지와 RATE, SIZE를 다룹니다.</p>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg" alt="오브젝트 에디터에 그려진 여러 오브젝트의 점선 궤적" width="636" height="820" loading="lazy"></div>
     <figcaption>그림 5.1 · 패턴을 주면 오브젝트 색깔의 점선으로 궤적이 그려집니다.</figcaption>
@@ -1382,7 +1383,7 @@ h2.hit{animation:hit 1.6s ease-out}
       <tr><td>CLEAR PATH</td><td>경로를 비우고 처음부터</td></tr>
     </tbody>
   </table>
-  <p>점을 바꾸면 바로 Live에 들어갑니다. 곡을 틀어 놓고 고치면서 바로 들어 볼 수 있습니다.</p>
+  <p>점을 바꾸면 바로 Live에 들어가서, 곡을 틀어 놓고 고칠 수 있습니다.</p>
 
   <h2><span class="n">03</span>길이와 끝 처리</h2>
   <p><strong>PATH LENGTH</strong>는 경로를 한 번 지나가는 데 걸리는 마디 수로, 1~64마디입니다. 그 아래 버튼 세 개가 끝에 닿았을 때를 정합니다. <strong>LOOP</strong>는 첫 점부터 다시, <strong>PING-PONG</strong>은 되돌아오고, <strong>ONCE</strong>는 마지막 점에서 멈춥니다. <strong>CLOSED LOOP</strong>를 켜면 마지막 점이 첫 점과 이어지고, 다시 누르면 열린 경로가 됩니다.</p>
@@ -1409,7 +1410,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="07-shape" hidden>
   <p class="cap">07 <span class="d">·</span> 오브젝트</p>
   <h1>모양과 회전</h1>
-  <p class="lede">소리가 꼭 점일 필요는 없습니다. 오브젝트를 선, 상자, 평평한 면으로 만들 수 있고, 돌려 놓거나 스스로 돌게 할 수도 있습니다.</p>
+  <p class="lede">오브젝트를 점 대신 선, 상자, 면으로 만들 수 있고, 돌려 놓거나 스스로 돌게 할 수도 있습니다.</p>
   <figure>
     <div class="shot"><img src="media/ui-3d.jpg" alt="상자, 선, 면, 점이 보이는 3D 뷰" width="2000" height="1125" loading="lazy"></div>
     <figcaption>그림 7.1 · 상자(1 Pad), 선(2 Alienate), 면(3 Drony), 점(4-505 Core Kit).</figcaption>
@@ -1502,7 +1503,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="09-speakers" hidden>
   <p class="cap">09 <span class="d">·</span> 공간</p>
   <h1>스피커</h1>
-  <p class="lede">지금까지는 모두 헤드폰으로 들었습니다. 같은 Live 세트를 스피커로도 틀 수 있습니다. 배치를 고르고, 출력을 만들고, 스피커를 하나씩 확인합니다.</p>
+  <p class="lede">같은 Live 세트를 스피커로 틉니다. 배치를 고르고, 출력을 만들고, 스피커를 하나씩 확인합니다.</p>
   <figure>
     <div class="shot narrow" style="max-width:382px"><img src="media/ui-speakerout.jpg" alt="SPEAKERS 탭: SPEAKER LAYOUT, SET UP OUTPUTS가 있는 OUTPUTS, 출력 맵, TEST, 상태 줄, DISTANCE" width="380" height="356" loading="lazy"></div>
     <figcaption>그림 9.1 · SPEAKERS 탭.</figcaption>
@@ -1576,7 +1577,7 @@ h2.hit{animation:hit 1.6s ease-out}
   <p><strong>SPACE</strong> 탭 ROOM의 <strong>Preset</strong>에서 OFF, STUDIO, ROOM, HALL, CATHEDRAL 중 하나를 고릅니다. 값을 하나라도 바꾸면 CUSTOM이 됩니다. <strong>SAVE PRESET</strong>으로 이름을 붙여 저장하면 목록에 추가되고, <strong>DELETE</strong>를 두 번 누르면 고른 방이 지워집니다.</p>
 
   <h2><span class="n">02</span>리버브</h2>
-  <p><strong>Reverb</strong>에는 켜고 끄는 버튼, 0.3~10초의 길이, 양이 있습니다. 멀리 있는 오브젝트일수록 리버브는 많아지고 직접음은 줄어서, 거리가 눈뿐 아니라 귀로도 느껴집니다.</p>
+  <p><strong>Reverb</strong>에는 켜고 끄는 버튼, 0.3~10초의 길이, 양이 있습니다. 멀리 있는 오브젝트일수록 리버브는 많아지고 직접음은 줄어듭니다.</p>
 
   <h2><span class="n">03</span>반사음</h2>
   <p><strong>Reflections</strong>는 벽, 바닥, 천장에서 처음 돌아오는 소리로, 각각 제 방향에서 들립니다. 버튼과 레벨 옆의 <strong>WALLS</strong>는 방의 폭(1.5~40 m)으로, 이 값을 키우면 방 전체가 커집니다. <strong>DEPTH</strong>는 폭에 대한 앞뒤 길이의 비율, <strong>HEIGHT</strong>는 바닥에서 천장까지입니다.</p>
@@ -1789,7 +1790,7 @@ h2.hit{animation:hit 1.6s ease-out}
   </figure>
 
   <h2><span class="n">03</span>AUTO SCENE</h2>
-  <p><strong>AUTO SCENE</strong>을 켜면 재생 헤드가 로케이터에 닿을 때마다 그 씬이 적용됩니다. 어레인지먼트가 곧 움직임의 악보가 되는 셈입니다. 로케이터를 한 번 놓아 두면 곡에 맞춰 공간이 바뀝니다.</p>
+  <p><strong>AUTO SCENE</strong>을 켜면 재생 헤드가 로케이터에 닿을 때마다 그 씬이 적용됩니다.</p>
   <p>SCENES 탭의 <strong>Quantize</strong>를 켜 두면 씬이 다음 박이나 마디까지 기다렸다가 바뀌고, 그동안 타임라인에 <em>next Verse at 5.1</em>처럼 다음 씬이 표시됩니다.</p>
   <div class="note"><b>참고</b>모프 패드가 켜져 있으면 AUTO SCENE은 잠시 멈춥니다. AUTO SCENE을 누르면 모프 패드가 꺼집니다(15편).</div>
 
@@ -1807,14 +1808,14 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="15-morph" hidden>
   <p class="cap">15 <span class="d">·</span> 곡 구성</p>
   <h1>모프 패드</h1>
-  <p class="lede">씬은 한 배치에서 다음 배치로 넘어갑니다. 모프 패드를 쓰면 그 사이 어디든 머물 수 있습니다. 패드 모서리에 씬을 넣고 점을 끌어서 손으로 섞습니다.</p>
+  <p class="lede">모프 패드는 씬 여러 개를 섞습니다. 패드 모서리에 씬을 넣고 점을 끌면 됩니다.</p>
   <figure>
     <div class="shot narrow" style="max-width:400px"><img src="media/c-morph.png" alt="SCENES 탭의 꺼진 모프 패드: 안내 문구, 모서리 칸 네 개, 점" width="751" height="530" loading="lazy"></div>
     <figcaption>그림 15.1 · 아직 OFF인 모프 패드. 아래 두 모서리에 Intro와 Verse가 들어 있습니다.</figcaption>
   </figure>
 
   <h2><span class="n">01</span>어디에 있나</h2>
-  <p>패드는 <strong>SCENES</strong> 탭 아래쪽에 늘 있습니다. OFF일 때는 흐리게 보이고 반응하지 않으며, <strong>MORPH PAD</strong> 아래 문구가 무엇을 하는지 설명해 줍니다.</p>
+  <p>패드는 <strong>SCENES</strong> 탭 아래쪽에 늘 있습니다. OFF일 때는 흐리게 보이고 반응하지 않습니다.</p>
 
   <h2><span class="n">02</span>켜고 섞기</h2>
   <p>MORPH PAD 옆의 <strong>OFF</strong>를 눌러 ON으로 바꿉니다. 모서리를 눌러 씬을 하나씩 넣고(두 모서리면 충분합니다), 점을 끌어 봅니다. 모서리마다 그 씬이 얼마나 섞였는지 표시됩니다. 씬 자체는 바뀌지 않습니다.</p>
@@ -1850,7 +1851,7 @@ h2.hit{animation:hit 1.6s ease-out}
 <article class="col" data-route="16-orbit-link" hidden>
   <p class="cap">16 <span class="d">·</span> 비주얼</p>
   <h1>Orbit Link</h1>
-  <p class="lede">Orbit Link는 Orbit Score와 비주얼을 이어 줍니다. 오브젝트마다 위치, 레벨, 색, 모양을 OSC로 내보내고, 반대로 위치를 받아들일 수도 있어서 비주얼이 소리를 움직이게 할 수 있습니다.</p>
+  <p class="lede">Orbit Link는 오브젝트마다 위치, 레벨, 색, 모양을 OSC로 내보냅니다. 위치를 받을 수도 있어서, 비주얼이 소리를 움직일 수 있습니다.</p>
   <figure>
     <div class="shot"><img src="media/link-receive.jpg" alt="OrbitLink_In의 POP 출력을 인스턴싱하는 Geometry COMP. 스피커 링 안에 색깔 구 네 개가 렌더링됨" width="1258" height="572" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
     <figcaption>그림 16.1 · 받기: 오브젝트마다 색깔 구 하나.</figcaption>
@@ -1893,7 +1894,7 @@ h2.hit{animation:hit 1.6s ease-out}
       <tr><td>/orbit/set/n/pos</td><td>받는 쪽: 오브젝트 n을 움직임. 0.5초 안에 한 번 이상 보내기</td></tr>
     </tbody>
   </table>
-  <p>전체 목록은 <a href="/orbitscore/wiki/">위키</a>에 있습니다. 예제 프로젝트 <em>test Audiovisual.toe</em>를 열면 START HERE 패널이 나오고, 여기서 고르기만 하면 연결을 알아서 해 줍니다.</p>
+  <p>전체 목록은 <a href="/orbitscore/wiki/">위키</a>에 있습니다. 예제 프로젝트 <em>test Audiovisual.toe</em>를 열면 START HERE 패널에서 고르면 연결됩니다.</p>
 
   <h2><span class="n">—</span>정리</h2>
   <ol class="recap">
@@ -2082,5 +2083,9 @@ h2.hit{animation:hit 1.6s ease-out}
   setLang(q === 'ko' || q === 'en' ? q : (saved || 'en'), false);
 }
 </script>
+<script>(function(){var s=document.getElementById('langSel'),b=[].slice.call(document.querySelectorAll('.osnav .lng button'));if(!s)return;
+function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.l===s.value?'true':'false');});}
+b.forEach(function(x){x.addEventListener('click',function(){if(s.value===x.dataset.l)return;s.value=x.dataset.l;s.dispatchEvent(new Event('change'));sync();});});
+s.addEventListener('change',sync);sync();setTimeout(sync,0);})();</script>
 </body>
 </html>

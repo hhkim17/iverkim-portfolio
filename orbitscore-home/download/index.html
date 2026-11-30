@@ -82,15 +82,15 @@ main[lang="ko"]{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic"
 main[hidden]{display:none}
 
 /* one bar on every Orbit Score page: home · tutorials · wiki · download */
-.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 var(--f-title);letter-spacing:.1em;text-transform:uppercase}
+.osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .osnav a{text-decoration:none;color:var(--mid)}
 .osnav a:hover,.osnav a.on{color:var(--ink)}
-.osnav a.on{box-shadow:inset 0 -2px 0 var(--drop);padding-bottom:4px}
+.osnav a.on{text-decoration:underline;text-decoration-color:var(--drop);text-decoration-thickness:2px;text-underline-offset:6px}
 .osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
 .osnav .lng{display:flex;gap:2px;margin-left:8px}
 .osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
 .osnav .lng button[aria-pressed="true"]{color:var(--ink);background:var(--btn)}
-@media (max-width:560px){.osnav{gap:14px;padding:12px 14px 2px;font-size:10px}.osnav .home{letter-spacing:.08em}}
+@media (max-width:560px){.osnav{flex-wrap:wrap;gap:12px 18px;padding:12px 14px 4px;font-size:10px}.osnav .home{letter-spacing:.08em;white-space:nowrap}.osnav .lng{order:1}.osnav::after{content:"";order:2;flex-basis:100%;height:0}.osnav a:not(.home){order:3}}
 
 .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:8px 20px 40px}
 .sheet{background:color-mix(in srgb,var(--bg) 28%,transparent);border-radius:14px;padding:40px 56px}
@@ -100,7 +100,7 @@ main[hidden]{display:none}
 /* hero: the wiki's picture, the logo low under the objects */
 .ov-logo{display:flex;justify-content:center}
 .ov-logo h1{margin:0;line-height:0}
-.ov-hero{position:relative;margin:8px auto 0;max-width:560px}
+.ov-hero{position:relative;margin:8px auto 0;max-width:560px;width:100%}
 .ov-hero .ov-logo{position:absolute;left:0;right:0;top:82.5%;transform:translateY(-50%);z-index:2;pointer-events:none}
 .ov-hero .ov-logo h1{width:36%}
 .ov-hero .ov-logo img{width:100%}
@@ -123,7 +123,7 @@ main[hidden]{display:none}
 
 .cap{font:400 10.5px/1.4 var(--f-title);letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:0 0 10px}
 section{padding:72px 0;text-align:center}
-.hero{padding-top:24px}
+.hero{padding:10px 0 56px;min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:center}
 .say{font:300 clamp(28px,4.6vw,46px)/1.2 var(--f-title);margin:26px 0 0;letter-spacing:-.01em}
 main[lang="ko"] .say,main[lang="ko"] .shot h2{font-family:inherit;font-weight:300;letter-spacing:-.02em}
 .sub{font-size:15px;color:var(--mid);margin:14px 0 0}
@@ -169,7 +169,7 @@ td:first-child{width:30%;font-weight:400}
 </div>
 <header class="osnav" aria-label="Orbit Score">
   <a class="home" href="../">Orbit Score</a>
-  <a href="../tutorials/">Tutorials</a><a href="../wiki/">Wiki</a><a class="on" href="./">Download</a>
+  <a href="../overview/">Overview</a><a href="../tutorials/">Tutorials</a><a href="../wiki/">Wiki</a><a class="on" href="./">Download</a>
   <span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
 </header>
 <div class="wrap">
