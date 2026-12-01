@@ -18,47 +18,80 @@
 /* The tool's own look: White = pale blue-grey sheet, rounded cards, black ink; Black = night, darker-grey cards, white ink.
    One warm drop of orange (the tool's playhead colour) marks where you are; the rest stays black and white. */
 :root{
-  --sheet:#dfe5ea; --bg:#f0f3f5; --card:#e5ebef; --ink:#0f0f0f; --mid:#66717c; --faint:#b5c0c9; --hair:#d2dae0; --fill:#e0e7ec;
-  --btn:#c7d2db; --on:#86929c; --drop:#2f6bff; --tint:#9cc4e4;
+  --sheet:#e1e4e7; --bg:#f1f2f4; --card:#e7e9ec; --ink:#0f0f0f; --mid:#6a7078; --faint:#b9bec4; --hair:#d5d9dd; --fill:#e2e5e8;
+  --btn:#cbd1d7; --on:#8a9098; --drop:#2f6bff; --tint:#a9bccb;
   --l:#7da2f2; --r:#f08a7a;
   --f-mono:"PT Mono",ui-monospace,Menlo,Consolas,"Noto Sans KR",monospace;
   --f-title:"Roboto",system-ui,sans-serif;
   --f-body:"Roboto","Noto Sans KR",system-ui,sans-serif;
-  --grad:linear-gradient(180deg,#d4e5f2 0%,#dfe5ea 40%,#e5e8eb 72%,#d6e8f5 100%);
+  --grad:linear-gradient(180deg,#dbe3e9 0%,#e1e4e7 40%,#e6e7e9 72%,#dde5eb 100%);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --sheet:#07090b; --bg:#0f1215; --card:#161a1e; --ink:#ededed; --mid:#8a949e; --faint:#37404a; --hair:#232a31; --fill:#1b2026;
-  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#060a10 0%,#07090b 50%,#091017 82%,#0c1b28 100%); color-scheme:dark;}}
-:root[data-theme="dark"]{--sheet:#07090b; --bg:#0f1215; --card:#161a1e; --ink:#ededed; --mid:#8a949e; --faint:#37404a; --hair:#232a31; --fill:#1b2026;
-  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#060a10 0%,#07090b 50%,#091017 82%,#0c1b28 100%); color-scheme:dark;}
+  --sheet:#08090a; --bg:#101113; --card:#17191b; --ink:#ededed; --mid:#8d9298; --faint:#3a3e43; --hair:#25282c; --fill:#1c1e21;
+  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#080a0c 0%,#08090a 50%,#0b0e11 82%,#111820 100%); color-scheme:dark;}}
+:root[data-theme="dark"]{--sheet:#08090a; --bg:#101113; --card:#17191b; --ink:#ededed; --mid:#8d9298; --faint:#3a3e43; --hair:#25282c; --fill:#1c1e21;
+  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#080a0c 0%,#08090a 50%,#0b0e11 82%,#111820 100%); color-scheme:dark;}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 12px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--drop);color:#fff}
 /* behind everything: four sound objects drifting slowly, as in the tool's 3D view; each has its own centre across the width so they never all gather on one side */
-.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:1400px}
-/* four tetrahedra (four triangles each): each drifts (.ob) and turns slowly (.tet) */
+.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:1600px}
+/* polyhedra made of equilateral triangles (tetrahedron, octahedron, square pyramid, triangular bipyramid):
+   each drifts (.ob) and turns slowly (.pol) */
 .ob{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d;
   opacity:.6;animation:drift 52s ease-in-out infinite alternate}
-.tet{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 70.4%;animation:spin var(--t,70s) linear infinite}
-.tet i{position:absolute;left:0;top:calc(var(--s) * .042);width:var(--s);height:calc(var(--s) * .866);transform-origin:50% 100%;
+.pol{position:absolute;inset:0;transform-style:preserve-3d;animation:spin var(--t,70s) linear infinite}
+.pol i{position:absolute;left:0;width:var(--s);height:calc(var(--s) * .866);transform-origin:50% 100%;
   background:var(--face) no-repeat center / 100% 100%;backface-visibility:visible}
+.pol i.sq{height:var(--s);top:0;transform-origin:50% 50%;background:var(--sqface) no-repeat center / 100% 100%}
+/* tetrahedron: base edges at y = +0.408 s */
+.tet{transform-origin:50% 70.4%}
+.tet i{top:calc(var(--s) * .042)}
 .tet i:nth-child(1){transform:translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
 .tet i:nth-child(2){transform:rotateY(120deg) translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
 .tet i:nth-child(3){transform:rotateY(240deg) translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
 .tet i:nth-child(4){transform:translateZ(calc(var(--s) * .2887)) rotateX(90deg)}
-.ob:nth-child(1){--x:20%;--y:28%;--s:17vmax}
-.ob:nth-child(2){--x:80%;--y:22%;--s:12vmax;animation-duration:64s;animation-delay:-20s}
-.ob:nth-child(3){--x:66%;--y:76%;--s:15vmax;animation-duration:58s;animation-delay:-35s}
-.ob:nth-child(4){--x:28%;--y:86%;--s:10vmax;animation-duration:71s;animation-delay:-10s}
-.ob:nth-child(2) .tet,.ob:nth-child(4) .tet{animation-direction:reverse}
+/* octahedron: equator at the middle */
+.oct i{top:calc(var(--s) * -.366)}
+.oct i:nth-child(1){transform:translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.oct i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.oct i:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.oct i:nth-child(4){transform:rotateY(270deg) translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.oct i:nth-child(5){transform:translateZ(calc(var(--s) * .5)) rotateX(144.74deg)}
+.oct i:nth-child(6){transform:rotateY(90deg) translateZ(calc(var(--s) * .5)) rotateX(144.74deg)}
+.oct i:nth-child(7){transform:rotateY(180deg) translateZ(calc(var(--s) * .5)) rotateX(144.74deg)}
+.oct i:nth-child(8){transform:rotateY(270deg) translateZ(calc(var(--s) * .5)) rotateX(144.74deg)}
+/* square pyramid: square base at y = +0.354 s */
+.pyr{transform-origin:50% 67.7%}
+.pyr i{top:calc(var(--s) * -.0125)}
+.pyr i:nth-child(1){transform:translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.pyr i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.pyr i:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.pyr i:nth-child(4){transform:rotateY(270deg) translateZ(calc(var(--s) * .5)) rotateX(35.26deg)}
+.pyr i.sq{transform:translateY(calc(var(--s) * .3535)) rotateX(90deg)}
+/* triangular bipyramid: two tetrahedra sharing the middle triangle */
+.bip i{top:calc(var(--s) * -.366)}
+.bip i:nth-child(1){transform:translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
+.bip i:nth-child(2){transform:rotateY(120deg) translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
+.bip i:nth-child(3){transform:rotateY(240deg) translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
+.bip i:nth-child(4){transform:translateZ(calc(var(--s) * .2887)) rotateX(160.53deg)}
+.bip i:nth-child(5){transform:rotateY(120deg) translateZ(calc(var(--s) * .2887)) rotateX(160.53deg)}
+.bip i:nth-child(6){transform:rotateY(240deg) translateZ(calc(var(--s) * .2887)) rotateX(160.53deg)}
+.ob:nth-child(1){--x:16%;--y:26%;--s:20vmax}
+.ob:nth-child(2){--x:84%;--y:24%;--s:17vmax;animation-duration:64s;animation-delay:-20s}
+.ob:nth-child(3){--x:70%;--y:78%;--s:19vmax;animation-duration:58s;animation-delay:-35s}
+.ob:nth-child(4){--x:24%;--y:84%;--s:15vmax;animation-duration:71s;animation-delay:-10s}
+.ob:nth-child(5){--x:50%;--y:50%;--s:12vmax;animation-duration:80s;animation-delay:-44s}
+.ob:nth-child(2) .pol,.ob:nth-child(4) .pol{animation-direction:reverse}
+@media (orientation:portrait){.ob:nth-child(1){--s:30vmin}.ob:nth-child(2){--s:26vmin}.ob:nth-child(3){--s:30vmin}.ob:nth-child(4){--s:24vmin}.ob:nth-child(5){--s:20vmin}}
 @keyframes drift{from{transform:translate(-8vw,-6vh) scale(.9)}to{transform:translate(8vw,6vh) scale(1.05)}}
 @keyframes spin{from{transform:rotateX(-18deg) rotateY(0) rotateZ(10deg)}to{transform:rotateX(342deg) rotateY(360deg) rotateZ(10deg)}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob{opacity:.32}}
 :root[data-theme="dark"] .ob{opacity:.32}
-@media (prefers-reduced-motion: reduce){.ob,.tet{animation:none}.tet{transform:rotateX(-18deg) rotateY(34deg) rotateZ(10deg)}}
+@media (prefers-reduced-motion: reduce){.ob,.pol{animation:none}.pol{transform:rotateX(-18deg) rotateY(34deg) rotateZ(10deg)}}
 .page{position:relative;z-index:1}
 
 /* a little film grain over the whole page, like the tool's own screen */
@@ -329,10 +362,11 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
 </head>
 <body>
 <div class="orbs" aria-hidden="true">
-  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(127,182,224,0.16)%27%20stroke=%27rgba(127,182,224,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:84s"><i></i><i></i><i></i><i></i></span></span>
-  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(151,164,176,0.16)%27%20stroke=%27rgba(151,164,176,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:66s"><i></i><i></i><i></i><i></i></span></span>
-  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(167,205,234,0.16)%27%20stroke=%27rgba(167,205,234,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:76s"><i></i><i></i><i></i><i></i></span></span>
-  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(135,150,163,0.16)%27%20stroke=%27rgba(135,150,163,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:58s"><i></i><i></i><i></i><i></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(150,170,186,0.15)%27%20stroke=%27rgba(150,170,186,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="pol tet" style="--t:84s"><i></i><i></i><i></i><i></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(160,165,171,0.15)%27%20stroke=%27rgba(160,165,171,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="pol oct" style="--t:66s"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(175,189,200,0.15)%27%20stroke=%27rgba(175,189,200,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;);--sqface:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%20preserveAspectRatio=%27none%27%3E%3Crect%20x=%270.6%27%20y=%270.6%27%20width=%2798.8%27%20height=%2798.8%27%20fill=%27rgba(175,189,200,0.15)%27%20stroke=%27rgba(175,189,200,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="pol pyr" style="--t:76s"><i></i><i></i><i></i><i></i><i class="sq"></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(146,153,160,0.15)%27%20stroke=%27rgba(146,153,160,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="pol bip" style="--t:58s"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(164,180,193,0.15)%27%20stroke=%27rgba(164,180,193,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="pol oct" style="--t:92s"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
 </div>
 <header class="osnav" aria-label="Orbit Score">
   <a class="home" href="/orbitscore/">Orbit Score</a>
