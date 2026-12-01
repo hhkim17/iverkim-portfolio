@@ -23,7 +23,6 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 ## Pending (screenshots only)
 
-- **Wiki pictures in WHITE**: ui-3d (7.1), ui-editor (2.1), ui-scenes (5.1), ui-live (7.2) are BLACK; retake them in WHITE.
 - **Spatial Object device** (FIG. 8.1, `media/dev-object.jpg`): new layout, the POSITION / CENTER OF THE MOTION label, the "now" readout, "Orbit Score · © 2026 Iver Kim".
 
 ## Done
@@ -56,3 +55,4 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 - 2026-12-01 · Wiki and tutorial 16: "Several computers" (Live / Orbit Score / visuals) with Spatial Master host, OSC page Live computer (host), OSC OUT and OrbitLink_Out; Spatial Master host line in 08; developer section no longer says 127.0.0.1 only. **Bug (confirmed 13:22):** see the next item. An empty or missing host should fall back to 127.0.0.1.
 - 2026-12-01 13:22 · **BUG, Spatial Master host field (blocks all Live → Orbit Score data):** `textedit` outlet 0 sends `text <typed>`; `route bang` passes the whole `text 127.0.0.1` on to `pattr tdhost`, so the host becomes "text 127.0.0.1" (typing 127.0.0.1 + Enter shows `text 127.0.0.1` in the field; an empty Enter leaves `text`). In a set saved before the field existed, `pattr` restores an empty host, so nothing is sent from the start. Fix: `route bang text` (bang → 127.0.0.1, text → its value), and treat an empty or missing value as 127.0.0.1 at load. After the fix, retype 127.0.0.1 in test NOV 2026_windows (it now holds "text"). Spatial Objects / Renderer get the host through `s spat_host`, so they are affected too.
+- 2026-12-01 13:40 · Retaken in both themes (name.jpg BLACK, name-light.jpg WHITE): ui-3d, ui-editor, ui-scenes, ui-live, in the wiki and the tutorial media. Pages switch with the system light/dark mode at once.
