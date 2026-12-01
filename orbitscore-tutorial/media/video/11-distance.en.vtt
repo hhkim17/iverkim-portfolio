@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll look at how distance changes a sound.
+
+2
+00:00:06.150 --> 00:00:12.750
+Far sounds are duller, and near ones fuller. Each object sets this under SOUND.
+
+3
+00:00:13.150 --> 00:00:19.750
+AIR AMOUNT takes away high frequencies as the object moves away, like air does.
+
+4
+00:00:20.150 --> 00:00:26.750
+FAR THIN takes away the low end when the object is far.
+
+5
+00:00:27.150 --> 00:00:33.750
+NEAR BASS: on headphones, the near ear gets louder and fuller as the object comes close.
+
+6
+00:00:34.150 --> 00:00:42.750
+DOPPLER bends the pitch as the distance changes. DOPPLER x makes it stronger.
+
+7
+00:00:43.150 --> 00:00:49.750
+It only reacts to a change of distance. An object circling at the same distance has none.
+
+8
+00:00:50.150 --> 00:00:57.750
+SPEED FX makes the object louder and brighter as it moves faster.
+
+9
+00:00:58.150 --> 00:01:05.750
+SPREAD makes it a wider source on speakers, instead of a point.
+
+10
+00:01:06.150 --> 00:01:13.750
+On headphones, Orbit Score uses a measured head. The ears are tinted: left blue, right red.
+
+11
+00:01:14.150 --> 00:01:19.750
+Next time, we'll put objects in groups. Thank you.

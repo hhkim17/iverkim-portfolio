@@ -580,7 +580,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <div class="tw"><table>
     <tr><th>Section</th><th>Controls</th></tr>
     <tr><td>SHAPE</td><td>TYPE: POINT, LINE (a source along a line), BOX (a source filling a box) or PLANE (a flat sheet). Only a point is drawn with a sphere; a line, box or plane is drawn as its own shape, and its trail is a soft copy of that shape · FACING: CENTER (turns with the object to face the listener) / FIXED. A line has LENGTH; a box has its size along X · Y · Z (right, up, back — TouchDesigner's axes) and is drawn as a translucent, glowing box in the 3D view · RX · RY · RZ, the rotation about the right, up and front–back axis · under each, automatic rotation (RANDOM, SPIN, LFO) with RANGE and RATE</td></tr>
-    <tr><td>SOUND</td><td>SPREAD · ROOM · AIR · DOPPLER · SPEED FX (<a href="#render">04</a>, <a href="#devices">08</a>)</td></tr>
+    <tr><td>SOUND</td><td>SPREAD · ROOM · AIR · DOPPLER · AIR AMOUNT · FAR THIN · NEAR BASS · DOPPLER x · SPEED FX (<a href="#render">04</a>, <a href="#devices">08</a>)</td></tr>
   </table></div>
 
   <h3>Undo and backup</h3>
@@ -643,13 +643,13 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   </table></div>
   <p>Each object's <strong>ROOM</strong> (0–200 %) sets its share of the room. On headphones the room is output through the ORBIT RENDER track.</p>
   <h3>Distance</h3>
-  <p>SPACE tab, applied to all objects (OFF · ×1 · ×2 · ×3).</p>
+  <p>Set per object in OBJECT EDITOR → SOUND (OFF · ×1 · ×2 · ×3; a new object starts at ×1).</p>
   <div class="tw"><table>
     <tr><th>Control</th><th>Function</th></tr>
-    <tr><td>AIR</td><td>High-frequency loss with distance. Can be switched off per object</td></tr>
+    <tr><td>AIR AMOUNT</td><td>High-frequency loss with distance. The AIR switch turns it off for the object</td></tr>
     <tr><td>FAR THIN</td><td>Low-frequency loss towards and beyond the speaker ring</td></tr>
     <tr><td>NEAR BASS</td><td>Headphones: as an object comes close (from 1–1.8 m, by setting), the near ear becomes louder and fuller</td></tr>
-    <tr><td>DOPPLER ×1 – ×8</td><td>Pitch shift of objects with DOPPLER on, as the distance changes; higher values exaggerate it</td></tr>
+    <tr><td>DOPPLER · DOPPLER x</td><td>The DOPPLER switch shifts the pitch as the distance changes; DOPPLER x (×1–×8) exaggerates it</td></tr>
   </table></div>
   <p>Doppler responds only to changes in distance: a circle around the listener has none. <strong>SPEED FX</strong> makes an object louder and brighter as it moves faster.</p>
   <h3>Headphones</h3>
@@ -825,7 +825,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <div class="tw"><table>
     <tr><th>Sidebar tab</th><th>Contents</th></tr>
     <tr><td>LIVE</td><td><strong>MONITOR</strong> Off / headphones / speakers · <strong>MASTER</strong> volume and MUTE · connection status · <strong>TRACKS</strong>: show / hide, name label, mute, colour, level</td></tr>
-    <tr><td>SPACE</td><td>Panning model · room (preset and saved rooms, reverb, reflections with walls · depth · height, ear height) · distance (Doppler, Air, Far thin, Near bass), each chosen from a list</td></tr>
+    <tr><td>SPACE</td><td>Panning model · room (preset and saved rooms, reverb, reflections with walls · depth · height, ear height)</td></tr>
     <tr><td>VIEW</td><td>AUTO ORBIT · RESET VIEW (back to the starting view, auto orbit off) · THEME: WHITE / BLACK · show names, ears, head, dome guide (the speaker positions as a dashed outline), room, trails, speaker numbers · <span class="pill">▲</span> <span class="pill">▼</span> at the left edge of the 3D view slide the picture up or down.</td></tr>
     <tr><td>LOG</td><td>OSC OUT (positions to other software: on / off, host, port, rate) · connection, warnings (⚠ on the tab), device messages · COPY · CLEAR · RESEND</td></tr>
   </table></div>
@@ -1133,7 +1133,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <div class="tw"><table>
     <tr><th>섹션</th><th>컨트롤</th></tr>
     <tr><td>SHAPE</td><td>TYPE: POINT, LINE(선을 따라 펼쳐진 음원), BOX(상자를 채우는 음원), PLANE(평평한 면). 구는 점에만 그려지고, 선·상자·면은 그 모양 그대로 그려지며 잔상도 같은 모양이 옅게 남음 · FACING: CENTER(오브젝트와 함께 돌아 청취자를 향함) / FIXED. 선은 LENGTH, 상자는 X · Y · Z(오른쪽·위·뒤, TouchDesigner 축) 방향 크기를 가지며 3D 뷰에서 반투명하게 빛나는 상자로 그려짐 · RX · RY · RZ(오른쪽·위·앞뒤 축 둘레의 회전) · 각 축 아래 자동 회전(RANDOM, SPIN, LFO)과 RANGE, RATE</td></tr>
-    <tr><td>SOUND</td><td>SPREAD · ROOM · AIR · DOPPLER · SPEED FX (<a href="#ko-render">04</a>, <a href="#ko-devices">08</a>)</td></tr>
+    <tr><td>SOUND</td><td>SPREAD · ROOM · AIR · DOPPLER · AIR AMOUNT · FAR THIN · NEAR BASS · DOPPLER x · SPEED FX (<a href="#ko-render">04</a>, <a href="#ko-devices">08</a>)</td></tr>
   </table></div>
 
   <h3>Undo and backup</h3>
@@ -1196,13 +1196,13 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   </table></div>
   <p>오브젝트별 <strong>ROOM</strong>(0–200 %)으로 룸을 받는 양을 정합니다. 헤드폰에서는 룸이 ORBIT RENDER 트랙으로 출력됩니다.</p>
   <h3>Distance</h3>
-  <p>SPACE 탭. 모든 오브젝트에 적용 (OFF · ×1 · ×2 · ×3).</p>
+  <p>오브젝트마다 OBJECT EDITOR → SOUND에서 정함 (OFF · ×1 · ×2 · ×3, 새 오브젝트는 ×1).</p>
   <div class="tw"><table>
     <tr><th>컨트롤</th><th>기능</th></tr>
-    <tr><td>AIR</td><td>거리에 따른 고역 감쇠. 오브젝트별로 끌 수 있음</td></tr>
+    <tr><td>AIR AMOUNT</td><td>거리에 따른 고역 감쇠. AIR 스위치로 이 오브젝트만 끌 수 있음</td></tr>
     <tr><td>FAR THIN</td><td>스피커 링 근처부터 바깥으로 갈수록 저역 감쇠</td></tr>
     <tr><td>NEAR BASS</td><td>헤드폰: 오브젝트가 다가오면(설정에 따라 1–1.8 m부터) 가까운 귀가 더 크고 두툼해짐</td></tr>
-    <tr><td>DOPPLER ×1 – ×8</td><td>DOPPLER가 켜진 오브젝트의 거리 변화에 따른 음정 변화. 값이 클수록 과장</td></tr>
+    <tr><td>DOPPLER · DOPPLER x</td><td>DOPPLER 스위치: 거리 변화에 따른 음정 변화. DOPPLER x(×1–×8)로 과장</td></tr>
   </table></div>
   <p>도플러는 거리 변화에만 반응하므로 청취자 주위를 도는 원에서는 생기지 않습니다. <strong>SPEED FX</strong>는 빠르게 움직일수록 소리를 크고 밝게 합니다.</p>
   <h3>Headphones</h3>
@@ -1378,7 +1378,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <div class="tw"><table>
     <tr><th>사이드바 탭</th><th>내용</th></tr>
     <tr><td>LIVE</td><td><strong>MONITOR</strong> 끔 / 헤드폰 / 스피커 · <strong>MASTER</strong> 볼륨과 MUTE · 연결 상태 · <strong>TRACKS</strong>: 표시, 이름표, 뮤트, 색, 레벨</td></tr>
-    <tr><td>SPACE</td><td>패닝 모델 · 룸(프리셋과 저장한 룸, 리버브, 반사음과 폭 · 깊이 · 높이, 귀 높이) · 거리감(Doppler, Air, Far thin, Near bass). 값은 목록에서 고름</td></tr>
+    <tr><td>SPACE</td><td>패닝 모델 · 룸(프리셋과 저장한 룸, 리버브, 반사음과 폭 · 깊이 · 높이, 귀 높이)</td></tr>
     <tr><td>VIEW</td><td>AUTO ORBIT · RESET VIEW(처음 시점으로, 자동 회전 끔) · THEME: WHITE / BLACK · 이름, 귀, 머리, 돔 가이드(스피커 위치를 점선으로), 룸, 궤적, 스피커 번호 표시 · 3D 뷰 왼쪽 가장자리의 <span class="pill">▲</span> <span class="pill">▼</span>로 그림을 위아래로 이동</td></tr>
     <tr><td>LOG</td><td>OSC OUT(다른 소프트웨어로 위치 보내기: 켜기/끄기, 호스트, 포트, 초당 횟수) · 연결 상태, 경고(탭에 ⚠), 디바이스 메시지 · COPY · CLEAR · RESEND</td></tr>
   </table></div>
