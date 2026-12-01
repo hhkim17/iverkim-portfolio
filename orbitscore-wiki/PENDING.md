@@ -52,3 +52,5 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 - 2026-11-28 · Rotation dials confirmed: Rot X = RX, Rotate = RY, Tilt = RZ; the device table now lists them in the device's order (08).
 
 - 2026-12-01 · Accent colour is VIOLET #7B61FF on every page (--drop), the same purple as the video markings; text on it is white. Orange in screenshots is the apps' own UI, not markings.
+
+- 2026-12-01 · Wiki and tutorial 16: "Several computers" (Live / Orbit Score / visuals) with Spatial Master host, OSC page Live computer (host), OSC OUT and OrbitLink_Out; Spatial Master host line in 08; developer section no longer says 127.0.0.1 only. **Likely bug seen in test NOV 2026_windows (not yet confirmed):** the Spatial Master host field shows EMPTY in this set and Live sends nothing to Orbit Score (port 9001), while Orbit Score → Live works. Probably a set saved before the field existed; to confirm, type 127.0.0.1 there. An empty or missing host should fall back to 127.0.0.1.

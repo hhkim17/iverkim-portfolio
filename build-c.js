@@ -1075,6 +1075,22 @@ for (const dir of ['td-workshop', 'td-beginner-course']) {
     if (fs.existsSync(src)) fs.cpSync(src, path.join(OS, to), { recursive: true });
   }
   for (const f of ['PENDING.md']) fs.rmSync(path.join(OS, 'wiki', f), { force: true });
+  // Screenshots in two themes: where media/name-light.(jpg|png) exists next to name.(jpg|png), mark the <img> with data-light
+  // and load shots.js, which swaps the picture to match the page's light or dark look.
+  for (const sub of ['', 'wiki', 'tutorials', 'overview', 'download']) {
+    const f = path.join(OS, sub, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    let html = fs.readFileSync(f, 'utf8'), n = 0;
+    html = html.replace(/<img\b([^>]*?)\ssrc="([^"?]+)\.(jpg|png)(\?[^"]*)?"/g, (all, pre, base, ext, q) => {
+      for (const e of ['jpg', 'png']) {
+        const light = `${base}-light.${e}`;
+        if (fs.existsSync(path.join(path.dirname(f), light))) { n++; return `<img${pre} src="${base}.${ext}${q || ''}" data-light="${light}${q || ''}"`; }
+      }
+      return all;
+    });
+    if (n) html = html.replace('</body>', '<script src="/orbitscore/shots.js"></script>\n</body>');
+    fs.writeFileSync(f, html);
+  }
   const forward = to => `<!doctype html><meta charset="utf-8"><title>Orbit Score</title><link rel="canonical" href="${to}">` +
     `<script>location.replace('${to}'+location.search+location.hash)</script>` +
     `<meta http-equiv="refresh" content="0;url=${to}"><a href="${to}">${to}</a>`;

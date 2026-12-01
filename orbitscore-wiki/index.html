@@ -732,7 +732,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>Send Position · Send Settings</td><td>Turn the positions (<code>x y z</code>, <code>az el dist</code>) or the setting channels (<code>o1_motion</code>, <code>o1_rate</code> …) on and off. Greyed out while the inputs carry no such values</td></tr>
     <tr><td>Send POP Color</td><td>A point's <code>Color</code> sets its object's track colour in Live. Off by default, because the colour is saved in the set. Greyed out when the POP has no <code>Color</code></td></tr>
     <tr><td>Scene List From</td><td>An OrbitLink_In. Fills the scene menu, and gives the viewer the track names</td></tr>
-    <tr><td>Orbit Score Host · Orbit Score Set Port</td><td>Where positions are sent: 127.0.0.1 and 9011 on the same computer; the audio computer's address on two computers</td></tr>
+    <tr><td>Orbit Score Host · Orbit Score Set Port</td><td>Where positions are sent: 127.0.0.1 and 9011 on one computer; the Orbit Score computer's address otherwise</td></tr>
   </table></div>
   <p>The viewer has one row per object with its track name and what is sent for it (<span class="mono">sends position</span>, <span class="mono">sends az el dist</span> or <span class="mono">settings only</span>), and scrolls like OrbitLink_In's. Values it cannot use are shown in orange and in Send Status: <span class="mono">unknown: pos_x</span> means a channel name it does not know, <span class="mono">needs x y z: o2</span> means only part of a position arrived.</p>
   <p>While positions arrive, the objects follow them and their motion and position are locked in the editor. About 1.5 s after the stream stops, they return to their own motion. Received positions are not saved in the set.</p>
@@ -771,15 +771,18 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>/orbit/set/morph</td><td>x y [on] — moves the morph pad and switches it on; on 0 switches it off</td></tr>
     <tr><td>/orbit/set/room/&lt;key&gt;</td><td>value; key = reverb · time · amount · reflections · walls · level</td></tr>
   </table></div>
-  <h3 id="two-computers">Two computers</h3>
-  <p>Live and the Orbit Score screen (<code>OrbitScore.tox</code>) run on the same computer; they connect over local UDP. Visuals can run on a second computer on the same network.</p>
-  <ol>
-    <li>On the visuals computer, find its IP address (for example 192.168.0.20).</li>
-    <li>On the audio computer, <strong>LOG</strong> tab → <strong>OSC OUT</strong>: set the host to that address and the port to 9010, then turn it ON.</li>
-    <li>On the visuals computer, drop in <code>OrbitLink_In.tox</code>, or listen on port 9010 in any OSC software. Status shows <em>3 objects · live</em> once data arrives.</li>
-    <li>To move objects from the visuals computer, use <code>OrbitLink_Out.tox</code>: Orbit Out page → <strong>Orbit Score Host</strong> = the audio computer's address, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> to the same address and port.</li>
-  </ol>
-  <p>Both computers must be on the same network; for shows, wired is steadier than Wi-Fi. Allow TouchDesigner through the firewall on both (on macOS, answer Allow when asked).</p>
+  <h3 id="several-computers">Several computers</h3>
+  <p>Live, the Orbit Score screen (<code>OrbitScore.tox</code>) and your visuals can run on one, two or three computers on the same network.</p>
+  <table>
+    <thead><tr><th>Connection</th><th>Set it here</th></tr></thead>
+    <tbody>
+      <tr><td>Live → Orbit Score</td><td>Live, <strong>Spatial Master</strong> → <strong>host</strong> (next to the port) = the Orbit Score computer's IP address, then Enter. Saved with the Live set; every Spatial Object and Spatial Renderer follows it. Port 9001</td></tr>
+      <tr><td>Orbit Score → Live</td><td>Orbit Score component, <strong>OSC</strong> page → <strong>Live computer (host)</strong> = the Live computer's IP address. Port 9002</td></tr>
+      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC OUT</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In.tox</code> or any OSC software on port 9010</td></tr>
+      <tr><td>Visuals → Orbit Score</td><td><code>OrbitLink_Out.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
+    </tbody>
+  </table>
+  <p>On one computer every host stays 127.0.0.1. Use a wired network for shows, and allow TouchDesigner and Live when the macOS firewall asks.</p>
 </section>
 
 <!-- 07 -->
@@ -826,6 +829,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <figure><img src="media/dev-master.jpg?v=1124" alt="Spatial Master device in Live" loading="lazy" width="437" height="199"><figcaption>FIG. 8.2 — Spatial Master</figcaption></figure>
   <ul>
     <li>Keeps the scenes in the set and connects the set to the screen (OSC port 9001; the screen answers on 9002).</li>
+    <li><strong>host</strong> (next to the port): the Orbit Score computer, 127.0.0.1 by default. Type an IP address and press Enter to run Orbit Score on another computer (<a href="#several-computers">several computers</a>).</li>
   </ul>
   <h3>Spatial Renderer</h3>
   <figure><img src="media/dev-renderer.jpg?v=1124b" alt="Spatial Renderer device in Live" loading="lazy" width="272" height="197"><figcaption>FIG. 8.3 — Spatial Renderer</figcaption></figure>
@@ -864,7 +868,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="osc">
   <div class="cap">10 — For developers</div>
   <h2>For developers</h2>
-  <p>How Live and the screen talk to each other, for building a custom controller. Local UDP: Spatial Master → screen on <code>127.0.0.1:9001</code>, screen → Spatial Master on <code>9002</code>.</p>
+  <p>How Live and the screen talk to each other, for building a custom controller. UDP: Spatial Master → screen on <code>9001</code>, screen → Spatial Master on <code>9002</code>, both on 127.0.0.1 unless the hosts are set for <a href="#several-computers">several computers</a>.</p>
   <div class="tw"><table>
     <tr><th>Live → screen (9001)</th><th>Carries</th></tr>
     <tr><td>/spat/obj</td><td>uid, az, el, dist, level, r g b (~30 Hz)</td></tr>
@@ -1283,7 +1287,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>Send Position · Send Settings</td><td>위치(<code>x y z</code>, <code>az el dist</code>)와 설정 채널(<code>o1_motion</code>, <code>o1_rate</code> …)을 켜고 끕니다. 입력에 해당 값이 없으면 회색으로 비활성화됩니다</td></tr>
     <tr><td>Send POP Color</td><td>점의 <code>Color</code>로 해당 오브젝트의 Live 트랙 색을 바꿉니다. 색은 세트에 저장되므로 기본은 꺼져 있습니다. POP에 <code>Color</code>가 없으면 비활성화됩니다</td></tr>
     <tr><td>Scene List From</td><td>OrbitLink_In을 지정합니다. 씬 메뉴를 채우고, 뷰어에 트랙 이름을 표시합니다</td></tr>
-    <tr><td>Orbit Score Host · Orbit Score Set Port</td><td>위치를 보낼 곳. 같은 컴퓨터면 127.0.0.1과 9011, 두 대면 오디오 컴퓨터 주소</td></tr>
+    <tr><td>Orbit Score Host · Orbit Score Set Port</td><td>위치를 보낼 곳. 한 대면 127.0.0.1과 9011, 아니면 Orbit Score 컴퓨터 주소</td></tr>
   </table></div>
   <p>뷰어에는 오브젝트마다 한 줄씩 트랙 이름과 보내는 값의 종류(<span class="mono">sends position</span>, <span class="mono">sends az el dist</span>, <span class="mono">settings only</span>)가 표시되며, OrbitLink_In처럼 스크롤됩니다. 쓸 수 없는 값은 주황색으로, 그리고 Send Status에 표시됩니다. <span class="mono">unknown: pos_x</span>는 알 수 없는 채널 이름, <span class="mono">needs x y z: o2</span>는 위치 값 일부만 들어왔다는 뜻입니다.</p>
   <p>위치를 받는 동안 오브젝트는 그 위치를 따르며, 에디터에서 움직임과 위치가 잠깁니다. 전송이 멈추면 약 1.5초 뒤 원래 움직임으로 돌아갑니다. 받은 위치는 세트에 저장되지 않습니다.</p>
@@ -1322,15 +1326,18 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>/orbit/set/morph</td><td>x y [on] — Morph 패드를 움직이고 켭니다. on 0이면 끕니다</td></tr>
     <tr><td>/orbit/set/room/&lt;key&gt;</td><td>값. key = reverb · time · amount · reflections · walls · level</td></tr>
   </table></div>
-  <h3 id="ko-two-computers">Two computers</h3>
-  <p>Live와 Orbit Score 화면(<code>OrbitScore.tox</code>)은 같은 컴퓨터에서 실행합니다. 둘은 로컬 UDP로 연결됩니다. 비주얼은 같은 네트워크의 두 번째 컴퓨터에서 실행할 수 있습니다.</p>
-  <ol>
-    <li>비주얼 컴퓨터의 IP 주소를 확인합니다(예: 192.168.0.20).</li>
-    <li>오디오 컴퓨터에서 <strong>LOG</strong> 탭 → <strong>OSC OUT</strong>의 호스트를 그 주소로, 포트를 9010으로 두고 ON으로 켭니다.</li>
-    <li>비주얼 컴퓨터에 <code>OrbitLink_In.tox</code>를 넣거나, 다른 OSC 프로그램에서 9010번 포트를 받습니다. 데이터가 들어오면 Status에 <em>3 objects · live</em>가 표시됩니다.</li>
-    <li>비주얼 컴퓨터에서 오브젝트를 움직이려면 <code>OrbitLink_Out.tox</code>의 Orbit Out 페이지에서 <strong>Orbit Score Host</strong>를 오디오 컴퓨터 주소로, <strong>Orbit Score Set Port</strong>를 9011로 두고 Send Enable을 켭니다. 다른 프로그램은 같은 주소와 포트로 <code>/orbit/set/n/pos</code>를 보내면 됩니다.</li>
-  </ol>
-  <p>두 컴퓨터는 같은 네트워크에 있어야 하고, 공연에서는 Wi-Fi보다 유선이 안정적입니다. 두 컴퓨터 모두 방화벽에서 TouchDesigner를 허용하세요(macOS에서는 묻는 창에서 허용).</p>
+  <h3 id="ko-several-computers">Several computers</h3>
+  <p>Live, Orbit Score 화면(<code>OrbitScore.tox</code>), 비주얼은 같은 네트워크의 컴퓨터 한 대, 두 대 또는 세 대에서 나눠 실행할 수 있습니다.</p>
+  <table>
+    <thead><tr><th>연결</th><th>설정하는 곳</th></tr></thead>
+    <tbody>
+      <tr><td>Live → Orbit Score</td><td>Live의 <strong>Spatial Master</strong> → 포트 옆 <strong>host</strong>에 Orbit Score 컴퓨터의 IP 주소를 입력하고 Enter. Live 세트에 저장되고, 모든 Spatial Object와 Spatial Renderer가 따라갑니다. 포트 9001</td></tr>
+      <tr><td>Orbit Score → Live</td><td>Orbit Score 컴포넌트의 <strong>OSC</strong> 페이지 → <strong>Live computer (host)</strong>에 Live 컴퓨터의 IP 주소. 포트 9002</td></tr>
+      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC OUT</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
+      <tr><td>비주얼 → Orbit Score</td><td><code>OrbitLink_Out.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
+    </tbody>
+  </table>
+  <p>컴퓨터 한 대에서는 모든 호스트를 127.0.0.1로 둡니다. 공연에서는 유선 네트워크를 쓰고, macOS 방화벽이 물으면 TouchDesigner와 Live를 허용하세요.</p>
 </section>
 
 <!-- 07 -->
@@ -1377,6 +1384,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
   <figure><img src="media/dev-master.jpg?v=1124" alt="Live의 Spatial Master 디바이스" loading="lazy" width="437" height="199"><figcaption>FIG. 8.2 — Spatial Master</figcaption></figure>
   <ul>
     <li>씬을 세트에 보관하고, 세트와 화면을 연결합니다 (OSC 포트 9001, 화면은 9002로 응답).</li>
+    <li><strong>host</strong>(포트 옆): Orbit Score 컴퓨터, 기본값 127.0.0.1. 다른 컴퓨터에서 Orbit Score를 쓸 때 IP 주소를 입력하고 Enter (<a href="#ko-several-computers">여러 컴퓨터</a>).</li>
   </ul>
   <h3>Spatial Renderer</h3>
   <figure><img src="media/dev-renderer.jpg?v=1124b" alt="Live의 Spatial Renderer 디바이스" loading="lazy" width="272" height="197"><figcaption>FIG. 8.3 — Spatial Renderer</figcaption></figure>
@@ -1415,7 +1423,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 <section id="ko-osc">
   <div class="cap">10 — For developers</div>
   <h2>For developers</h2>
-  <p>직접 컨트롤러를 만들 때 참고할 Live와 화면 사이의 통신입니다. 로컬 UDP: Spatial Master → 화면 <code>127.0.0.1:9001</code>, 화면 → Spatial Master <code>9002</code>.</p>
+  <p>직접 컨트롤러를 만들 때 참고할 Live와 화면 사이의 통신입니다. UDP: Spatial Master → 화면 <code>9001</code>, 화면 → Spatial Master <code>9002</code>. 호스트는 기본 127.0.0.1이고, <a href="#ko-several-computers">여러 컴퓨터</a>에서는 바꿉니다.</p>
   <div class="tw"><table>
     <tr><th>Live → 화면 (9001)</th><th>내용</th></tr>
     <tr><td>/spat/obj</td><td>uid, az, el, dist, level, r g b (약 30 Hz)</td></tr>
