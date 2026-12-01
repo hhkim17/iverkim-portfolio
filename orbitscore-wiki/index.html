@@ -18,59 +18,47 @@
 /* The tool's own look: White = pale blue-grey sheet, rounded cards, black ink; Black = night, darker-grey cards, white ink.
    One warm drop of orange (the tool's playhead colour) marks where you are; the rest stays black and white. */
 :root{
-  --sheet:#dcdfea; --bg:#eef0f5; --card:#e7e9f0; --ink:#0f0f0f; --mid:#6e7380; --faint:#b9bdca; --hair:#d3d7e1; --fill:#e1e4ec;
-  --btn:#c8ccda; --on:#888d99; --drop:#2f6bff; --tint:#9eb8de;
+  --sheet:#dfe5ea; --bg:#f0f3f5; --card:#e5ebef; --ink:#0f0f0f; --mid:#66717c; --faint:#b5c0c9; --hair:#d2dae0; --fill:#e0e7ec;
+  --btn:#c7d2db; --on:#86929c; --drop:#2f6bff; --tint:#9cc4e4;
   --l:#7da2f2; --r:#f08a7a;
   --f-mono:"PT Mono",ui-monospace,Menlo,Consolas,"Noto Sans KR",monospace;
   --f-title:"Roboto",system-ui,sans-serif;
   --f-body:"Roboto","Noto Sans KR",system-ui,sans-serif;
-  --grad:linear-gradient(180deg,#d3d9ec 0%,#dcdfea 42%,#e4dde4 78%,#f1dcc6 100%);
+  --grad:linear-gradient(180deg,#d4e5f2 0%,#dfe5ea 40%,#e5e8eb 72%,#d6e8f5 100%);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --sheet:#080808; --bg:#101012; --card:#18181a; --ink:#ededed; --mid:#8c8f98; --faint:#3b3d43; --hair:#26272c; --fill:#1e1f23;
-  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#070910 0%,#080808 50%,#100c0b 82%,#21160c 100%); color-scheme:dark;}}
-:root[data-theme="dark"]{--sheet:#080808; --bg:#101012; --card:#18181a; --ink:#ededed; --mid:#8c8f98; --faint:#3b3d43; --hair:#26272c; --fill:#1e1f23;
-  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#070910 0%,#080808 50%,#100c0b 82%,#21160c 100%); color-scheme:dark;}
+  --sheet:#07090b; --bg:#0f1215; --card:#161a1e; --ink:#ededed; --mid:#8a949e; --faint:#37404a; --hair:#232a31; --fill:#1b2026;
+  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#060a10 0%,#07090b 50%,#091017 82%,#0c1b28 100%); color-scheme:dark;}}
+:root[data-theme="dark"]{--sheet:#07090b; --bg:#0f1215; --card:#161a1e; --ink:#ededed; --mid:#8a949e; --faint:#37404a; --hair:#232a31; --fill:#1b2026;
+  --btn:#3d3d40; --on:#ededed; --tint:#526a94; --grad:linear-gradient(180deg,#060a10 0%,#07090b 50%,#091017 82%,#0c1b28 100%); color-scheme:dark;}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 12px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--drop);color:#fff}
 /* behind everything: four sound objects drifting slowly, as in the tool's 3D view; each has its own centre across the width so they never all gather on one side */
-.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.ob{position:absolute;left:var(--x,50%);top:var(--y,52%);animation:obx var(--d) ease-in-out infinite alternate;animation-delay:var(--o)}
-.ob i{display:block;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
-  background:radial-gradient(circle at 42% 40%,color-mix(in srgb,var(--c) 85%,#fff) 0,var(--c) 18%,transparent 66%);opacity:.5;
-  animation:oby var(--d) ease-in-out infinite alternate;animation-delay:calc(var(--o) - var(--d) / 2)}
-/* where each object drifts: wide screens spread them across, tall phone screens stack them top to bottom */
-.ob:nth-child(1){--x:24%;--s:35vmax;--rx:15vw;--ry:20vh}
-.ob:nth-child(2){--x:44%;--s:27vmax;--rx:13vw;--ry:26vh}
-.ob:nth-child(3){--x:62%;--s:32vmax;--rx:13vw;--ry:30vh}
-.ob:nth-child(4){--x:80%;--s:28vmax;--rx:14vw;--ry:14vh}
-@media (orientation:portrait){
-  .ob:nth-child(1){--x:36%;--y:14%;--s:78vmin;--rx:16vw;--ry:7vh}
-  .ob:nth-child(2){--x:66%;--y:38%;--s:60vmin;--rx:14vw;--ry:8vh}
-  .ob:nth-child(3){--x:38%;--y:62%;--s:70vmin;--rx:16vw;--ry:8vh}
-  .ob:nth-child(4){--x:62%;--y:86%;--s:64vmin;--rx:14vw;--ry:6vh}
-}
-@keyframes obx{from{transform:translateX(calc(-1 * var(--rx)))}to{transform:translateX(var(--rx))}}
-@keyframes oby{from{transform:translateY(calc(-1 * var(--ry))) scale(.62)}to{transform:translateY(var(--ry)) scale(1.08)}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob i{opacity:.26}}
-:root[data-theme="dark"] .ob i{opacity:.26}
-@media (prefers-reduced-motion: reduce){.ob,.ob i{animation-play-state:paused}}
-/* the other object shapes of the 3D view: BOX, PLANE, LINE */
-.ob.box i,.ob.plane i,.ob.line i{background:none}
-.ob.box i::before,.ob.plane i::before,.ob.line i::before{content:"";position:absolute;inset:0;transform:rotate(var(--r,0deg));animation:obr var(--rd,90s) linear infinite}
-.ob.box i,.ob.plane i,.ob.line i{position:relative}
-.ob.box i::before{inset:16%;border-radius:26%;filter:blur(10px);
-  background:linear-gradient(140deg,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 45%,color-mix(in srgb,var(--c) 40%,transparent) 100%)}
-.ob.plane i::before{inset:33% 4%;border-radius:999px;filter:blur(8px);
-  background:linear-gradient(90deg,transparent 0,var(--c) 22%,color-mix(in srgb,var(--c) 75%,#fff) 50%,var(--c) 78%,transparent 100%)}
-.ob.line i::before{inset:calc(50% - 7px) 0;border-radius:999px;filter:blur(2.5px);
-  background:linear-gradient(90deg,transparent 0,var(--c) 18%,color-mix(in srgb,var(--c) 70%,#fff) 50%,var(--c) 82%,transparent 100%)}
-@keyframes obr{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 360deg))}}
-@media (prefers-reduced-motion: reduce){.ob i::before{animation:none}}
+.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:1400px}
+/* four tetrahedra (four triangles each): each drifts (.ob) and turns slowly (.tet) */
+.ob{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform-style:preserve-3d;
+  opacity:.6;animation:drift 52s ease-in-out infinite alternate}
+.tet{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 70.4%;animation:spin var(--t,70s) linear infinite}
+.tet i{position:absolute;left:0;top:calc(var(--s) * .042);width:var(--s);height:calc(var(--s) * .866);transform-origin:50% 100%;
+  background:var(--face) no-repeat center / 100% 100%;backface-visibility:visible}
+.tet i:nth-child(1){transform:translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
+.tet i:nth-child(2){transform:rotateY(120deg) translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
+.tet i:nth-child(3){transform:rotateY(240deg) translateZ(calc(var(--s) * .2887)) rotateX(19.47deg)}
+.tet i:nth-child(4){transform:translateZ(calc(var(--s) * .2887)) rotateX(90deg)}
+.ob:nth-child(1){--x:20%;--y:28%;--s:17vmax}
+.ob:nth-child(2){--x:80%;--y:22%;--s:12vmax;animation-duration:64s;animation-delay:-20s}
+.ob:nth-child(3){--x:66%;--y:76%;--s:15vmax;animation-duration:58s;animation-delay:-35s}
+.ob:nth-child(4){--x:28%;--y:86%;--s:10vmax;animation-duration:71s;animation-delay:-10s}
+.ob:nth-child(2) .tet,.ob:nth-child(4) .tet{animation-direction:reverse}
+@keyframes drift{from{transform:translate(-8vw,-6vh) scale(.9)}to{transform:translate(8vw,6vh) scale(1.05)}}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0) rotateZ(10deg)}to{transform:rotateX(342deg) rotateY(360deg) rotateZ(10deg)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ob{opacity:.32}}
+:root[data-theme="dark"] .ob{opacity:.32}
+@media (prefers-reduced-motion: reduce){.ob,.tet{animation:none}.tet{transform:rotateX(-18deg) rotateY(34deg) rotateZ(10deg)}}
 .page{position:relative;z-index:1}
 
 /* a little film grain over the whole page, like the tool's own screen */
@@ -341,10 +329,10 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
 </head>
 <body>
 <div class="orbs" aria-hidden="true">
-  <span class="ob" style="--c:#9f93d2;--d:38.3s;--o:-6.7s"><i></i></span>
-  <span class="ob box" style="--c:#b4c97a;--r:18deg;--rd:91.7s;--d:50.8s;--o:-25.8s"><i></i></span>
-  <span class="ob plane" style="--c:#7fa9dc;--r:-16deg;--rd:116.7s;--d:44.2s;--o:-36.7s"><i></i></span>
-  <span class="ob line" style="--c:#f29ba6;--r:28deg;--rd:79.2s;--d:60s;--o:-14.2s"><i></i></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(127,182,224,0.16)%27%20stroke=%27rgba(127,182,224,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:84s"><i></i><i></i><i></i><i></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(151,164,176,0.16)%27%20stroke=%27rgba(151,164,176,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:66s"><i></i><i></i><i></i><i></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(167,205,234,0.16)%27%20stroke=%27rgba(167,205,234,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:76s"><i></i><i></i><i></i><i></i></span></span>
+  <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(135,150,163,0.16)%27%20stroke=%27rgba(135,150,163,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="tet" style="--t:58s"><i></i><i></i><i></i><i></i></span></span>
 </div>
 <header class="osnav" aria-label="Orbit Score">
   <a class="home" href="/orbitscore/">Orbit Score</a>
