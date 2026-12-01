@@ -30,12 +30,17 @@ LOOP starts again, PING-PONG comes back, and ONCE stops at the end. CLOSED LOOP 
 
 8
 00:00:58.150 --> 00:01:05.750
-The object moves only while the song plays, and it is at the same point every time the song reaches the same bar.
+TIMING: FOLLOWS SONG POSITION ties the path to the song. The object is at the same point whenever the song reaches that bar.
 
 9
-00:01:06.150 --> 00:01:14.750
-Press SAVE PATH when you are done. The path stays with the object, even if you switch to a pattern.
+00:01:06.150 --> 00:01:11.750
+Click it to let the path run on its own, without the song.
 
 10
-00:01:15.150 --> 00:01:19.750
+00:01:12.150 --> 00:01:20.750
+Press SAVE PATH when you are done. The path stays with the object, even if you switch to a pattern.
+
+11
+00:01:21.150 --> 00:01:25.750
 Next time, we'll change the shape of a sound. Thank you.
+
