@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll save layouts as scenes.
+
+2
+00:00:06.150 --> 00:00:11.750
+A scene stores where every object is, and how it moves. Open the SCENES tab.
+
+3
+00:00:12.150 --> 00:00:18.750
+Each scene is linked to a locator in Live, and saved in the Live set.
+
+4
+00:00:19.150 --> 00:00:25.750
+Place the objects, then press + NEW SCENE. A locator of the same name appears at Live's playhead.
+
+5
+00:00:26.150 --> 00:00:32.750
+To recall a scene, click ▶ next to its name on the timeline. All the objects glide there together.
+
+6
+00:00:33.150 --> 00:00:39.750
+Here is Intro again.
+
+7
+00:00:40.150 --> 00:00:49.750
+The curve icon on a row opens the scene's transition: fade length, curve, path and stagger.
+
+8
+00:00:50.150 --> 00:00:57.750
+A filled dot means that object is in the scene. Click a dot to leave it out.
+
+9
+00:00:58.150 --> 00:01:05.750
+UPDATE stores the current state in the scene. × deletes it.
+
+10
+00:01:06.150 --> 00:01:14.750
+With Quantize on, a recall waits for the next beat or bar while Live plays.
+
+11
+00:01:15.150 --> 00:01:19.750
+Next time, we'll use the timeline and AUTO SCENE. Thank you.
