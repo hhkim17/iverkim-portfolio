@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll move an object with a pattern.
+
+2
+00:00:06.150 --> 00:00:09.750
+Open OBJECT EDITOR,
+
+3
+00:00:10.150 --> 00:00:13.750
+and pick an object.
+
+4
+00:00:14.150 --> 00:00:18.750
+MOTION has three choices.
+
+5
+00:00:19.150 --> 00:00:23.750
+STATIC keeps the object in place.
+
+6
+00:00:24.150 --> 00:00:27.750
+The middle button opens the list of patterns.
+
+7
+00:00:28.150 --> 00:00:35.750
+Choose CIRCLE and the object circles around its own position. The dotted line is its path.
+
+8
+00:00:36.150 --> 00:00:43.750
+RATE is the speed. Raise it and the object moves faster.
+
+9
+00:00:44.150 --> 00:00:51.750
+SIZE is the width. Make it bigger and the circle grows.
+
+10
+00:00:52.150 --> 00:00:55.750
+The slider stops at 1, but you can type values up to 8.
+
+11
+00:00:56.150 --> 00:01:01.750
+Let's look at the other patterns. FIG 8 draws a figure eight,
+
+12
+00:01:02.150 --> 00:01:07.750
+SPIRAL a spiral,
+
+13
+00:01:08.150 --> 00:01:13.750
+PING goes back and forth,
+
+14
+00:01:14.150 --> 00:01:19.750
+and RANDOM drifts gently around.
+
+15
+00:01:20.150 --> 00:01:26.750
+CHAOS never repeats its path, and now and then passes very close.
+
+16
+00:01:27.150 --> 00:01:34.750
+AZ, EL and DIST below set the centre of the movement. Let's move it to the side.
+
+17
+00:01:35.150 --> 00:01:40.750
+Now the object circles off to the side. Listen on headphones.
+
+18
+00:01:41.150 --> 00:01:45.750
+Next time, we'll draw a path ourselves. Thank you.
