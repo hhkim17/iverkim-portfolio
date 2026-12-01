@@ -184,7 +184,14 @@ h2.hit{animation:hit 1.6s ease-out}
 .osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .osnav a{text-decoration:none;color:var(--mid)}
 .osnav a:hover,.osnav a.on{color:var(--ink)}
-.osnav a.on{text-decoration:underline;text-decoration-color:var(--drop);text-decoration-thickness:2px;text-underline-offset:6px}
+.osnav>a{position:relative;padding:8px 12px;margin:-8px -12px;border-radius:999px;transition:background .18s,color .18s}
+.osnav>a:not(.home):hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.osnav>a.on:not(.home){color:var(--ink);background:color-mix(in srgb,var(--drop) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--drop) 30%,transparent)}
+.osnav>a.on:not(.home)::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--drop);margin-right:7px;vertical-align:1px}
+.osnav .home{display:inline-flex;align-items:center;padding:6px 8px;margin:-6px -8px}
+.osnav .pmark{display:block;height:9px;width:auto;overflow:visible;color:var(--ink);transition:opacity .18s}  /* the letter body matches the cap height of the menu; descenders hang below */
+.osnav .home:hover .pmark{opacity:.65}
+:root[data-view="classic"] .osnav>a{border-radius:0}
 .osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
 .osnav .lng{display:flex;gap:2px;margin-left:8px}
 .osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
@@ -263,7 +270,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <div class="ob" style="--c:#8f9886;--x:28%;--y:86%;--s:9.5vmax"><div class="cube" style="--t:58s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 <header class="osnav" aria-label="Orbit Score">
-  <a class="home" href="/orbitscore/">Orbit Score</a>
+  <a class="home" href="/orbitscore/" aria-label="Orbit Score"><svg class="pmark" viewBox="0 1 220 28" preserveAspectRatio="xMinYMid meet" aria-hidden="true" fill="currentColor"><rect x="11" y="1" width="8" height="8"/><rect x="51" y="1" width="8" height="8"/><rect x="91" y="1" width="8" height="8"/><rect x="141" y="1" width="8" height="8"/><rect x="161" y="1" width="8" height="8"/><rect x="211" y="1" width="8" height="8"/><rect x="1" y="11" width="8" height="8"/><rect x="21" y="11" width="8" height="8"/><rect x="51" y="11" width="8" height="8"/><rect x="61" y="11" width="8" height="8"/><rect x="81" y="11" width="8" height="8"/><rect x="91" y="11" width="8" height="8"/><rect x="101" y="11" width="8" height="8"/><rect x="131" y="11" width="8" height="8"/><rect x="151" y="11" width="8" height="8"/><rect x="171" y="11" width="8" height="8"/><rect x="201" y="11" width="8" height="8"/><rect x="211" y="11" width="8" height="8"/><rect x="11" y="21" width="8" height="8"/><rect x="31" y="21" width="8" height="8"/><rect x="41" y="21" width="8" height="8"/><rect x="71" y="21" width="8" height="8"/><rect x="91" y="21" width="8" height="8"/><rect x="111" y="21" width="8" height="8"/><rect x="121" y="21" width="8" height="8"/><rect x="141" y="21" width="8" height="8"/><rect x="161" y="21" width="8" height="8"/><rect x="181" y="21" width="8" height="8"/><rect x="191" y="21" width="8" height="8"/><rect x="211" y="21" width="8" height="8"/><rect x="31" y="31" width="8" height="8"/><rect x="71" y="31" width="8" height="8"/><rect x="101" y="31" width="8" height="8"/><rect x="111" y="31" width="8" height="8"/><rect x="181" y="31" width="8" height="8"/></svg></a>
   <a href="/orbitscore/overview/">Overview</a><a class="on" href="/orbitscore/tutorials/">Tutorials</a><a href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/download/">Download</a>
   <span class="lng vw"><button type="button" data-v="color" aria-pressed="true">Colour</button><button type="button" data-v="classic" aria-pressed="false">Classic</button></span><span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
 </header>
@@ -2166,5 +2173,25 @@ b.forEach(function(x){x.addEventListener('click',function(){if(x.dataset.v==='cl
   // only one plays at a time; a hidden language's player stops
   figs.forEach(function(fig){fig.querySelector('video').addEventListener('play',function(e){figs.forEach(function(o){var w=o.querySelector('video');if(w!==e.target)w.pause();});});});
 })();</script>
+<script>/* background objects: random size, place, path and speed on every visit */
+(function(){var obs=[].slice.call(document.querySelectorAll('.orbs .ob'));if(!obs.length)return;
+var R=Math.random,still=matchMedia('(prefers-reduced-motion: reduce)').matches,n=obs.length,
+cells=[];for(var i=0;i<n;i++)cells.push(i);cells.sort(function(){return R()-.5});
+var st=obs.map(function(o,i){
+  var s0=parseFloat(getComputedStyle(o).getPropertyValue('--s'))||14,u=(getComputedStyle(o).getPropertyValue('--s').match(/[a-z]+/)||['vmax'])[0];
+  o.style.setProperty('--s',(s0*(.6+R()*.85)).toFixed(1)+u);
+  var c=cells[i],x=(c+.15+R()*.7)/n*100,y=8+R()*84;          /* one band of the width each, any height */
+  o.style.setProperty('--x',x.toFixed(1)+'%');o.style.setProperty('--y',y.toFixed(1)+'%');o.style.animation='none';
+  var p=o.firstElementChild;if(p){p.style.animationDuration=(36+R()*90).toFixed(0)+'s';p.style.animationDirection=R()<.5?'reverse':'normal';p.style.animationDelay=(-R()*120).toFixed(0)+'s'}
+  function w(){return{a:4+R()*11,f:(2*Math.PI)/(30+R()*90),ph:R()*6.283}}
+  return{o:o,x:[w(),w()],y:[w(),w()],k:{a:.04+R()*.1,f:(2*Math.PI)/(25+R()*60),ph:R()*6.283}}});
+if(still){st.forEach(function(q){q.o.style.transform='none'});return}
+var t0=performance.now()-R()*60000;
+function f(now){var t=(now-t0)/1000;st.forEach(function(q){
+  var dx=q.x[0].a*Math.sin(q.x[0].f*t+q.x[0].ph)+q.x[1].a*.5*Math.sin(q.x[1].f*t+q.x[1].ph),
+      dy=q.y[0].a*Math.sin(q.y[0].f*t+q.y[0].ph)+q.y[1].a*.5*Math.sin(q.y[1].f*t+q.y[1].ph),
+      k=1+q.k.a*Math.sin(q.k.f*t+q.k.ph);
+  q.o.style.transform='translate('+dx.toFixed(2)+'vw,'+dy.toFixed(2)+'vh) scale('+k.toFixed(3)+')'});requestAnimationFrame(f)}
+requestAnimationFrame(f)})();</script>
 </body>
 </html>

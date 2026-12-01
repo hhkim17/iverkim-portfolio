@@ -35,7 +35,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 12px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 14px/1.75 var(--f-body);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--drop);color:#fff}
 /* behind everything: four sound objects drifting slowly, as in the tool's 3D view; each has its own centre across the width so they never all gather on one side */
 .orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:1600px}
@@ -103,7 +103,7 @@ a:hover{text-decoration-color:var(--drop)}
 code,kbd,.mono{font-family:var(--f-mono);font-size:.92em}
 code{background:var(--fill);padding:1px 5px;border-radius:4px}
 kbd{background:var(--card);border:1px solid var(--faint);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.85em}
-pre{font:11px/1.7 var(--f-mono);background:var(--fill);padding:14px 16px;overflow-x:auto;margin:14px 0;border-left:2px solid var(--drop);border-radius:0 6px 6px 0}
+pre{font:12.5px/1.7 var(--f-mono);background:var(--fill);padding:14px 16px;overflow-x:auto;margin:14px 0;border-left:2px solid var(--drop);border-radius:0 6px 6px 0}
 pre code{background:none;padding:0}
 img{max-width:100%;height:auto;display:block}
 strong{font-weight:500}
@@ -119,7 +119,7 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 .credit .dot{display:none}.credit .by{display:block}  /* narrow sidebar: two lines; phones: one line */
 .toc{list-style:none;margin:0;padding:0;counter-reset:t}
 .toc li{margin:0}
-.toc a{display:flex;gap:8px;font:400 10.5px/1.4 var(--f-title);letter-spacing:.06em;text-decoration:none;padding:6px 8px;color:var(--mid)}
+.toc a{display:flex;gap:8px;font:400 12.5px/1.4 var(--f-title);letter-spacing:.06em;text-decoration:none;padding:6px 8px;color:var(--mid)}
 .toc a .t{font-style:normal;padding-bottom:3px;border-bottom:2px solid transparent}
 .toc a span{color:var(--mid);min-width:17px}
 .toc a:hover{color:var(--ink)}
@@ -162,16 +162,16 @@ section{margin:0 0 72px}
 .cap{font:400 11px/1 var(--f-title);color:var(--mid);letter-spacing:.08em;margin:0 0 10px;text-transform:uppercase}
 .hero .cap{color:var(--drop)}
 h2{font:400 17px/1.3 var(--f-title);letter-spacing:.02em;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
-h3{font:500 12.5px/1.5 var(--f-body);margin:28px 0 8px}
-h4{font:500 12px/1.5 var(--f-body);margin:22px 0 8px}
-.toc li.sub a{padding-left:18px;font-size:10px}
+h3{font:500 14.5px/1.5 var(--f-body);margin:28px 0 8px}
+h4{font:500 13.5px/1.5 var(--f-body);margin:22px 0 8px}
+.toc li.sub a{padding-left:18px;font-size:11.5px}
 .toc li.sub a span{min-width:26px}
 .subnav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
 .subnav a{font:400 11px/1 var(--f-title);letter-spacing:.06em;text-decoration:none;color:var(--ink);background:var(--btn);border-radius:999px;padding:8px 14px}
 .subnav a:hover{background:var(--on);color:var(--bg)}
 section.sub{margin-top:44px;padding-top:22px;border-top:1px solid var(--hair)}
-h3.subh{font-size:14px;margin-top:4px}
-h5{font:500 11.5px/1.5 var(--f-body);margin:18px 0 6px;color:var(--mid)}
+h3.subh{font-size:15.5px;margin-top:4px}
+h5{font:500 12.5px/1.5 var(--f-body);margin:18px 0 6px;color:var(--mid)}
 h3 .mono{font-weight:400}
 p{margin:0 0 12px}
 /* one measure for everything in a section, so text, pictures, tables and cards share the same right edge */
@@ -182,19 +182,19 @@ figure{margin:22px 0 28px;padding:14px 0;position:relative}
 figcaption{font:400 11px/1.5 var(--f-title);letter-spacing:.04em;color:var(--mid);margin-top:10px}
 figure img{border:1px solid var(--hair);border-radius:8px}
 
-table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:11.5px;line-height:1.6}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:13.5px;line-height:1.6}
 th,td{text-align:left;vertical-align:top;padding:7px 16px 7px 0;border-bottom:1px solid var(--hair)}
 th{font:400 10.5px/1.4 var(--f-title);color:var(--mid);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--ink)}
-td:first-child{font-family:var(--f-mono);font-size:11px;width:27%}
+td:first-child{font-family:var(--f-mono);font-size:12.5px;width:27%}
 th:first-child{width:27%}
 th:nth-child(2):not(:last-child){width:24%}   /* three columns: name · range · meaning */
 td:last-child{padding-right:0}
 .tw{overflow-x:auto}
 
-.tl{font-size:11.5px;color:var(--mid);margin:-2px 0 18px}
+.tl{font-size:13px;color:var(--mid);margin:-2px 0 18px}
 .tl span{font:400 10.5px var(--f-title);letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
 .tl a{color:var(--ink)}
-.note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:11.5px}
+.note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0;font-size:13.5px}
 .note b{font:500 10.5px var(--f-title);display:block;color:var(--mid);letter-spacing:.08em;margin-bottom:4px}
 .pill{display:inline-block;font:400 10.5px/1 var(--f-title);letter-spacing:.04em;background:var(--btn);border-radius:999px;padding:4px 9px;margin-right:4px;vertical-align:1px}
 .pill.on{background:var(--on);color:var(--bg)}
@@ -202,10 +202,10 @@ td:last-child{padding-right:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0 20px}
 .card{background:var(--card);border-radius:10px;padding:14px 16px}
 .card .k{font:400 10.5px var(--f-title);color:var(--mid);text-transform:uppercase;letter-spacing:.08em}
-.card .v{font:400 14px/1.4 var(--f-title);margin:4px 0 6px}
-.card p{font-size:11.5px;margin:0}
+.card .v{font:400 15px/1.4 var(--f-title);margin:4px 0 6px}
+.card p{font-size:12.5px;margin:0}
 .dlc{margin:6px 0 26px;padding:18px 20px}
-.dlc ul{margin:8px 0 16px;font-size:11.5px}
+.dlc ul{margin:8px 0 16px;font-size:13.5px}
 .dl{display:inline-block;flex:none;padding:10px 22px;text-decoration:none}
 .dl[aria-disabled="true"]{opacity:.45;cursor:default;pointer-events:none}
 svg.flow{width:100%;height:auto;display:block}
@@ -240,9 +240,9 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 .srch-r a:hover,.srch-r a.on{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .srch-r a.on{box-shadow:inset 2px 0 0 var(--drop)}
 .srch-r .w{display:block;font:400 9.5px/1.4 var(--f-title);letter-spacing:.06em;color:var(--mid);text-transform:uppercase;margin-bottom:3px}
-.srch-r .s{display:block;font-size:11.5px;line-height:1.5}
+.srch-r .s{display:block;font-size:12.5px;line-height:1.5}
 .srch-r mark{background:color-mix(in srgb,var(--drop) 42%,transparent);color:inherit;border-radius:2px;padding:0 1px}
-.srch-r .none{padding:10px;font-size:11.5px;color:var(--mid)}
+.srch-r .none{padding:10px;font-size:12px;color:var(--mid)}
 .hit{animation:hit 2.4s ease-out}
 @keyframes hit{0%,35%{background:color-mix(in srgb,var(--drop) 30%,transparent)}100%{background:transparent}}
 :root[data-view="classic"] .srch-r{box-shadow:none;border-color:#000;border-radius:0}
@@ -251,7 +251,14 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 .osnav{position:relative;z-index:5;display:flex;align-items:center;gap:22px;max-width:1336px;margin:0 auto;padding:14px 20px 4px;font:400 10.5px/1 "Roboto",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .osnav a{text-decoration:none;color:var(--mid)}
 .osnav a:hover,.osnav a.on{color:var(--ink)}
-.osnav a.on{text-decoration:underline;text-decoration-color:var(--drop);text-decoration-thickness:2px;text-underline-offset:6px}
+.osnav>a{position:relative;padding:8px 12px;margin:-8px -12px;border-radius:999px;transition:background .18s,color .18s}
+.osnav>a:not(.home):hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.osnav>a.on:not(.home){color:var(--ink);background:color-mix(in srgb,var(--drop) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--drop) 30%,transparent)}
+.osnav>a.on:not(.home)::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--drop);margin-right:7px;vertical-align:1px}
+.osnav .home{display:inline-flex;align-items:center;padding:6px 8px;margin:-6px -8px}
+.osnav .pmark{display:block;height:9px;width:auto;overflow:visible;color:var(--ink);transition:opacity .18s}  /* the letter body matches the cap height of the menu; descenders hang below */
+.osnav .home:hover .pmark{opacity:.65}
+:root[data-view="classic"] .osnav>a{border-radius:0}
 .osnav .home{color:var(--ink);font-weight:500;letter-spacing:.14em;margin-right:auto}
 .osnav .lng{display:flex;gap:2px;margin-left:8px}
 .osnav .lng button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:var(--mid);cursor:pointer;padding:4px 6px;border-radius:3px}
@@ -369,7 +376,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <span class="ob" style="--face:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2086.6%27%20preserveAspectRatio=%27none%27%3E%3Cpolygon%20points=%2750,0.6%2099.4,86%200.6,86%27%20fill=%27rgba(164,180,193,0.15)%27%20stroke=%27rgba(164,180,193,0.9)%27%20stroke-width=%271%27%20vector-effect=%27non-scaling-stroke%27/%3E%3C/svg%3E&quot;)"><span class="pol oct" style="--t:92s"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
 </div>
 <header class="osnav" aria-label="Orbit Score">
-  <a class="home" href="/orbitscore/">Orbit Score</a>
+  <a class="home" href="/orbitscore/" aria-label="Orbit Score"><svg class="pmark" viewBox="0 1 220 28" preserveAspectRatio="xMinYMid meet" aria-hidden="true" fill="currentColor"><rect x="11" y="1" width="8" height="8"/><rect x="51" y="1" width="8" height="8"/><rect x="91" y="1" width="8" height="8"/><rect x="141" y="1" width="8" height="8"/><rect x="161" y="1" width="8" height="8"/><rect x="211" y="1" width="8" height="8"/><rect x="1" y="11" width="8" height="8"/><rect x="21" y="11" width="8" height="8"/><rect x="51" y="11" width="8" height="8"/><rect x="61" y="11" width="8" height="8"/><rect x="81" y="11" width="8" height="8"/><rect x="91" y="11" width="8" height="8"/><rect x="101" y="11" width="8" height="8"/><rect x="131" y="11" width="8" height="8"/><rect x="151" y="11" width="8" height="8"/><rect x="171" y="11" width="8" height="8"/><rect x="201" y="11" width="8" height="8"/><rect x="211" y="11" width="8" height="8"/><rect x="11" y="21" width="8" height="8"/><rect x="31" y="21" width="8" height="8"/><rect x="41" y="21" width="8" height="8"/><rect x="71" y="21" width="8" height="8"/><rect x="91" y="21" width="8" height="8"/><rect x="111" y="21" width="8" height="8"/><rect x="121" y="21" width="8" height="8"/><rect x="141" y="21" width="8" height="8"/><rect x="161" y="21" width="8" height="8"/><rect x="181" y="21" width="8" height="8"/><rect x="191" y="21" width="8" height="8"/><rect x="211" y="21" width="8" height="8"/><rect x="31" y="31" width="8" height="8"/><rect x="71" y="31" width="8" height="8"/><rect x="101" y="31" width="8" height="8"/><rect x="111" y="31" width="8" height="8"/><rect x="181" y="31" width="8" height="8"/></svg></a>
   <a href="/orbitscore/overview/">Overview</a><a href="/orbitscore/tutorials/">Tutorials</a><a class="on" href="/orbitscore/wiki/">Wiki</a><a href="/orbitscore/download/">Download</a>
   <span class="lng vw"><button type="button" data-v="color" aria-pressed="true">Colour</button><button type="button" data-v="classic" aria-pressed="false">Classic</button></span><span class="lng"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></span>
 </header>
@@ -1650,5 +1657,25 @@ s.addEventListener('change',sync);sync();setTimeout(sync,0);})();</script>
 <script>(function(){var r=document.documentElement,b=[].slice.call(document.querySelectorAll('.osnav .vw button'));
 function sync(){var v=r.dataset.view==='classic'?'classic':'color';b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false');});var s=document.getElementById('viewSel');if(s)s.value=v;}
 b.forEach(function(x){x.addEventListener('click',function(){if(x.dataset.v==='classic')r.dataset.view='classic';else delete r.dataset.view;try{localStorage.setItem('orbit-score-view',x.dataset.v);}catch(e){}sync();});});sync();})();</script>
+<script>/* background objects: random size, place, path and speed on every visit */
+(function(){var obs=[].slice.call(document.querySelectorAll('.orbs .ob'));if(!obs.length)return;
+var R=Math.random,still=matchMedia('(prefers-reduced-motion: reduce)').matches,n=obs.length,
+cells=[];for(var i=0;i<n;i++)cells.push(i);cells.sort(function(){return R()-.5});
+var st=obs.map(function(o,i){
+  var s0=parseFloat(getComputedStyle(o).getPropertyValue('--s'))||14,u=(getComputedStyle(o).getPropertyValue('--s').match(/[a-z]+/)||['vmax'])[0];
+  o.style.setProperty('--s',(s0*(.6+R()*.85)).toFixed(1)+u);
+  var c=cells[i],x=(c+.15+R()*.7)/n*100,y=8+R()*84;          /* one band of the width each, any height */
+  o.style.setProperty('--x',x.toFixed(1)+'%');o.style.setProperty('--y',y.toFixed(1)+'%');o.style.animation='none';
+  var p=o.firstElementChild;if(p){p.style.animationDuration=(36+R()*90).toFixed(0)+'s';p.style.animationDirection=R()<.5?'reverse':'normal';p.style.animationDelay=(-R()*120).toFixed(0)+'s'}
+  function w(){return{a:4+R()*11,f:(2*Math.PI)/(30+R()*90),ph:R()*6.283}}
+  return{o:o,x:[w(),w()],y:[w(),w()],k:{a:.04+R()*.1,f:(2*Math.PI)/(25+R()*60),ph:R()*6.283}}});
+if(still){st.forEach(function(q){q.o.style.transform='none'});return}
+var t0=performance.now()-R()*60000;
+function f(now){var t=(now-t0)/1000;st.forEach(function(q){
+  var dx=q.x[0].a*Math.sin(q.x[0].f*t+q.x[0].ph)+q.x[1].a*.5*Math.sin(q.x[1].f*t+q.x[1].ph),
+      dy=q.y[0].a*Math.sin(q.y[0].f*t+q.y[0].ph)+q.y[1].a*.5*Math.sin(q.y[1].f*t+q.y[1].ph),
+      k=1+q.k.a*Math.sin(q.k.f*t+q.k.ph);
+  q.o.style.transform='translate('+dx.toFixed(2)+'vw,'+dy.toFixed(2)+'vh) scale('+k.toFixed(3)+')'});requestAnimationFrame(f)}
+requestAnimationFrame(f)})();</script>
 </body>
 </html>
