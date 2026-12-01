@@ -19,7 +19,7 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 - Every screenshot (home, overview, wiki, tutorials) in BOTH themes: name.jpg = BLACK, name-light.jpg = WHITE (VIEW → THEME).
   The page shows the one that matches its own light/dark mode; until a -light file exists, the BLACK one is shown.
-- Tutorial videos: WHITE theme only
+- Tutorial videos: WHITE theme only; markings (cursor rings, borders) in the accent blue #2F6BFF
 
 ## Pending (screenshots only)
 
@@ -52,7 +52,7 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 - 2026-11-28 · Orbit In viewer wording: "position: Orbit Score / position: Orbit Out" (06).
 - 2026-11-28 · Rotation dials confirmed: Rot X = RX, Rotate = RY, Tilt = RZ; the device table now lists them in the device's order (08).
 
-- 2026-12-01 · Accent colour is BLUE #2F6BFF on every page (--drop) since 13:28 (was violet #7B61FF); text on it is white. Video markings: still purple as decided, unless the user says otherwise. Orange in screenshots is the apps' own UI, not markings.
+- 2026-12-01 · Accent colour is BLUE #2F6BFF on every page (--drop) since 13:28 (was violet #7B61FF); text on it is white. Video markings (cursor rings, borders) are blue too. Orange in screenshots is the apps' own UI, not markings.
 
 - 2026-12-01 · Wiki and tutorial 16: "Several computers" (Live / Orbit Score / visuals) with Spatial Master host, OSC page Live computer (host), OSC OUT and OrbitLink_Out; Spatial Master host line in 08; developer section no longer says 127.0.0.1 only. **Bug (confirmed 13:22):** see the next item. An empty or missing host should fall back to 127.0.0.1.
 - 2026-12-01 13:22 · **BUG, Spatial Master host field (blocks all Live → Orbit Score data):** `textedit` outlet 0 sends `text <typed>`; `route bang` passes the whole `text 127.0.0.1` on to `pattr tdhost`, so the host becomes "text 127.0.0.1" (typing 127.0.0.1 + Enter shows `text 127.0.0.1` in the field; an empty Enter leaves `text`). In a set saved before the field existed, `pattr` restores an empty host, so nothing is sent from the start. Fix: `route bang text` (bang → 127.0.0.1, text → its value), and treat an empty or missing value as 127.0.0.1 at load. After the fix, retype 127.0.0.1 in test NOV 2026_windows (it now holds "text"). Spatial Objects / Renderer get the host through `s spat_host`, so they are affected too.
