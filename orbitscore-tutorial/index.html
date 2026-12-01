@@ -130,8 +130,10 @@ a.card:hover{outline:1px solid var(--touch)}
 .card p{font-size:12.5px;margin:0;color:var(--mid)}
 .card.soon{opacity:.55}
 /* the series groups take turns between two soft tints */
-.cards:nth-of-type(odd) .card{background:color-mix(in srgb,var(--card) 91%,var(--drop) 9%)}
-.cards:nth-of-type(even) .card{background:color-mix(in srgb,var(--card) 90%,#6f8fb3 10%)}
+.cards{position:relative;z-index:2}
+.cards .card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent)}
+.cards:nth-of-type(odd) .card{background:color-mix(in srgb,color-mix(in srgb,var(--card) 91%,var(--drop) 9%) 94%,transparent)}
+.cards:nth-of-type(even) .card{background:color-mix(in srgb,color-mix(in srgb,var(--card) 90%,#6f8fb3 10%) 94%,transparent)}
 :root[data-view="classic"] .cards .card{background:var(--card)}
 .hp{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--mid);margin-bottom:26px}
 .flow{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:22px 0 10px}
