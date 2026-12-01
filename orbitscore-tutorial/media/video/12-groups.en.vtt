@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll put objects in a group.
+
+2
+00:00:06.150 --> 00:00:12.750
+In OBJECT EDITOR, hold Shift and select several objects in the list.
+
+3
+00:00:13.150 --> 00:00:18.750
+Then press + GROUP. The group sits at the top, with its members under it.
+
+4
+00:00:19.150 --> 00:00:24.750
+Click the group's row to select its members and open the group panel.
+
+5
+00:00:25.150 --> 00:00:35.750
+POSITION moves the whole formation at once: X right, Y up, Z back.
+
+6
+00:00:36.150 --> 00:00:43.750
+ROTATE turns it,
+
+7
+00:00:44.150 --> 00:00:49.750
+and SCALE resizes it. This places the members; it is not a movement.
+
+8
+00:00:50.150 --> 00:01:01.750
+MOTION works as it does for an object. The whole formation travels along the figure, and each member keeps its own motion.
+
+9
+00:01:02.150 --> 00:01:09.750
+A group's motion runs in Live, and is saved in the Live set with its members.
+
+10
+00:01:10.150 --> 00:01:14.750
+RESET takes position, rotation and scale back to none.
+
+11
+00:01:15.150 --> 00:01:19.750
+Next time, we'll save layouts as scenes. Thank you.
