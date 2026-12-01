@@ -330,6 +330,12 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
 :root[data-view="classic"] ::selection{background:var(--ink);color:var(--bg)}
 .osnav .vw{margin-left:14px}
 .osnav .vw+.lng{margin-left:4px}
+
+/* soft scrollbars */
+nav.side,nav.toc,.side,.srch-r{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 18%,transparent) transparent}
+nav.side::-webkit-scrollbar,.side::-webkit-scrollbar{width:6px}
+nav.side::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px}
+nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
 </style>
 <script>try{if(localStorage.getItem('orbit-score-view')==='classic')document.documentElement.dataset.view='classic';}catch(e){}</script>
 </head>
