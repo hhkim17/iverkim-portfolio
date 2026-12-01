@@ -732,6 +732,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>Send Position · Send Settings</td><td>Turn the positions (<code>x y z</code>, <code>az el dist</code>) or the setting channels (<code>o1_motion</code>, <code>o1_rate</code> …) on and off. Greyed out while the inputs carry no such values</td></tr>
     <tr><td>Send POP Color</td><td>A point's <code>Color</code> sets its object's track colour in Live. Off by default, because the colour is saved in the set. Greyed out when the POP has no <code>Color</code></td></tr>
     <tr><td>Scene List From</td><td>An OrbitLink_In. Fills the scene menu, and gives the viewer the track names</td></tr>
+    <tr><td>Orbit Score Host · Orbit Score Set Port</td><td>Where positions are sent: 127.0.0.1 and 9011 on the same computer; the audio computer's address on two computers</td></tr>
   </table></div>
   <p>The viewer has one row per object with its track name and what is sent for it (<span class="mono">sends position</span>, <span class="mono">sends az el dist</span> or <span class="mono">settings only</span>), and scrolls like OrbitLink_In's. Values it cannot use are shown in orange and in Send Status: <span class="mono">unknown: pos_x</span> means a channel name it does not know, <span class="mono">needs x y z: o2</span> means only part of a position arrived.</p>
   <p>While positions arrive, the objects follow them and their motion and position are locked in the editor. About 1.5 s after the stream stops, they return to their own motion. Received positions are not saved in the set.</p>
@@ -776,9 +777,9 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <li>On the visuals computer, find its IP address (for example 192.168.0.20).</li>
     <li>On the audio computer, <strong>LOG</strong> tab → <strong>OSC OUT</strong>: set the host to that address and the port to 9010, then turn it ON.</li>
     <li>On the visuals computer, drop in <code>OrbitLink_In.tox</code>, or listen on port 9010 in any OSC software. Status shows <em>3 objects · live</em> once data arrives.</li>
-    <li>To move objects from the visuals computer, send <code>/orbit/set/n/pos</code> to the audio computer's address, port 9011.</li>
+    <li>To move objects from the visuals computer, use <code>OrbitLink_Out.tox</code>: Orbit Out page → <strong>Orbit Score Host</strong> = the audio computer's address, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> to the same address and port.</li>
   </ol>
-  <p>For shows, use a wired network rather than Wi-Fi, and allow UDP 9010 and 9011 through the firewall on both computers.</p>
+  <p>Both computers must be on the same network; for shows, wired is steadier than Wi-Fi. Allow TouchDesigner through the firewall on both (on macOS, answer Allow when asked).</p>
 </section>
 
 <!-- 07 -->
@@ -1282,6 +1283,7 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <tr><td>Send Position · Send Settings</td><td>위치(<code>x y z</code>, <code>az el dist</code>)와 설정 채널(<code>o1_motion</code>, <code>o1_rate</code> …)을 켜고 끕니다. 입력에 해당 값이 없으면 회색으로 비활성화됩니다</td></tr>
     <tr><td>Send POP Color</td><td>점의 <code>Color</code>로 해당 오브젝트의 Live 트랙 색을 바꿉니다. 색은 세트에 저장되므로 기본은 꺼져 있습니다. POP에 <code>Color</code>가 없으면 비활성화됩니다</td></tr>
     <tr><td>Scene List From</td><td>OrbitLink_In을 지정합니다. 씬 메뉴를 채우고, 뷰어에 트랙 이름을 표시합니다</td></tr>
+    <tr><td>Orbit Score Host · Orbit Score Set Port</td><td>위치를 보낼 곳. 같은 컴퓨터면 127.0.0.1과 9011, 두 대면 오디오 컴퓨터 주소</td></tr>
   </table></div>
   <p>뷰어에는 오브젝트마다 한 줄씩 트랙 이름과 보내는 값의 종류(<span class="mono">sends position</span>, <span class="mono">sends az el dist</span>, <span class="mono">settings only</span>)가 표시되며, OrbitLink_In처럼 스크롤됩니다. 쓸 수 없는 값은 주황색으로, 그리고 Send Status에 표시됩니다. <span class="mono">unknown: pos_x</span>는 알 수 없는 채널 이름, <span class="mono">needs x y z: o2</span>는 위치 값 일부만 들어왔다는 뜻입니다.</p>
   <p>위치를 받는 동안 오브젝트는 그 위치를 따르며, 에디터에서 움직임과 위치가 잠깁니다. 전송이 멈추면 약 1.5초 뒤 원래 움직임으로 돌아갑니다. 받은 위치는 세트에 저장되지 않습니다.</p>
@@ -1326,9 +1328,9 @@ footer{font:400 11px/1.6 var(--f-title);letter-spacing:.04em;color:var(--mid);bo
     <li>비주얼 컴퓨터의 IP 주소를 확인합니다(예: 192.168.0.20).</li>
     <li>오디오 컴퓨터에서 <strong>LOG</strong> 탭 → <strong>OSC OUT</strong>의 호스트를 그 주소로, 포트를 9010으로 두고 ON으로 켭니다.</li>
     <li>비주얼 컴퓨터에 <code>OrbitLink_In.tox</code>를 넣거나, 다른 OSC 프로그램에서 9010번 포트를 받습니다. 데이터가 들어오면 Status에 <em>3 objects · live</em>가 표시됩니다.</li>
-    <li>비주얼 컴퓨터에서 오브젝트를 움직이려면 오디오 컴퓨터 주소의 9011번 포트로 <code>/orbit/set/n/pos</code>를 보냅니다.</li>
+    <li>비주얼 컴퓨터에서 오브젝트를 움직이려면 <code>OrbitLink_Out.tox</code>의 Orbit Out 페이지에서 <strong>Orbit Score Host</strong>를 오디오 컴퓨터 주소로, <strong>Orbit Score Set Port</strong>를 9011로 두고 Send Enable을 켭니다. 다른 프로그램은 같은 주소와 포트로 <code>/orbit/set/n/pos</code>를 보내면 됩니다.</li>
   </ol>
-  <p>공연에서는 Wi-Fi보다 유선 네트워크를 쓰고, 두 컴퓨터 모두 방화벽에서 UDP 9010, 9011을 허용하세요.</p>
+  <p>두 컴퓨터는 같은 네트워크에 있어야 하고, 공연에서는 Wi-Fi보다 유선이 안정적입니다. 두 컴퓨터 모두 방화벽에서 TouchDesigner를 허용하세요(macOS에서는 묻는 창에서 허용).</p>
 </section>
 
 <!-- 07 -->
