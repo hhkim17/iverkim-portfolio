@@ -48,3 +48,5 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 - 2026-11-28 · Device table: Box Y = height (Y, up), Box Z = depth (Z, front–back); a plane uses Length and Box Z. Motion numbers 0–7 confirmed.
 - 2026-11-28 · Orbit In viewer wording: "position: Orbit Score / position: Orbit Out" (06).
 - 2026-11-28 · Rotation dials confirmed: Rot X = RX, Rotate = RY, Tilt = RZ; the device table now lists them in the device's order (08).
+
+- 2026-12-01 · Accent colour is VIOLET #7B61FF on every page (--drop), the same purple as the video markings; text on it is white. Orange in screenshots is the apps' own UI, not markings.

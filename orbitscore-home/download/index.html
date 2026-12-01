@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Roboto:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
 <style>:root{
   --sheet:#dcdfea; --bg:#eef0f5; --card:#e7e9f0; --ink:#0f0f0f; --mid:#6e7380; --faint:#b9bdca; --hair:#d3d7e1; --fill:#e1e4ec;
-  --btn:#c8ccda; --on:#888d99; --drop:#f5ad2b; --tint:#9eb8de;
+  --btn:#c8ccda; --on:#888d99; --drop:#7b61ff; --tint:#9eb8de;
   --l:#7da2f2; --r:#f08a7a;
   --f-mono:"PT Mono",ui-monospace,Menlo,Consolas,"Noto Sans KR",monospace;
   --f-title:"Roboto",system-ui,sans-serif;
@@ -32,7 +32,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--sheet) var(--grad) fixed;color:var(--ink);font:300 13px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
-::selection{background:var(--drop);color:#0f0f0f}
+::selection{background:var(--drop);color:#fff}
 /* behind everything: four sound objects drifting slowly, as in the tool's 3D view; each has its own centre across the width so they never all gather on one side */
 .orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .ob{position:absolute;left:var(--x,50%);top:var(--y,52%);animation:obx var(--d) ease-in-out infinite alternate;animation-delay:var(--o)}
