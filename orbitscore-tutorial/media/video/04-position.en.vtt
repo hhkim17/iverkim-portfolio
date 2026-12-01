@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll place an object.
+
+2
+00:00:06.150 --> 00:00:11.750
+In OBJECT EDITOR, the canvas shows the space from above: you in the centre, the front at the top.
+
+3
+00:00:12.150 --> 00:00:19.750
+The ball at the top right switches to a top, front or side view.
+
+4
+00:00:20.150 --> 00:00:29.750
+Set MOTION to STATIC, so the object stays where you put it. Then drag its point on the canvas.
+
+5
+00:00:30.150 --> 00:00:38.750
+The numbers at the top show where it is. AZIMUTH is the direction: 0 is the front, plus is to the left.
+
+6
+00:00:39.150 --> 00:00:46.750
+ELEVATION is the height. 0 is ear level.
+
+7
+00:00:47.150 --> 00:00:53.750
+DISTANCE goes from 0 to 2. 1 is the speaker ring.
+
+8
+00:00:54.150 --> 00:01:01.750
+The button on the right switches the numbers to X, Y and Z.
+
+9
+00:01:02.150 --> 00:01:14.750
+The same position is on the Spatial Object in Live, as the Azimuth, Elevation and Distance dials. You can automate them like any other parameter.
+
+10
+00:01:15.150 --> 00:01:19.750
+Next time, we'll move the object with a pattern. Thank you.
