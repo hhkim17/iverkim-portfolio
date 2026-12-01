@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll put the sound in a room.
+
+2
+00:00:06.150 --> 00:00:11.750
+On the SPACE tab, ROOM has five presets.
+
+3
+00:00:12.150 --> 00:00:17.750
+STUDIO and ROOM are small rooms,
+
+4
+00:00:18.150 --> 00:00:22.750
+HALL is larger,
+
+5
+00:00:23.150 --> 00:00:28.750
+and CATHEDRAL has a long reverb.
+
+6
+00:00:29.150 --> 00:00:36.750
+The 3D view draws the room as a box. Reverb spreads from the object as a round wave.
+
+7
+00:00:37.150 --> 00:00:43.750
+Drag a value up or down to change it. Reverb has a time and an amount.
+
+8
+00:00:44.150 --> 00:00:50.750
+WALLS sets the width of the room, and the whole room grows with it.
+
+9
+00:00:51.150 --> 00:00:56.750
+DEPTH and HEIGHT change its shape.
+
+10
+00:00:57.150 --> 00:01:02.750
+Ear height is about 1.2 metres seated, and 1.6 standing.
+
+11
+00:01:03.150 --> 00:01:09.750
+Each object has its own ROOM amount under SOUND, from 0 to 200 percent.
+
+12
+00:01:10.150 --> 00:01:14.750
+0 keeps it dry. 100 is the normal share.
+
+13
+00:01:15.150 --> 00:01:19.750
+Next time, we'll look at distance. Thank you.
