@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll make a setting move by itself, with a modulator.
+
+2
+00:00:06.150 --> 00:00:12.750
+Select an object, and press MODULATORS at the top right of the settings.
+
+3
+00:00:13.150 --> 00:00:20.750
+A palette of waves opens: sine, triangle, ramp up, ramp down, square and random.
+
+4
+00:00:21.150 --> 00:00:29.750
+Drag a wave onto a slider. Here, a sine wave goes on RY, the turn of the box.
+
+5
+00:00:30.150 --> 00:00:39.750
+Now the box turns back and forth by itself. The band in the slider shows the stretch it sweeps.
+
+6
+00:00:40.150 --> 00:00:51.750
+Click the wave button inside the slider to open its window. Set the speed in Hz, how far it swings, an offset, and the phase.
+
+7
+00:00:52.150 --> 00:00:59.750
+REMOVE takes the modulator off. A right-click on the wave button does the same.
+
+8
+00:01:00.150 --> 00:01:07.750
+A modulator on the position moves the object. Here, a ramp sweeps its azimuth.
+
+9
+00:01:08.150 --> 00:01:14.750
+Modulators run in Live, and are saved in the Live set with the object.
+
+10
+00:01:15.150 --> 00:01:19.750
+Next time, we'll set up speakers. Thank you.
