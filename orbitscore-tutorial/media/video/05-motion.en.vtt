@@ -26,7 +26,7 @@ The middle button opens the list of patterns.
 
 7
 00:00:28.150 --> 00:00:35.750
-Choose CIRCLE and the object circles around its own position. The dotted line is its path.
+Choose CIRCLE, and the object circles around you, at its distance and height. The dotted line is its path.
 
 8
 00:00:36.150 --> 00:00:43.750
@@ -46,7 +46,7 @@ Let's look at the other patterns. FIG 8 draws a figure eight,
 
 12
 00:01:02.150 --> 00:01:07.750
-SPIRAL a spiral,
+SPIRAL circles you, rising and sinking,
 
 13
 00:01:08.150 --> 00:01:13.750
@@ -62,11 +62,11 @@ CHAOS never repeats its path, and now and then passes very close.
 
 16
 00:01:27.150 --> 00:01:34.750
-AZ, EL and DIST below set the centre of the movement. Let's move it to the side.
+AZ, EL and DIST below set the direction, height and distance of the motion. Let's raise it.
 
 17
 00:01:35.150 --> 00:01:40.750
-Now the object circles off to the side. Listen on headphones.
+Now it circles above your head. Listen on headphones.
 
 18
 00:01:41.150 --> 00:01:45.750

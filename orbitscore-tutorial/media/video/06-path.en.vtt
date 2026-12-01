@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll draw a path for an object.
+
+2
+00:00:06.150 --> 00:00:11.750
+In OBJECT EDITOR, select an object and press PATH under MOTION.
+
+3
+00:00:12.150 --> 00:00:18.750
+Press EDIT PATH. The points open for editing, and the button now reads SAVE PATH.
+
+4
+00:00:19.150 --> 00:00:33.750
+Click on the canvas to add points. Each click adds one at the end of the path, and the object follows them in time with the song.
+
+5
+00:00:34.150 --> 00:00:41.750
+Drag a point to move it. Right-click a point to delete it.
+
+6
+00:00:42.150 --> 00:00:49.750
+PATH LENGTH is how many bars one pass takes. Here, four bars.
+
+7
+00:00:50.150 --> 00:00:57.750
+LOOP starts again, PING-PONG comes back, and ONCE stops at the end. CLOSED LOOP joins the last point to the first.
+
+8
+00:00:58.150 --> 00:01:05.750
+The object moves only while the song plays, and it is at the same point every time the song reaches the same bar.
+
+9
+00:01:06.150 --> 00:01:14.750
+Press SAVE PATH when you are done. The path stays with the object, even if you switch to a pattern.
+
+10
+00:01:15.150 --> 00:01:19.750
+Next time, we'll change the shape of a sound. Thank you.
