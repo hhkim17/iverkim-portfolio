@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll look at the shape of a sound and how it turns.
+
+2
+00:00:06.150 --> 00:00:09.750
+Pick an object.
+
+3
+00:00:10.150 --> 00:00:13.750
+Below MOTION, choose a shape under SHAPE, Type.
+
+4
+00:00:14.150 --> 00:00:19.750
+POINT is a sound from a single point.
+
+5
+00:00:20.150 --> 00:00:25.750
+LINE spreads the sound along a line,
+
+6
+00:00:26.150 --> 00:00:31.750
+BOX fills a box,
+
+7
+00:00:32.150 --> 00:00:37.750
+and PLANE spreads it over a flat surface.
+
+8
+00:00:38.150 --> 00:00:43.750
+A box gets its size from X, Y and Z. A line uses LENGTH.
+
+9
+00:00:44.150 --> 00:00:50.750
+CENTER always faces the listener. FIXED keeps its angle.
+
+10
+00:00:51.150 --> 00:00:56.750
+RX, RY and RZ turn the shape.
+
+11
+00:00:57.150 --> 00:01:03.750
+Set the menu below to SPIN and it keeps turning.
+
+12
+00:01:04.150 --> 00:01:09.750
+RANDOM drifts slowly, and LFO swings back and forth.
+
+13
+00:01:10.150 --> 00:01:14.750
+RANGE is how far it turns, RATE is how fast.
+
+14
+00:01:15.150 --> 00:01:19.750
+Next time, we'll look at modulators. Thank you.
