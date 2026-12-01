@@ -520,10 +520,10 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <table>
     <thead><tr><th>Pattern</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>CIRCLE</td><td>Circles around its position.</td></tr>
-      <tr><td>FIG 8</td><td>Moves in a figure eight.</td></tr>
-      <tr><td>SPIRAL</td><td>Moves in a spiral.</td></tr>
-      <tr><td>PING</td><td>Goes back and forth.</td></tr>
+      <tr><td>CIRCLE</td><td>Circles around you, at its distance and height.</td></tr>
+      <tr><td>FIG 8</td><td>Swings in a figure eight around its direction.</td></tr>
+      <tr><td>SPIRAL</td><td>Circles around you and rises and sinks; SIZE sets how far.</td></tr>
+      <tr><td>PING</td><td>Swings back and forth around its direction.</td></tr>
       <tr><td>RANDOM</td><td>Wanders smoothly around its position.</td></tr>
       <tr><td>CHAOS</td><td>Smooth, never repeats, and sometimes passes close to the listener.</td></tr>
     </tbody>
@@ -536,22 +536,22 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <figcaption>FIG. 5.4 · RATE (speed) and SIZE (width).</figcaption>
   </figure>
 
-  <h2><span class="n">04</span>Centre position</h2>
-  <p>With a pattern on, a row of three values appears under the buttons: <strong>AZ · EL · DIST</strong>, or <strong>X · Y · Z</strong> when the readout is set to XYZ. It sets the centre the motion moves around, so you can circle a sound off to one side instead of around your head.</p>
+  <h2><span class="n">04</span>Where the motion sits</h2>
+  <p>With a pattern on, a row of three values appears under the buttons: <strong>AZ · EL · DIST</strong>, or <strong>X · Y · Z</strong> when the readout is set to XYZ. They set the direction, height and distance of the motion. CIRCLE and SPIRAL always go round you, at that distance and height; FIG 8 and PING swing around that direction.</p>
   <figure>
     <div class="shot small" style="max-width:312px"><img src="media/c-motion.png?v=1201b" alt="The AZ EL DIST row in the MOTION section" width="596" height="291" loading="lazy"><i class="ring" style="left:0.2%;top:42.6%;width:99.6%;height:17%"></i></div>
     <figcaption>FIG. 5.5 · AZ · EL · DIST set the centre of the motion.</figcaption>
   </figure>
 
   <h2><span class="n">05</span>Editing several objects</h2>
-  <p><kbd>Shift</kbd> or <kbd>Ctrl</kbd> + click (<kbd>Cmd</kbd> on macOS) adds objects to the selection, and a setting then applies to all of them. To repeat one object's motion on another, use <strong>COPY SETTINGS</strong> and <strong>PASTE</strong>. The motion, shape, sound settings and path are copied. The position is not, so each object keeps its own place, and with a pattern on, its own centre.</p>
+  <p><kbd>Shift</kbd> or <kbd>Ctrl</kbd> + click (<kbd>Cmd</kbd> on macOS) adds objects to the selection, and a setting then applies to all of them. To repeat one object's motion on another, use <strong>COPY SETTINGS</strong> and <strong>PASTE</strong>. The motion, shape, sound settings and path are copied. The position is not, so each object keeps its own place.</p>
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
     <li>OBJECT EDITOR → select an object → MOTION.</li>
     <li>Pick a pattern from the list.</li>
     <li>RATE for speed, SIZE for width.</li>
-    <li>AZ · EL · DIST to move the centre.</li>
+    <li>AZ · EL · DIST: direction, height and distance.</li>
   </ol>
   <div class="next"><a href="#04-position"><span class="k">PREVIOUS · 04</span><span class="t">← Position</span></a><a href="#06-path"><span class="k">NEXT · 06</span><span class="t">Drawing a PATH →</span></a></div>
 </article>
@@ -1361,10 +1361,10 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <table>
     <thead><tr><th>패턴</th><th>움직임</th></tr></thead>
     <tbody>
-      <tr><td>CIRCLE</td><td>자기 위치를 중심으로 원을 그리며 돕니다.</td></tr>
-      <tr><td>FIG 8</td><td>8자를 그리며 움직입니다.</td></tr>
-      <tr><td>SPIRAL</td><td>나선을 그리며 움직입니다.</td></tr>
-      <tr><td>PING</td><td>앞뒤로 왔다 갔다 합니다.</td></tr>
+      <tr><td>CIRCLE</td><td>정해진 거리와 높이에서 청취자 둘레를 돕니다.</td></tr>
+      <tr><td>FIG 8</td><td>정해진 방향을 중심으로 8자를 그리며 흔들립니다.</td></tr>
+      <tr><td>SPIRAL</td><td>청취자 둘레를 돌면서 오르내립니다. SIZE가 오르내리는 폭입니다.</td></tr>
+      <tr><td>PING</td><td>정해진 방향을 중심으로 앞뒤로 왔다 갔다 합니다.</td></tr>
       <tr><td>RANDOM</td><td>자기 위치 근처를 부드럽게 떠돕니다.</td></tr>
       <tr><td>CHAOS</td><td>부드럽게 움직이지만 같은 궤적을 되풀이하지 않고, 가끔 청취자 바로 옆을 스쳐 갑니다.</td></tr>
     </tbody>
@@ -1377,22 +1377,22 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <figcaption>그림 5.4 · RATE(속도)와 SIZE(범위).</figcaption>
   </figure>
 
-  <h2><span class="n">04</span>Centre position</h2>
-  <p>패턴을 고르면 버튼 아래에 값 세 개가 있는 줄이 생깁니다. 위치 표시가 AED일 때는 <strong>AZ · EL · DIST</strong>, XYZ일 때는 <strong>X · Y · Z</strong>로 보입니다. 움직임의 중심점을 정하는 값이라, 머리 둘레가 아니라 한쪽 옆에서 원을 그리게 할 수도 있습니다.</p>
+  <h2><span class="n">04</span>Where the motion sits</h2>
+  <p>패턴을 고르면 버튼 아래에 값 세 개가 있는 줄이 생깁니다. 위치 표시가 AED일 때는 <strong>AZ · EL · DIST</strong>, XYZ일 때는 <strong>X · Y · Z</strong>로 보입니다. 움직임의 방향, 높이, 거리를 정하는 값입니다. CIRCLE과 SPIRAL은 언제나 청취자 둘레를 돌고, 이 값은 그 거리와 높이가 됩니다. FIG 8과 PING은 이 방향을 중심으로 흔들립니다.</p>
   <figure>
     <div class="shot small" style="max-width:312px"><img src="media/c-motion.png?v=1201b" alt="MOTION 영역의 AZ EL DIST 줄" width="596" height="291" loading="lazy"><i class="ring" style="left:0.2%;top:42.6%;width:99.6%;height:17%"></i></div>
     <figcaption>그림 5.5 · AZ · EL · DIST로 움직임의 중심을 옮깁니다.</figcaption>
   </figure>
 
   <h2><span class="n">05</span>Editing several objects</h2>
-  <p><kbd>Shift</kbd>나 <kbd>Ctrl</kbd>을 누른 채(macOS는 <kbd>Cmd</kbd>) 클릭하면 오브젝트를 여러 개 고를 수 있고, 이때 바꾼 설정은 고른 오브젝트 모두에 들어갑니다. 한 오브젝트의 움직임을 다른 오브젝트에 똑같이 주고 싶다면 <strong>COPY SETTINGS</strong>로 복사해 <strong>PASTE</strong>로 붙여 넣으세요. 움직임, 모양, 소리 설정과 경로가 똑같아집니다. 위치는 복사되지 않아서 오브젝트가 놓인 자리, 패턴이 있다면 움직임의 중심도 그대로입니다.</p>
+  <p><kbd>Shift</kbd>나 <kbd>Ctrl</kbd>을 누른 채(macOS는 <kbd>Cmd</kbd>) 클릭하면 오브젝트를 여러 개 고를 수 있고, 이때 바꾼 설정은 고른 오브젝트 모두에 들어갑니다. 한 오브젝트의 움직임을 다른 오브젝트에 똑같이 주고 싶다면 <strong>COPY SETTINGS</strong>로 복사해 <strong>PASTE</strong>로 붙여 넣으세요. 움직임, 모양, 소리 설정과 경로가 똑같아집니다. 위치는 복사되지 않아서 오브젝트마다 제자리를 그대로 지킵니다.</p>
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
     <li>OBJECT EDITOR에서 오브젝트를 고르고 MOTION으로</li>
     <li>목록에서 패턴 선택</li>
     <li>RATE로 속도, SIZE로 범위 조절</li>
-    <li>AZ · EL · DIST로 중심 이동</li>
+    <li>AZ · EL · DIST로 방향, 높이, 거리</li>
   </ol>
   <div class="next"><a href="#04-position"><span class="k">PREVIOUS · 04</span><span class="t">← Position</span></a><a href="#06-path"><span class="k">NEXT · 06</span><span class="t">Drawing a PATH →</span></a></div>
 </article>
@@ -1977,7 +1977,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
 {
   const S = [
     [['Getting started','Getting started'], [['01',['What Orbit Score is','What Orbit Score is'],'01-what-it-is',['How it works, and what you can do with it.','어떻게 돌아가는지, 무엇을 할 수 있는지.']],['02',['Install and first sound','Install and first sound'],'02-install',['From download to a sound moving around your head.','설치부터 머리 주위를 도는 첫 소리까지.']],['03',['A tour of the screen','A tour of the screen'],'03-screen',['The view, the sidebar, the timeline, and moving around.','뷰, 사이드바, 타임라인과 화면 조작.']]]],
-    [['Objects','Objects'], [['04',['Position','Position'],'04-position',['Drag, type or automate where an object is.','끌기, 숫자 입력, 오토메이션으로 위치 정하기.']],['05',['Motion patterns','Motion patterns'],'05-motion',['Six patterns, RATE and SIZE, and the centre.','패턴 여섯 가지와 RATE, SIZE, 중심 옮기기.']],['06',['Drawing a PATH','Drawing a PATH'],'06-path',['Draw a route on the canvas and let the song carry the object along it.','캔버스에 경로를 그리고, 곡을 따라 오브젝트가 그 길을 가게 하기.']],['07',['Shape and rotation','Shape and rotation'],'07-shape',['Lines, boxes and planes instead of points, and how they turn.','점 대신 선, 상자, 면. 그리고 회전.']],['08',['Modulators','Modulators'],'08-modulators',['Drop a wave on a slider and the setting moves by itself.','슬라이더에 파형을 떨어뜨리면 값이 스스로 움직입니다.']]]],
+    [['Objects','Objects'], [['04',['Position','Position'],'04-position',['Drag, type or automate where an object is.','끌기, 숫자 입력, 오토메이션으로 위치 정하기.']],['05',['Motion patterns','Motion patterns'],'05-motion',['Six patterns, RATE and SIZE.','패턴 여섯 가지와 RATE, SIZE.']],['06',['Drawing a PATH','Drawing a PATH'],'06-path',['Draw a route on the canvas and let the song carry the object along it.','캔버스에 경로를 그리고, 곡을 따라 오브젝트가 그 길을 가게 하기.']],['07',['Shape and rotation','Shape and rotation'],'07-shape',['Lines, boxes and planes instead of points, and how they turn.','점 대신 선, 상자, 면. 그리고 회전.']],['08',['Modulators','Modulators'],'08-modulators',['Drop a wave on a slider and the setting moves by itself.','슬라이더에 파형을 떨어뜨리면 값이 스스로 움직입니다.']]]],
     [['Space','Space'], [['09',['Speakers','Speakers'],'09-speakers',['From headphones to a speaker layout: outputs, test and panning.','헤드폰에서 스피커로: 출력 연결, 테스트, 패닝.']],['10',['Room','Room'],'10-room',['One shared room: presets, reverb, reflections and how much each object gets.','모두가 함께 쓰는 방: 프리셋, 리버브, 반사음, 오브젝트별 양.']],['11',['Distance','Distance'],'11-distance',['Air, far and near, Doppler, and the object\'s own sound switches.','공기, 멀고 가까움, 도플러, 오브젝트별 소리 설정.']]]],
     [['Song structure','Song structure'], [['12',['Groups','Groups'],'12-groups',['Move several objects as one formation, with a motion of its own.','여러 오브젝트를 한 대형으로 묶어 함께 움직이기.']],['13',['Scenes','Scenes'],'13-scenes',['Store where everything is, recall it, and shape the move between.','배치를 저장하고 불러오기, 그 사이의 전환 다듬기.']],['14',['Timeline and AUTO SCENE','Timeline and AUTO SCENE'],'14-timeline',['The bar that follows the song, and scenes that change by themselves.','곡을 따라가는 막대와, 저절로 바뀌는 씬.']],['15',['Morph pad','Morph pad'],'15-morph',['Blend between scenes by hand.','손으로 씬 사이를 섞기.']]]],
     [['Visuals','Visuals'], [['16',['Orbit Link','Orbit Link'],'16-orbit-link',['Send positions, levels and colours to visuals, and receive positions back.','위치, 레벨, 색을 비주얼로 보내고, 위치를 받아 오기.']]]],
