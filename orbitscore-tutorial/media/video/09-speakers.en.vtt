@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.750
+Hello. This time, we'll play the set on speakers.
+
+2
+00:00:04.150 --> 00:00:08.750
+The same set plays on speakers. You need one output for each speaker.
+
+3
+00:00:09.150 --> 00:00:15.750
+In Live's audio settings, open Output Config and turn on every output pair your speakers use.
+
+4
+00:00:16.150 --> 00:00:22.750
+Make an empty audio track named ORBIT RENDER, and put the Spatial Renderer on it.
+
+5
+00:00:23.150 --> 00:00:26.750
+In Orbit Score, open the SPEAKERS tab.
+
+6
+00:00:27.150 --> 00:00:33.750
+Pick your speaker layout. The speakers appear in the 3D view right away.
+
+7
+00:00:34.150 --> 00:00:39.750
+SET UP OUTPUTS makes the output tracks in Live for you.
+
+8
+00:00:40.150 --> 00:00:43.750
+Do it again whenever you change the layout.
+
+9
+00:00:44.150 --> 00:00:48.750
+On the LIVE tab, set MONITOR to SPEAKERS.
+
+10
+00:00:49.150 --> 00:00:56.750
+TEST plays a short noise on each speaker in turn. AUTO walks through them all.
+
+11
+00:00:57.150 --> 00:01:01.750
+If the wrong speaker plays, fix it in the output map.
+
+12
+00:01:02.150 --> 00:01:07.750
+The SPACE tab sets the panning: VBAP, DBAP, AMBI or WFS.
+
+13
+00:01:08.550 --> 00:01:11.900
+Next time, we'll add a room. Thank you.
+
