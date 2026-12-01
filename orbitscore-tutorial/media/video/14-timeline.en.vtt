@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll look at the timeline and AUTO SCENE.
+
+2
+00:00:06.150 --> 00:00:12.750
+The bar under the view follows your arrangement in Live: one lane per object, one square per bar.
+
+3
+00:00:13.150 --> 00:00:19.750
+Dark squares are the active scene's stretch. The orange line is the playhead.
+
+4
+00:00:20.150 --> 00:00:27.750
+Each scene has a locator. ▶ next to its name recalls the scene and jumps there.
+
+5
+00:00:28.150 --> 00:00:34.750
+⚑+ adds a locator at the playhead. |◀ goes back to the start.
+
+6
+00:00:35.150 --> 00:00:43.750
+Turn on AUTO SCENE, and each scene is applied when the playhead reaches its locator.
+
+7
+00:00:44.150 --> 00:00:51.750
+Now the layout changes with the song.
+
+8
+00:00:52.150 --> 00:00:59.750
+With Quantize, the timeline also shows what comes next.
+
+9
+00:01:00.150 --> 00:01:07.750
+Turn AUTO SCENE off to place the objects by hand again.
+
+10
+00:01:08.150 --> 00:01:14.750
+While the morph pad is on, AUTO SCENE pauses.
+
+11
+00:01:15.150 --> 00:01:19.750
+Next time, we'll blend scenes with the morph pad. Thank you.
