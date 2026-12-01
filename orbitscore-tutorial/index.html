@@ -69,7 +69,7 @@ kbd{background:var(--card);border:1px solid var(--faint);border-bottom-width:2px
 strong{font-weight:500}
 img{display:block;max-width:100%;height:auto}
 
-.page{position:relative;z-index:1;display:grid;grid-template-columns:232px minmax(0,1fr);gap:8px;max-width:1240px;margin:0 auto;padding:8px}
+.page{position:relative;z-index:1;display:grid;grid-template-columns:224px minmax(0,1fr);gap:8px;max-width:1336px;margin:0 auto;padding:8px}
 nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;padding:24px 14px 40px}
 .brand{display:block;line-height:0;margin:0 0 10px}
 .logo{width:100px;filter:invert(1)}
@@ -90,8 +90,8 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 .toc span{opacity:.6}
 .toc a.on{color:var(--drop)}.toc a.on b{color:var(--drop)}
 
-main{min-width:0;background:color-mix(in srgb,var(--bg) 32%,transparent);border-radius:12px;padding:56px clamp(20px,6vw,88px) 120px}
-.col{max-width:680px;margin:0 auto}
+main{min-width:0;background:color-mix(in srgb,var(--bg) 32%,transparent);border-radius:12px;padding:48px clamp(20px,5vw,72px) 120px}
+.col{max-width:760px;margin:0 auto}
 .cap{font:400 11px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--mid);text-transform:uppercase;margin:0 0 14px}
 .cap .d{color:var(--drop)}
 h1{font:300 clamp(26px,3.6vw,34px)/1.12 var(--f-body);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
@@ -240,6 +240,18 @@ nav.side,nav.toc,.side,.srch-r{scrollbar-width:thin;scrollbar-color:color-mix(in
 nav.side::-webkit-scrollbar,.side::-webkit-scrollbar{width:6px}
 nav.side::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px}
 nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
+
+/* video player: captions on/off, Korean/English */
+figure.vid{margin:26px 0 30px}
+figure.vid video{width:100%;height:auto;display:block;border-radius:10px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;font-size:.95em;line-height:1.45;background:rgba(15,15,15,.72);color:#fff}
+.vbar{display:flex;align-items:center;gap:10px;margin-top:10px;font:400 10.5px/1 var(--f-mono);letter-spacing:.08em}
+.vbar button{font:inherit;letter-spacing:inherit;cursor:pointer;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px}
+.vbar button[aria-pressed="true"]{background:var(--drop);border-color:var(--drop);color:#fff}
+.vbar .vlang{display:inline-flex;gap:4px}
+.vbar .vlen{margin-left:auto;color:var(--mid)}
+:root[data-view="classic"] figure.vid video{border-radius:0;box-shadow:none}
+:root[data-view="classic"] .vbar button[aria-pressed="true"]{color:var(--bg)}
 </style>
 <script>try{if(localStorage.getItem('orbit-score-view')==='classic')document.documentElement.dataset.view='classic';}catch(e){}</script>
 </head>
@@ -309,9 +321,6 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
 
   <p>All features at a glance: <a href="/orbitscore/overview/">Overview</a>.</p>
 
-  <h2><span class="n">02</span>The series</h2>
-  <p>Sixteen short posts in five parts, one feature each, with a short video to go with each one.</p>
-  <div class="seriesInPost"></div>
   <div class="next"><span></span><a href="#02-install"><span class="k">NEXT · 02</span><span class="t">Install and first sound →</span></a></div>
 </article>
 
@@ -485,6 +494,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <p class="cap">05 <span class="d">·</span> Objects</p>
   <h1>Motion patterns</h1>
   <p class="lede">An object can stay still, follow a pattern, or follow a path you draw. Here: the six patterns, RATE and SIZE.</p>
+  <figure class="vid" data-video="05-motion"><video controls playsinline preload="metadata" poster="media/video/05-motion.jpg" width="1920" height="1080"><source src="media/video/05-motion.mp4" type="video/mp4"><track kind="subtitles" srclang="ko" label="한국어" src="media/video/05-motion.ko.vtt"><track kind="subtitles" srclang="en" label="English" src="media/video/05-motion.en.vtt"></video><figcaption class="vbar"><button type="button" class="vcc" aria-pressed="true">Captions</button><span class="vlang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span><span class="vlen">1:46</span></figcaption></figure>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg?v=1201b" alt="Dotted motion figures of several objects in the object editor" width="636" height="820" loading="lazy"></div>
     <figcaption>FIG. 5.1 · Each pattern leaves a dotted figure in the object's colour.</figcaption>
@@ -1151,9 +1161,6 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
 
   <p>전체 기능은 <a href="/orbitscore/overview/">Overview</a>에 정리되어 있습니다.</p>
 
-  <h2><span class="n">02</span>The series</h2>
-  <p>모두 열여섯 편, 다섯 묶음입니다. 편마다 기능 하나를 다루고 짧은 영상이 함께 올라갑니다.</p>
-  <div class="seriesInPost"></div>
   <div class="next"><span></span><a href="#02-install"><span class="k">NEXT · 02</span><span class="t">Install and first sound →</span></a></div>
 </article>
 
@@ -1325,6 +1332,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <p class="cap">05 <span class="d">·</span> Objects</p>
   <h1>Motion patterns</h1>
   <p class="lede">오브젝트는 제자리에 있을 수도 있고, 정해진 패턴이나 직접 그린 경로를 따라 움직일 수도 있습니다. 여기서는 패턴 여섯 가지와 RATE, SIZE를 다룹니다.</p>
+  <figure class="vid" data-video="05-motion"><video controls playsinline preload="metadata" poster="media/video/05-motion.jpg" width="1920" height="1080"><source src="media/video/05-motion.mp4" type="video/mp4"><track kind="subtitles" srclang="ko" label="한국어" src="media/video/05-motion.ko.vtt"><track kind="subtitles" srclang="en" label="English" src="media/video/05-motion.en.vtt"></video><figcaption class="vbar"><button type="button" class="vcc" aria-pressed="true">자막</button><span class="vlang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span><span class="vlen">1:46</span></figcaption></figure>
   <figure>
     <div class="shot" style="max-width:440px"><img src="media/c-canvas.jpg?v=1201b" alt="오브젝트 에디터에 그려진 여러 오브젝트의 점선 궤적" width="636" height="820" loading="lazy"></div>
     <figcaption>그림 5.1 · 패턴을 주면 오브젝트 색깔의 점선으로 궤적이 그려집니다.</figcaption>
@@ -2135,5 +2143,26 @@ s.addEventListener('change',sync);sync();setTimeout(sync,0);})();</script>
 <script>(function(){var r=document.documentElement,b=[].slice.call(document.querySelectorAll('.osnav .vw button'));
 function sync(){var v=r.dataset.view==='classic'?'classic':'color';b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false');});var s=document.getElementById('viewSel');if(s)s.value=v;}
 b.forEach(function(x){x.addEventListener('click',function(){if(x.dataset.v==='classic')r.dataset.view='classic';else delete r.dataset.view;try{localStorage.setItem('orbit-score-view',x.dataset.v);}catch(e){}sync();});});sync();})();</script>
+<script>(function(){
+  // video players: captions on/off and the caption language; the language starts as the page's and follows it
+  var pref=null;
+  function pageLang(){return document.documentElement.lang==='ko'?'ko':'en';}
+  function apply(fig){
+    var v=fig.querySelector('video'),on=fig.dataset.cc!=='off',l=pref||pageLang();
+    for(var i=0;i<v.textTracks.length;i++){var tr=v.textTracks[i];tr.mode=(on&&tr.language===l)?'showing':'disabled';}
+    fig.querySelector('.vcc').setAttribute('aria-pressed',on?'true':'false');
+    fig.querySelectorAll('.vlang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});
+  }
+  var figs=[].slice.call(document.querySelectorAll('figure.vid'));
+  figs.forEach(function(fig){
+    fig.querySelector('.vcc').addEventListener('click',function(){fig.dataset.cc=fig.dataset.cc==='off'?'on':'off';apply(fig);});
+    fig.querySelectorAll('.vlang button').forEach(function(b){b.addEventListener('click',function(){pref=b.dataset.l;fig.dataset.cc='on';figs.forEach(apply);});});
+    var v=fig.querySelector('video');v.addEventListener('loadedmetadata',function(){apply(fig);});
+    apply(fig);
+  });
+  new MutationObserver(function(){figs.forEach(apply);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  // only one plays at a time; a hidden language's player stops
+  figs.forEach(function(fig){fig.querySelector('video').addEventListener('play',function(e){figs.forEach(function(o){var w=o.querySelector('video');if(w!==e.target)w.pause();});});});
+})();</script>
 </body>
 </html>

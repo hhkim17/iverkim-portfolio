@@ -87,9 +87,9 @@ pre code{background:none;padding:0}
 img{max-width:100%;height:auto;display:block}
 strong{font-weight:500}
 
-.page{display:grid;grid-template-columns:208px minmax(0,1fr);gap:8px;max-width:1336px;margin:0 auto;padding:8px}
+.page{display:grid;grid-template-columns:224px minmax(0,1fr);gap:8px;max-width:1336px;margin:0 auto;padding:8px}
 /* sidebar = the tool's right panel */
-nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;padding:22px 12px 36px}
+nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;padding:24px 14px 40px}
 .brand{font:400 21px/1 var(--f-title);letter-spacing:.42em;margin:0 0 10px}
 .pname{display:block;height:15px;width:auto;color:var(--ink);margin-top:14px;margin-bottom:6px}  /* "orbitscore" in the dot letters */
 .status{font:400 9.5px/1.6 var(--f-title);letter-spacing:.06em;color:var(--mid);margin-top:2px}
@@ -116,7 +116,7 @@ nav.side{position:sticky;top:8px;height:calc(100vh - 16px);overflow-y:auto;paddi
 main[lang="ko"]{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
 main[lang="ko"] h3{font-family:inherit}
 
-main{padding:40px 56px 120px;min-width:0;background:color-mix(in srgb,var(--bg) 28%,transparent);border-radius:12px}
+main{padding:48px clamp(20px,5vw,72px) 120px;min-width:0;background:color-mix(in srgb,var(--bg) 28%,transparent);border-radius:12px}
 .ov-logo{display:flex;justify-content:center;margin:34px 0 38px}
 .ov-hero{position:relative;margin-top:24px;max-width:480px;margin-left:auto;margin-right:auto}
 .ov-hero .ov-logo h1{width:36%}
@@ -154,7 +154,7 @@ h5{font:500 11.5px/1.5 var(--f-body);margin:18px 0 6px;color:var(--mid)}
 h3 .mono{font-weight:400}
 p{margin:0 0 12px}
 /* one measure for everything in a section, so text, pictures, tables and cards share the same right edge */
-main section{max-width:800px;margin-left:auto;margin-right:auto}
+main section{max-width:760px;margin-left:auto;margin-right:auto}
 ul,ol{padding-left:20px;margin:0 0 14px}
 li{margin:3px 0}
 figure{margin:22px 0 28px;padding:14px 0;position:relative}
