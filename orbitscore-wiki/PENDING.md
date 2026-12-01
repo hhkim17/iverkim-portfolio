@@ -27,6 +27,7 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 ## Done
 
+- 2026-12-01 · **PLANE and modulators:** on a PLANE a modulator on BOX Y (height) does not act; it is kept and works again when the object is a BOX. Going back from PLANE to BOX restores the box's previous height (before: always 0.6). Worth a line in the modulators section, next to the XYZ / AED note. (Cause of the "1 Pad still a thin box" report: its BOX Y modulator.)
 - 2026-12-01 · 3D view: a PLANE is drawn as a flat sheet with its outline lying in the sheet (no thickness), so it no longer reads as a thin box. **Screenshot:** any 3D-view picture with a plane.
 - 2026-12-01 · 3D view: the camera can now back off as far as the room needs. Camera Distance's range grows with the room (wheel zoom up to about 1.25 x the distance at which the whole room fits; the slider up to about 1.1 x; without a big room it stays 130 / 66). A CATHEDRAL (25 m) fits at about 132. RESET VIEW in a room larger than 12 m goes to the distance that shows the whole room.
 - 2026-12-01 · Object Editor: the selected object's route is drawn a little stronger (motion figure in larger dots in its full colour, PATH line 2 px, CHAOS trail denser). No text change needed; editor screenshots look slightly different.
