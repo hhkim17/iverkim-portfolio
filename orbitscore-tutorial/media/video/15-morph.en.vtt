@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.750
+Hello. In this video, we'll blend scenes with the morph pad.
+
+2
+00:00:06.150 --> 00:00:11.750
+The pad is at the bottom of the SCENES tab. While it is OFF, it is dimmed.
+
+3
+00:00:12.150 --> 00:00:17.750
+Press OFF next to MORPH PAD, so it reads ON.
+
+4
+00:00:18.150 --> 00:00:24.750
+Each corner holds a scene. Here, Intro and Verse sit on the two bottom corners.
+
+5
+00:00:25.150 --> 00:00:32.750
+Drag the dot to blend. The objects move between the two scenes.
+
+6
+00:00:33.150 --> 00:00:44.750
+Stop halfway, and you get a mix of both. Nothing is overwritten: the scenes stay as they are.
+
+7
+00:00:45.150 --> 00:00:54.750
+While the pad is on, it sets the objects' motion, shape and position, and AUTO SCENE pauses.
+
+8
+00:00:55.150 --> 00:01:02.750
+Press ON again, and the objects glide back to the active scene.
+
+9
+00:01:03.150 --> 00:01:14.750
+In Live, the Spatial Master has Morph A, Morph B and Morph, so you can automate the blend.
+
+10
+00:01:15.150 --> 00:01:19.750
+Next time, we'll send positions to visuals with Orbit Link. Thank you.
