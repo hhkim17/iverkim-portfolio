@@ -771,7 +771,7 @@ const content = {
     {
       title: 'Commercial',
       entries: [
-        { year: '2026', text: 'Smart Life Week 2026 (SLW 2026), hosted by the Seoul Metropolitan Government, interactive booth for the AI MOTION stage, COEX, Seoul, KR' },
+        { year: '2026', text: 'Smart Life Week 2026 (SLW 2026), hosted by the Seoul Metropolitan Government, interactive booth for the AI MOTION stage, COEX, Seoul, KR', note: 'October 2026' },
         { year: '2026', text: 'NCT 10th Anniversary Pop-up \u2039NEO GROUND\u203a, interactive running zone, interactive content development, Pie Factory, Seoul, KR', note: '15\u201323 May 2026', work: 'neo-ground' }
       ]
     },
