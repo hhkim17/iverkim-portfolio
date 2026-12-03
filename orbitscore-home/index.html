@@ -118,6 +118,10 @@ html{scrollbar-gutter:stable}  /* same page width with or without a scrollbar: t
 .ov-illo .il-face{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ov-illo .il-roomg{opacity:.32}:root:not([data-theme="light"]) .ov-illo .il-sh{opacity:.6}}
 
+/* light theme: the white trail lines would vanish on the pale page, so they take the ink colour */
+.ov-illo .il-trail{stroke:color-mix(in srgb,var(--ink) 62%,transparent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ov-illo .il-trail{stroke:#fff}}
+:root[data-theme="dark"] .ov-illo .il-trail{stroke:#fff}
 .lede{max-width:620px;margin:10px auto 0;text-align:center;font-size:18px;line-height:1.6;font-weight:300}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 6px}
 .btn{display:inline-block;font:400 10.5px/1 var(--f-title);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--btn);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:999px;padding:12px 20px}
