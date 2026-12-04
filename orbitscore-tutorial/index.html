@@ -114,6 +114,7 @@ figcaption{font:400 11px/1.55 var(--f-mono);color:var(--mid);margin-top:10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .todo{border:1.5px dashed var(--faint);border-radius:10px;padding:34px 22px;text-align:center;font:400 12px/1.6 var(--f-mono);color:var(--mid)}
 .note{background:var(--card);border-left:2px solid var(--drop);border-radius:0 8px 8px 0;padding:14px 18px;margin:20px 0;font-size:13.5px}
+.note.warn{border-left-color:#d9534f}
 .note b{font:400 10.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--mid);display:block;margin-bottom:6px;text-transform:uppercase}
 table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:13.5px}
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--hair)}
@@ -308,8 +309,8 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
 
   <h2><span class="n">01</span>How it works</h2>
   <p>The sound never leaves Live. A <strong>Spatial Object</strong> on each track places that track in space and decides how it moves. The <strong>Spatial Master</strong> on the Main track switches between headphones (binaural) and speakers and links Live to the screen. For speakers, the <strong>Spatial Renderer</strong> mixes the objects onto your speaker layout.</p>
-  <p>In TouchDesigner, <code>OrbitScore.tox</code> is the screen. It shows where every object is, and when you move one there, the change goes back to its device in Live and is saved with the Live set.</p>
-  <div class="flow" role="img" aria-label="Diagram: each Live track has a Spatial Object; the Spatial Master switches between headphones and speakers, and the Spatial Renderer mixes for speakers; OrbitScore.tox in TouchDesigner shows positions and sends edits back.">
+  <p>In TouchDesigner, <code>Orbit Score 0.9 beta.tox</code> is the screen. It shows where every object is, and when you move one there, the change goes back to its device in Live and is saved with the Live set.</p>
+  <div class="flow" role="img" aria-label="Diagram: each Live track has a Spatial Object; the Spatial Master switches between headphones and speakers, and the Spatial Renderer mixes for speakers; Orbit Score 0.9 beta.tox in TouchDesigner shows positions and sends edits back.">
     <div class="lane"><p class="lt">ABLETON LIVE</p>
       <div class="bx"><b>Track 1 · Spatial Object</b><span>where it is, how it moves</span></div>
       <div class="bx"><b>Track 2 · Spatial Object</b><span>where it is, how it moves</span></div>
@@ -320,7 +321,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     </div>
     <div class="mid">positions<i>⇄</i>edits</div>
     <div class="lane"><p class="lt">TOUCHDESIGNER</p>
-      <div class="bx"><b>OrbitScore.tox</b><span>3D view · object editor · scenes</span></div>
+      <div class="bx"><b>Orbit Score 0.9 beta.tox</b><span>3D view · object editor · scenes</span></div>
     </div>
   </div>
   <figcaption>FIG. 1.2 · Sound stays in Live; TouchDesigner shows the positions and sends your edits back.</figcaption>
@@ -341,18 +342,19 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   </figure>
 
   <h2><span class="n">01</span>What's included</h2>
-  <p><code>OrbitScore M4L</code> holds the Max for Live devices. <code>OrbitScore.tox</code> is the TouchDesigner component.</p>
+  <p>The download has two folders. <code>OrbitScore M4L 0.9 beta</code> holds the Max for Live devices and their <code>support</code> folder. <code>OrbitScore TD 0.9 beta</code> holds <code>Orbit Score 0.9 beta.tox</code>, the TouchDesigner component, with Orbit Link In and Out and an example.</p>
   <div class="note"><b>Give the project its own folder</b>Save your TouchDesigner project (<code>.toe</code>) in a folder of its own, and move the whole folder, not just the file. Orbit Score keeps its backups in that folder.</div>
 
   <h2><span class="n">02</span>Add the devices to Live</h2>
-  <p>In Live's browser, choose <strong>Places → Add Folder…</strong> and pick the <code>OrbitScore M4L</code> folder. The devices now show in the browser.</p>
+  <p>In Live's browser, choose <strong>Places → Add Folder…</strong> and pick the <code>OrbitScore M4L 0.9 beta</code> folder. The devices now show in the browser.</p>
   <figure>
     <div class="two">
-      <div class="shot" style="max-width:272px"><img src="media/live-addfolder.png?v=2" alt="Live's Places list with OrbitScore M4L added, above Add Folder…" width="270" height="100" loading="lazy"></div>
-      <div class="shot" style="max-width:412px"><img src="media/live-devices.png" alt="Spatial Renderer, Spatial Output, Spatial Object and Spatial Master in the OrbitScore M4L folder" width="410" height="148" loading="lazy"></div>
+      <div class="shot" style="max-width:272px"><img src="media/live-addfolder.png?v=2" alt="Live's Places list with OrbitScore M4L 0.9 beta added, above Add Folder…" width="270" height="100" loading="lazy"></div>
+      <div class="shot" style="max-width:412px"><img src="media/live-devices.png?v=1204" alt="Spatial Renderer, Spatial Object and Spatial Master in the OrbitScore M4L 0.9 beta folder" width="410" height="110" loading="lazy"></div>
     </div>
-    <figcaption>FIG. 2.2 · OrbitScore M4L under Places, and the devices inside it.</figcaption>
+    <figcaption>FIG. 2.2 · OrbitScore M4L 0.9 beta under Places, and the devices inside it.</figcaption>
   </figure>
+  <div class="note warn"><b>Keep the support folder</b>Leave <code>support</code> inside <code>OrbitScore M4L 0.9 beta</code>, next to the three devices: Spatial Object loads its HRTF files from it. Without it the headphone (binaural) sound is missing. Copy or move the whole folder, never the .amxd files alone.</div>
 
   <h2><span class="n">03</span>Spatial Master on the Main track</h2>
   <p>Drag one <strong>Spatial Master</strong> onto the Main track. A set needs only one. For headphones, set <strong>Render mode</strong> to <strong>Binaural</strong>.</p>
@@ -368,11 +370,11 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <figcaption>FIG. 2.4 · Spatial Object goes last in the chain, after the instrument and any effects.</figcaption>
   </figure>
 
-  <h2><span class="n">05</span>Drop OrbitScore.tox into TouchDesigner</h2>
-  <p>In TouchDesigner, drag <code>OrbitScore.tox</code> into the network; a new, empty project is fine. Save the project in a folder of its own. Orbit Score connects to Live by itself while both are open.</p>
+  <h2><span class="n">05</span>Drop Orbit Score 0.9 beta.tox into TouchDesigner</h2>
+  <p>In TouchDesigner, drag <code>Orbit Score 0.9 beta.tox</code> into the network; a new, empty project is fine. Save the project in a folder of its own. Orbit Score connects to Live by itself while both are open.</p>
   <figure>
     <div class="shot"><img src="media/td-tox.jpg" alt="OrbitScore dropped into a new TouchDesigner project, with its OSC parameters open" width="1221" height="839" loading="lazy"><i class="ring" style="left:5.2%;top:39.3%;width:38.8%;height:35.0%"></i><span class="tag">TOUCHDESIGNER</span></div>
-    <figcaption>FIG. 2.5 · OrbitScore in a new project. Its OSC page holds the ports it uses to talk to Live.</figcaption>
+    <figcaption>FIG. 2.5 · OrbitScore_beta_v0_9 in a new project. Its OSC page holds the ports it uses to talk to Live.</figcaption>
   </figure>
 
   <h2><span class="n">06</span>Turn on Perform Mode</h2>
@@ -397,7 +399,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <ol class="recap">
     <li>Spatial Master on the Main track, Render mode: Binaural.</li>
     <li>Spatial Object at the end of each track you want in space.</li>
-    <li>Drop OrbitScore.tox into TouchDesigner; it connects to Live by itself.</li>
+    <li>Drop Orbit Score 0.9 beta.tox into TouchDesigner; it connects to Live by itself.</li>
     <li>Turn on Perform Mode with <kbd>F1</kbd>.</li>
     <li>Drag the point, and save the Live set.</li>
   </ol>
@@ -525,7 +527,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <thead><tr><th>Pattern</th><th>What it does</th></tr></thead>
     <tbody>
       <tr><td>CIRCLE</td><td>Circles around you, at its distance and height.</td></tr>
-      <tr><td>FIG 8</td><td>Swings in a figure eight around its direction.</td></tr>
+      <tr><td>FIG 8</td><td>Swings in a figure eight around its direction, rising and sinking a little with SIZE.</td></tr>
       <tr><td>SPIRAL</td><td>Circles around you and rises and sinks; SIZE sets how far.</td></tr>
       <tr><td>PING</td><td>Swings back and forth around its direction.</td></tr>
       <tr><td>RANDOM</td><td>Wanders smoothly around its position.</td></tr>
@@ -542,6 +544,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
 
   <h2><span class="n">04</span>Where the motion sits</h2>
   <p>With a pattern on, a row of three values appears under the buttons: <strong>AZ · EL · DIST</strong>, or <strong>X · Y · Z</strong> when the readout is set to XYZ. They set the direction, height and distance of the motion. CIRCLE and SPIRAL always go round you, at that distance and height; FIG 8 and PING swing around that direction.</p>
+  <p>Below MOTION, <strong>Around</strong> chooses what the pattern goes round. <strong>LISTENER</strong>, the default, circles your head: the size comes from DIST, and raising the centre does not shrink it. <strong>OBJECT</strong> circles the object's own position and carries the figure along when you move it; then only SIZE sets the size. <strong>RESET</strong> puts RATE, SIZE and Around back, and keeps the pattern.</p>
   <figure>
     <div class="shot small" style="max-width:312px"><img src="media/c-motion.png?v=1201b" alt="The AZ EL DIST row in the MOTION section" width="596" height="291" loading="lazy"><i class="ring" style="left:0.2%;top:42.6%;width:99.6%;height:17%"></i></div>
     <figcaption>FIG. 5.5 · AZ · EL · DIST set the centre of the motion.</figcaption>
@@ -1074,7 +1077,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   </figure>
 
   <h2><span class="n">01</span>Receive in TouchDesigner</h2>
-  <p>Drop <strong>OrbitLink_In.tox</strong> into your TouchDesigner project. Its Status reads, for example, <em>4 objects · live</em> while data arrives. Hover over its outputs to see their names. The quickest start is <strong>points_pop</strong>: one point per object (point 0 = object 1) with its position, its track colour, level and speed.</p>
+  <p>First turn Orbit Score's output on: <strong>LOG</strong> tab → <strong>CONNECTIONS</strong> → <strong>OSC out</strong> → ON (it starts off). Then drop <strong>OrbitLink_In.tox</strong> into your TouchDesigner project. Its Status reads, for example, <em>4 objects · live</em> while data arrives. Hover over its outputs to see their names. The quickest start is <strong>points_pop</strong>: one point per object (point 0 = object 1) with its position, its track colour, level and speed.</p>
   <p>Point a Geometry COMP's instancing at that POP: <strong>P(0) P(1) P(2)</strong> for translate and <strong>Color(0) Color(1) Color(2)</strong> for colour. Each object becomes one instance in its track colour.</p>
 
   <h2><span class="n">02</span>Channel names</h2>
@@ -1099,7 +1102,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <div class="note"><b>One source per position</b>A project can read from Orbit Score and send to it at the same time, but a position has one owner. Do not wire OrbitLink_In's position for an object back into OrbitLink_Out for the same object; Out notices and does not send it (<em>loop: not sent</em>).</div>
 
   <h2><span class="n">06</span>Other software</h2>
-  <p>Orbit Link is plain OSC, so Max, Unity, Unreal, Resolume and others can listen directly. Orbit Score sends to port 9010 and receives on 9011. On the <strong>LOG</strong> tab, <strong>OSC OUT</strong> sets the host, the port and the rate. A few of the messages:</p>
+  <p>Orbit Link is plain OSC, so Max, Unity, Unreal, Resolume and others can listen directly. Orbit Score sends to port 9010 and receives on 9011. On the <strong>LOG</strong> tab, <strong>CONNECTIONS</strong> → <strong>OSC out</strong> sets the host, the port and the rate. A few of the messages:</p>
   <table>
     <thead><tr><th>Address</th><th>Arguments</th></tr></thead>
     <tbody>
@@ -1110,16 +1113,16 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
       <tr><td>/orbit/set/n/pos</td><td>Received: moves object n; send at least every 0.5 s</td></tr>
     </tbody>
   </table>
-  <p>The full list is in the <a href="/orbitscore/wiki/">wiki</a>. The example project <em>test Audiovisual.toe</em> opens on a START HERE panel that makes these connections.</p>
+  <p>The full list is in the <a href="/orbitscore/wiki/">wiki</a>. The download includes <code>example/Orbit Link example.tox</code> in <code>OrbitScore TD 0.9 beta</code>, already wired to receive and send.</p>
 
   <h2><span class="n">07</span>Several computers</h2>
-  <p>Live, the Orbit Score screen (<code>OrbitScore.tox</code>) and your visuals can run on one, two or three computers on the same network.</p>
+  <p>Live, the Orbit Score screen (<code>Orbit Score 0.9 beta.tox</code>) and your visuals can run on one, two or three computers on the same network.</p>
   <table>
     <thead><tr><th>Connection</th><th>Set it here</th></tr></thead>
     <tbody>
       <tr><td>Live → Orbit Score</td><td>Live, <strong>Spatial Master</strong> → <strong>host</strong> (next to the port) = the Orbit Score computer's IP address, then Enter. Saved with the Live set; every Spatial Object and Spatial Renderer follows it. Port 9001</td></tr>
       <tr><td>Orbit Score → Live</td><td>Orbit Score component, <strong>OSC</strong> page → <strong>Live computer (host)</strong> = the Live computer's IP address. Port 9002</td></tr>
-      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC OUT</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In.tox</code> or any OSC software on port 9010</td></tr>
+      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC out</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In.tox</code> or any OSC software on port 9010</td></tr>
       <tr><td>Visuals → Orbit Score</td><td><code>OrbitLink_Out.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
     </tbody>
   </table>
@@ -1131,7 +1134,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <li>Read objects_chop channels by name.</li>
     <li>OrbitLink_Out.tox: o1_x o1_y o1_z into the left input, or a POP into the right.</li>
     <li>Other software: OSC, port 9010 out and 9011 in.</li>
-    <li>Several computers: Spatial Master host, the OSC page's Live computer, OSC OUT host.</li>
+    <li>Several computers: Spatial Master host, the OSC page's Live computer, OSC out host.</li>
   </ol>
   <div class="next"><a href="#15-morph"><span class="k">PREVIOUS · 15</span><span class="t">← Morph pad</span></a><span class="end"><span class="k">16 · LAST POST</span><span class="t">End of the series</span></span></div>
 </article>
@@ -1159,8 +1162,8 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
 
   <h2><span class="n">01</span>How it works</h2>
   <p>소리는 처음부터 끝까지 Live 안에서 처리됩니다. 트랙마다 넣은 <strong>Spatial Object</strong>가 그 트랙을 공간에 놓고 움직임을 정합니다. Main 트랙의 <strong>Spatial Master</strong>는 헤드폰(바이노럴)과 스피커 사이를 전환하고 Live와 화면을 이어 줍니다. 스피커로 틀 때는 <strong>Spatial Renderer</strong>가 오브젝트들을 스피커 배치에 맞게 섞어 보냅니다.</p>
-  <p>TouchDesigner에 넣은 <code>OrbitScore.tox</code>는 화면 역할을 합니다. 오브젝트가 지금 어디 있는지 보여 주고, 화면에서 옮기면 그 값이 Live의 디바이스로 돌아가 Live 세트에 저장됩니다.</p>
-  <div class="flow" role="img" aria-label="도식: Live의 각 트랙에 Spatial Object가 있고, Spatial Master가 헤드폰과 스피커를 전환하며, 스피커일 때는 Spatial Renderer가 소리를 섞어 보냅니다. TouchDesigner의 OrbitScore.tox가 위치를 보여 주고 편집한 값을 Live로 돌려보냅니다.">
+  <p>TouchDesigner에 넣은 <code>Orbit Score 0.9 beta.tox</code>는 화면 역할을 합니다. 오브젝트가 지금 어디 있는지 보여 주고, 화면에서 옮기면 그 값이 Live의 디바이스로 돌아가 Live 세트에 저장됩니다.</p>
+  <div class="flow" role="img" aria-label="도식: Live의 각 트랙에 Spatial Object가 있고, Spatial Master가 헤드폰과 스피커를 전환하며, 스피커일 때는 Spatial Renderer가 소리를 섞어 보냅니다. TouchDesigner의 Orbit Score 0.9 beta.tox가 위치를 보여 주고 편집한 값을 Live로 돌려보냅니다.">
     <div class="lane"><p class="lt">ABLETON LIVE</p>
       <div class="bx"><b>Track 1 · Spatial Object</b><span>위치와 움직임</span></div>
       <div class="bx"><b>Track 2 · Spatial Object</b><span>위치와 움직임</span></div>
@@ -1171,7 +1174,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     </div>
     <div class="mid">위치<i>⇄</i>편집</div>
     <div class="lane"><p class="lt">TOUCHDESIGNER</p>
-      <div class="bx"><b>OrbitScore.tox</b><span>3D 뷰 · 오브젝트 에디터 · 씬</span></div>
+      <div class="bx"><b>Orbit Score 0.9 beta.tox</b><span>3D 뷰 · 오브젝트 에디터 · 씬</span></div>
     </div>
   </div>
   <figcaption>그림 1.2 · 소리는 Live에 있고, TouchDesigner는 위치를 보여 주며 편집한 값을 돌려보냅니다.</figcaption>
@@ -1191,18 +1194,19 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   </figure>
 
   <h2><span class="n">01</span>What's included</h2>
-  <p><code>OrbitScore M4L</code> 폴더에는 Max for Live 디바이스가, <code>OrbitScore.tox</code>에는 TouchDesigner 컴포넌트가 들어 있습니다.</p>
+  <p>받은 파일에는 폴더가 두 개 있습니다. <code>OrbitScore M4L 0.9 beta</code>에는 Max for Live 디바이스와 <code>support</code> 폴더가, <code>OrbitScore TD 0.9 beta</code>에는 TouchDesigner 컴포넌트 <code>Orbit Score 0.9 beta.tox</code>와 Orbit Link In·Out, 예제가 들어 있습니다.</p>
   <div class="note"><b>Give the project its own folder</b>TouchDesigner 프로젝트(<code>.toe</code>)는 전용 폴더에 저장하고, 옮길 때도 파일만 빼 가지 말고 폴더째 옮기세요. Orbit Score가 이 폴더에 백업을 남깁니다.</div>
 
   <h2><span class="n">02</span>Add the devices to Live</h2>
-  <p>Live 브라우저의 Places에서 <strong>Add Folder…</strong>를 눌러 <code>OrbitScore M4L</code> 폴더를 고릅니다. 그러면 브라우저에서 디바이스를 바로 꺼내 쓸 수 있습니다.</p>
+  <p>Live 브라우저의 Places에서 <strong>Add Folder…</strong>를 눌러 <code>OrbitScore M4L 0.9 beta</code> 폴더를 고릅니다. 그러면 브라우저에서 디바이스를 바로 꺼내 쓸 수 있습니다.</p>
   <figure>
     <div class="two">
-      <div class="shot" style="max-width:272px"><img src="media/live-addfolder.png?v=2" alt="Live의 Places에 추가한 OrbitScore M4L과 그 아래 Add Folder…" width="270" height="100" loading="lazy"></div>
-      <div class="shot" style="max-width:412px"><img src="media/live-devices.png" alt="OrbitScore M4L 폴더 안의 Spatial Renderer, Spatial Output, Spatial Object, Spatial Master" width="410" height="148" loading="lazy"></div>
+      <div class="shot" style="max-width:272px"><img src="media/live-addfolder.png?v=2" alt="Live의 Places에 추가한 OrbitScore M4L 0.9 beta과 그 아래 Add Folder…" width="270" height="100" loading="lazy"></div>
+      <div class="shot" style="max-width:412px"><img src="media/live-devices.png?v=1204" alt="OrbitScore M4L 0.9 beta 폴더 안의 Spatial Renderer, Spatial Object, Spatial Master" width="410" height="110" loading="lazy"></div>
     </div>
-    <figcaption>그림 2.2 · Places에 추가한 OrbitScore M4L 폴더와 그 안의 디바이스.</figcaption>
+    <figcaption>그림 2.2 · Places에 추가한 OrbitScore M4L 0.9 beta 폴더와 그 안의 디바이스.</figcaption>
   </figure>
+  <div class="note warn"><b>Keep the support folder</b><code>support</code> 폴더는 세 디바이스와 같은 폴더 안에 그대로 두세요. Spatial Object가 여기서 HRTF 파일을 불러옵니다. 없으면 헤드폰(바이노럴) 소리가 나지 않습니다. 옮길 때는 .amxd 파일만 따로 옮기지 말고 폴더째 옮기세요.</div>
 
   <h2><span class="n">03</span>Spatial Master on the Main track</h2>
   <p><strong>Spatial Master</strong>는 세트에 하나만 있으면 됩니다. Main 트랙에 끌어다 놓고, 헤드폰으로 들을 거라면 <strong>Render mode</strong>를 <strong>Binaural</strong>로 바꿉니다.</p>
@@ -1218,11 +1222,11 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <figcaption>그림 2.4 · Spatial Object는 악기와 이펙트 뒤, 체인 맨 끝에 둡니다.</figcaption>
   </figure>
 
-  <h2><span class="n">05</span>Drop OrbitScore.tox into TouchDesigner</h2>
-  <p>TouchDesigner 네트워크에 <code>OrbitScore.tox</code>를 끌어다 놓습니다. 새 빈 프로젝트에 넣어도 됩니다. 프로젝트는 전용 폴더에 저장해 두세요. Live가 켜져 있으면 따로 설정하지 않아도 연결됩니다.</p>
+  <h2><span class="n">05</span>Drop Orbit Score 0.9 beta.tox into TouchDesigner</h2>
+  <p>TouchDesigner 네트워크에 <code>Orbit Score 0.9 beta.tox</code>를 끌어다 놓습니다. 새 빈 프로젝트에 넣어도 됩니다. 프로젝트는 전용 폴더에 저장해 두세요. Live가 켜져 있으면 따로 설정하지 않아도 연결됩니다.</p>
   <figure>
     <div class="shot"><img src="media/td-tox.jpg" alt="새 TouchDesigner 프로젝트에 넣은 OrbitScore와 열려 있는 OSC 설정" width="1221" height="839" loading="lazy"><i class="ring" style="left:5.2%;top:39.3%;width:38.8%;height:35.0%"></i><span class="tag">TOUCHDESIGNER</span></div>
-    <figcaption>그림 2.5 · 새 프로젝트에 넣은 OrbitScore. Live와 주고받는 포트는 OSC 페이지에 있습니다.</figcaption>
+    <figcaption>그림 2.5 · 새 프로젝트에 넣은 OrbitScore_beta_v0_9. Live와 주고받는 포트는 OSC 페이지에 있습니다.</figcaption>
   </figure>
 
   <h2><span class="n">06</span>Turn on Perform Mode</h2>
@@ -1247,7 +1251,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <ol class="recap">
     <li>Main 트랙에 Spatial Master를 넣고 Render mode를 Binaural로</li>
     <li>공간에 놓을 트랙마다 맨 끝에 Spatial Object</li>
-    <li>TouchDesigner에 OrbitScore.tox를 넣으면 Live와 알아서 연결</li>
+    <li>TouchDesigner에 Orbit Score 0.9 beta.tox를 넣으면 Live와 알아서 연결</li>
     <li><kbd>F1</kbd>로 Perform Mode 켜기</li>
     <li>점을 끌어 보고 Live 세트 저장</li>
   </ol>
@@ -1374,7 +1378,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <thead><tr><th>패턴</th><th>움직임</th></tr></thead>
     <tbody>
       <tr><td>CIRCLE</td><td>정해진 거리와 높이에서 청취자 둘레를 돕니다.</td></tr>
-      <tr><td>FIG 8</td><td>정해진 방향을 중심으로 8자를 그리며 흔들립니다.</td></tr>
+      <tr><td>FIG 8</td><td>정해진 방향을 중심으로 8자를 그리며 흔들리고, SIZE만큼 조금 오르내립니다.</td></tr>
       <tr><td>SPIRAL</td><td>청취자 둘레를 돌면서 오르내립니다. SIZE가 오르내리는 폭입니다.</td></tr>
       <tr><td>PING</td><td>정해진 방향을 중심으로 앞뒤로 왔다 갔다 합니다.</td></tr>
       <tr><td>RANDOM</td><td>자기 위치 근처를 부드럽게 떠돕니다.</td></tr>
@@ -1391,6 +1395,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
 
   <h2><span class="n">04</span>Where the motion sits</h2>
   <p>패턴을 고르면 버튼 아래에 값 세 개가 있는 줄이 생깁니다. 위치 표시가 AED일 때는 <strong>AZ · EL · DIST</strong>, XYZ일 때는 <strong>X · Y · Z</strong>로 보입니다. 움직임의 방향, 높이, 거리를 정하는 값입니다. CIRCLE과 SPIRAL은 언제나 청취자 둘레를 돌고, 이 값은 그 거리와 높이가 됩니다. FIG 8과 PING은 이 방향을 중심으로 흔들립니다.</p>
+  <p>MOTION 아래 <strong>Around</strong>로 무엇을 중심으로 돌지 고릅니다. 기본값 <strong>LISTENER</strong>는 청취자 머리 둘레를 돌고, 크기는 DIST로 정해지며 중심을 올려도 작아지지 않습니다. <strong>OBJECT</strong>는 오브젝트 자기 위치를 돌고, 위치를 옮기면 모양이 그대로 따라갑니다. 이때 크기는 SIZE로만 정해집니다. <strong>RESET</strong>은 RATE, SIZE, Around를 처음 값으로 되돌리고 패턴은 그대로 둡니다.</p>
   <figure>
     <div class="shot small" style="max-width:312px"><img src="media/c-motion.png?v=1201b" alt="MOTION 영역의 AZ EL DIST 줄" width="596" height="291" loading="lazy"><i class="ring" style="left:0.2%;top:42.6%;width:99.6%;height:17%"></i></div>
     <figcaption>그림 5.5 · AZ · EL · DIST로 움직임의 중심을 옮깁니다.</figcaption>
@@ -1923,7 +1928,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   </figure>
 
   <h2><span class="n">01</span>Receive in TouchDesigner</h2>
-  <p><strong>OrbitLink_In.tox</strong>를 TouchDesigner 프로젝트에 끌어다 놓습니다. 데이터가 들어오면 Status에 <em>4 objects · live</em>처럼 표시됩니다. 출력에 마우스를 올리면 이름이 보입니다. 가장 쉬운 시작은 <strong>points_pop</strong>입니다. 오브젝트마다 점이 하나씩(점 0 = 오브젝트 1) 있고, 위치, 트랙 색, 레벨, 속도가 들어 있습니다.</p>
+  <p>먼저 Orbit Score의 내보내기를 켭니다: <strong>LOG</strong> 탭 → <strong>CONNECTIONS</strong> → <strong>OSC out</strong> → ON (처음에는 꺼져 있습니다). 그다음 <strong>OrbitLink_In.tox</strong>를 TouchDesigner 프로젝트에 끌어다 놓습니다. 데이터가 들어오면 Status에 <em>4 objects · live</em>처럼 표시됩니다. 출력에 마우스를 올리면 이름이 보입니다. 가장 쉬운 시작은 <strong>points_pop</strong>입니다. 오브젝트마다 점이 하나씩(점 0 = 오브젝트 1) 있고, 위치, 트랙 색, 레벨, 속도가 들어 있습니다.</p>
   <p>Geometry COMP의 인스턴싱을 이 POP에 연결하고, 위치에 <strong>P(0) P(1) P(2)</strong>, 색에 <strong>Color(0) Color(1) Color(2)</strong>를 넣습니다. 오브젝트 하나가 트랙 색의 인스턴스 하나가 됩니다.</p>
 
   <h2><span class="n">02</span>Channel names</h2>
@@ -1959,16 +1964,16 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
       <tr><td>/orbit/set/n/pos</td><td>받는 쪽: 오브젝트 n을 움직임. 0.5초 안에 한 번 이상 보내기</td></tr>
     </tbody>
   </table>
-  <p>전체 목록은 <a href="/orbitscore/wiki/">위키</a>에 있습니다. 예제 프로젝트 <em>test Audiovisual.toe</em>를 열면 START HERE 패널에서 고르면 연결됩니다.</p>
+  <p>전체 목록은 <a href="/orbitscore/wiki/">위키</a>에 있습니다. 받은 파일의 <code>OrbitScore TD 0.9 beta</code> 폴더에 이 연결이 미리 되어 있는 <code>example/Orbit Link example.tox</code>가 들어 있습니다.</p>
 
   <h2><span class="n">07</span>Several computers</h2>
-  <p>Live, Orbit Score 화면(<code>OrbitScore.tox</code>), 비주얼은 같은 네트워크의 컴퓨터 한 대, 두 대 또는 세 대에서 나눠 실행할 수 있습니다.</p>
+  <p>Live, Orbit Score 화면(<code>Orbit Score 0.9 beta.tox</code>), 비주얼은 같은 네트워크의 컴퓨터 한 대, 두 대 또는 세 대에서 나눠 실행할 수 있습니다.</p>
   <table>
     <thead><tr><th>연결</th><th>설정하는 곳</th></tr></thead>
     <tbody>
       <tr><td>Live → Orbit Score</td><td>Live의 <strong>Spatial Master</strong> → 포트 옆 <strong>host</strong>에 Orbit Score 컴퓨터의 IP 주소를 입력하고 Enter. Live 세트에 저장되고, 모든 Spatial Object와 Spatial Renderer가 따라갑니다. 포트 9001</td></tr>
       <tr><td>Orbit Score → Live</td><td>Orbit Score 컴포넌트의 <strong>OSC</strong> 페이지 → <strong>Live computer (host)</strong>에 Live 컴퓨터의 IP 주소. 포트 9002</td></tr>
-      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC OUT</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
+      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC out</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
       <tr><td>비주얼 → Orbit Score</td><td><code>OrbitLink_Out.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
     </tbody>
   </table>
@@ -1980,7 +1985,7 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <li>objects_chop 채널은 이름으로 읽기</li>
     <li>OrbitLink_Out.tox: 왼쪽에 o1_x o1_y o1_z, 오른쪽에 POP</li>
     <li>다른 프로그램은 OSC, 보내기 9010 · 받기 9011</li>
-    <li>여러 컴퓨터: Spatial Master host, OSC 페이지의 Live computer, OSC OUT 호스트.</li>
+    <li>여러 컴퓨터: Spatial Master host, OSC 페이지의 Live computer, OSC out 호스트.</li>
   </ol>
   <div class="next"><a href="#15-morph"><span class="k">PREVIOUS · 15</span><span class="t">← Morph pad</span></a><span class="end"><span class="k">16 · LAST POST</span><span class="t">End of the series</span></span></div>
 </article>
