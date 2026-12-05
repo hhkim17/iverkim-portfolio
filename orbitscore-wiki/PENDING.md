@@ -103,4 +103,4 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 - Orbit Score takes Live's messages (port 9001) only from the computer set in **OSC > Live computer (host)**. 127.0.0.1 (default) or this computer's own address = only the Live on this computer. Another address = only the Live on that computer. Before, any computer whose Spatial Master pointed here was mixed in.
 - Remote control (Orbit Link Out, port 9011) still comes from any computer.
 - Ignored senders show in **LOG > CONNECTION** as "ignored: Live on <address> (not the Live computer on the OSC page)". Worth a line in troubleshooting ("Live is running but nothing comes in").
-- Orbit Score, Orbit Link In and Orbit Link Out in the beta download are locked (TouchDesigner Privacy): the network inside cannot be opened. Parameters and the panels work as before.
+- ~~Orbit Score, Orbit Link In and Orbit Link Out in the beta download are locked~~ (2026-12-05 18:19: back to unlocked — the beta download ships unlocked; do not write that they are locked).
