@@ -94,3 +94,7 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
   - Deleting a scene while Live plays: "Stop Live first to delete a scene" (its locator can only be removed while stopped).
   - Spatial Object warns when its HRTF files are missing: device line "HRTF not found: keep the support folder next to the devices", LOG > WARNINGS.
   - **Screenshots needed:** Object Editor MOTION (the Around row) and SOUND (RESET), the editor list column (UNDO / REDO), SCENES tab of the beta (EXPORT / IMPORT greyed).
+
+## 2026-12-05 · Orbit Link file names
+- The Orbit Link files now carry the version, like the editor: **OrbitLink_In 0.9 beta.tox** / **OrbitLink_Out 0.9 beta.tox** (both packages, in `OrbitScore TD 0.9 beta/`). Update every place in the wiki, tutorial and download page that says `OrbitLink_In.tox` / `OrbitLink_Out.tox`.
+- Dropped into TouchDesigner the editor shows as `OrbitScore_beta_v0_9`. Its OSC page (Live ports, host, timeout, Orbit Link, remote control) works the same as before.
