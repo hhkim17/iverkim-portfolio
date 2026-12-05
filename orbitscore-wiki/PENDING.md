@@ -98,3 +98,9 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 ## 2026-12-05 · Orbit Link file names
 - The Orbit Link files now carry the version, like the editor: **OrbitLink_In 0.9 beta.tox** / **OrbitLink_Out 0.9 beta.tox** (both packages, in `OrbitScore TD 0.9 beta/`). Update every place in the wiki, tutorial and download page that says `OrbitLink_In.tox` / `OrbitLink_Out.tox`.
 - Dropped into TouchDesigner the editor shows as `OrbitScore_beta_v0_9`. Its OSC page (Live ports, host, timeout, Orbit Link, remote control) works the same as before.
+
+## 2026-12-05 · Live computer (host) now chooses which Live drives Orbit Score
+- Orbit Score takes Live's messages (port 9001) only from the computer set in **OSC > Live computer (host)**. 127.0.0.1 (default) or this computer's own address = only the Live on this computer. Another address = only the Live on that computer. Before, any computer whose Spatial Master pointed here was mixed in.
+- Remote control (Orbit Link Out, port 9011) still comes from any computer.
+- Ignored senders show in **LOG > CONNECTION** as "ignored: Live on <address> (not the Live computer on the OSC page)". Worth a line in troubleshooting ("Live is running but nothing comes in").
+- Orbit Score, Orbit Link In and Orbit Link Out in the beta download are locked (TouchDesigner Privacy): the network inside cannot be opened. Parameters and the panels work as before.
