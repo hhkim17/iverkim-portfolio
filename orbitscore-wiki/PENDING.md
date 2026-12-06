@@ -104,3 +104,33 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 - Remote control (Orbit Link Out, port 9011) still comes from any computer.
 - Ignored senders show in **LOG > CONNECTION** as "ignored: Live on <address> (not the Live computer on the OSC page)". Worth a line in troubleshooting ("Live is running but nothing comes in").
 - ~~Orbit Score, Orbit Link In and Orbit Link Out in the beta download are locked~~ (2026-12-05 18:19: back to unlocked — the beta download ships unlocked; do not write that they are locked).
+
+## 2026-12-06 · New section: how Orbit Score handles phase (Iver: "이거 위키에 넣자")
+Suggested place: a short "How it sounds / Phase" section after the rendering or speaker pages (EN + KO). Source: device code as of late November (structure unchanged since). Keep it factual, no comparisons with other tools.
+
+**Short version:** the direct sound is kept in phase (minimum-phase HRTF with the time difference given separately, amplitude panning, distance compensation). Only width and room (SPREAD, reverb) are decorrelated on purpose. WFS uses time differences on purpose to build a wavefront.
+
+**Headphones (binaural)**
+- Measured MIT KEMAR HRIRs, converted to minimum phase (about 1.33 ms). The filter carries the ear colouring only; the interaural time difference (ITD) is a separate delay before it. So when the direction changes, filters mix without cancelling each other and the time difference moves smoothly.
+- HRTF grid 5° (azimuth) × 10° (elevation). Moving to the next grid point crossfades old and new filter over 20 ms.
+- Early reflections on headphones: each reflection gets its own time difference (Woodworth formula) and level per ear.
+
+**Speakers — amplitude panning (VBAP / DBAP / AMBI)**
+- Gains only, no delay: every speaker plays the same signal at the same moment, so the speakers stay in phase.
+- Every model is normalised to the same energy (sum of squares = 1): switching models or moving keeps the level.
+- Distance compensation: with speakers at different distances (custom layouts), the nearer speakers are delayed and turned down so all arrive like the farthest one. Aligns phase at the centre.
+- Limit (common to amplitude panning): away from the centre (sweet spot) the speakers arrive at different times and some comb-filter colouring appears.
+
+**Speakers — WFS**
+- Each speaker gets its own delay and gain, to build a real wavefront. Source outside the array: delay = distance / speed of sound. Source inside (focused): the far speakers fire first so the wave converges on the point.
+- Pre-filter: +3 dB per octave from 80 Hz up to the spatial aliasing frequency c / (2 × speaker spacing), flat above.
+- Distance compensation is off in WFS (it times itself).
+
+**Decorrelated on purpose**
+- SPREAD: part of a spread object stays coherent, the rest goes through 8 different all-pass copies, so neighbouring speakers play uncorrelated versions: a wide, enveloping source instead of a phantom point. All-pass changes phase only, not level.
+- Reverb: 8-line FDN, mutually uncorrelated tails; on headphones a decorrelated stereo pair.
+- DOPPLER: the distance becomes a delay, so the pitch bends; a small pre-delay keeps the delay from reaching 0 ms when an object moves away.
+
+**Tip for users:** in speaker mode a track's stereo is summed to mono before rendering. Out-of-phase content in a track (stereo wideners, phase-flip effects) can shrink or vanish in the sum: check the sound in mono in front of Spatial Object.
+
+KO (요약, 본문은 위 내용을 번역): 직접음은 위상을 맞추고(최소 위상 HRTF + 두 귀 시간 차 분리, 진폭 패닝, 거리 보정), 넓이와 공간감(SPREAD, 리버브)만 일부러 비상관으로 만든다. WFS는 파면을 만들려고 시간 차를 일부러 쓴다. 스피커 모드에서는 트랙을 모노로 합치므로 역상 성분은 Spatial Object 앞에서 모노로 확인할 것.
