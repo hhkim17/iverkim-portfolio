@@ -58,7 +58,8 @@ const NAV = [
   { f: 'texts.html', t: 'texts' },
   { f: 'contact.html', t: 'contact' },
   // filled in from ARCHIVE once the content is loaded
-  { f: 'residency-archive.html', t: 'archive', toggle: true, children: [{ group: '', items: [] }] }
+  { f: 'residency-archive.html', t: 'archive', toggle: true, children: [{ group: '', items: [] }] },
+  { f: 'orbitscore/', t: 'orbit score', cls: 'os' }
 ];
 
 const CSS = `
@@ -100,6 +101,8 @@ em{font-style:italic}
 .side nav{display:flex;flex-direction:column}
 .side nav a,.side nav .branch{padding:0;font-size:12px;color:var(--ink-2);border-bottom:1px solid transparent;width:fit-content}
 .side nav a:hover,.side nav .branch:hover{color:var(--ink);border-color:var(--ink)}
+.side nav a.os,.side nav a.os:hover{color:#9A8BD6}
+.side nav a.os:hover{border-color:#9A8BD6}
 .side nav .branch{background:none;border:0;border-bottom:1px solid transparent;font:inherit;
   color:var(--ink-2);text-align:left;cursor:pointer;width:fit-content;-webkit-tap-highlight-color:transparent}
 .side nav .branch[aria-current="page"]{color:#BDB7AC}
@@ -476,7 +479,7 @@ const JS_FILE = `app.${hash(JS)}.js`;
 const VIEWER_FILE = `viewer.${hash(VIEWER_JS)}.js`;
 
 function shell(title, current, body) {
-  const link = n => `<a href="${n.f}"${n.f === current ? ' aria-current="page"' : ''}>${esc(n.t)}</a>`;
+  const link = n => `<a href="${n.f}"${n.cls ? ` class="${n.cls}"` : ''}${n.f === current ? ' aria-current="page"' : ''}>${esc(n.t)}</a>`;
   const nav = NAV.map(n => {
     if (!n.children) return link(n);
     const owns = n.f === current || n.children.some(g => g.items.some(i => i.f === current));
