@@ -668,6 +668,15 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <p>Doppler responds only to changes in distance: a circle around the listener has none. <strong>SPEED FX</strong> makes an object louder and brighter as it moves faster.</p>
   <h3>Headphones</h3>
   <p>Binaural playback uses a measured head-related transfer function (KEMAR dummy head) for left/right, front/back and up/down cues, at 44.1, 48, 88.2 and 96 kHz. In the 3D view the ears are tinted <span class="L">L blue</span> / <span class="R">R red</span>.</p>
+  <h3 id="phase">Phase</h3>
+  <p>The direct sound is kept in phase. Only width and room are decorrelated, on purpose.</p>
+  <ul>
+    <li><strong>Headphones</strong>: the measured KEMAR responses are converted to minimum phase (about 1.3 ms). The filter carries only each ear's colouring; the time difference between the ears is a separate delay before it, so when the direction changes the filters blend without cancelling and the time difference moves smoothly. The grid is 5° around × 10° up and down; moving to the next point crossfades the two filters over 20 ms. Each early reflection gets its own time difference and level per ear.</li>
+    <li><strong>Speakers · VBAP, DBAP, AMBI</strong>: gains only, no delay, so every speaker plays the same signal at the same moment. All models are normalised to the same energy: switching models or moving keeps the level. With speakers at different distances (custom layouts), the nearer ones are delayed and turned down so all arrive like the farthest, which aligns the phase at the centre. Away from the centre the speakers arrive at different times and some comb-filter colouring appears, as with any amplitude panning.</li>
+    <li><strong>Speakers · WFS</strong>: each speaker gets its own delay and gain, to build a wavefront. A source outside the array: delay = distance ÷ speed of sound. A source inside (focused): the far speakers fire first, so the wave converges on the point. A pre-filter adds 3 dB per octave from 80 Hz up to the aliasing frequency, speed of sound ÷ (2 × speaker spacing), and is flat above. Distance compensation is off, since WFS times itself.</li>
+    <li><strong>Decorrelated on purpose</strong>: SPREAD keeps part of the object coherent and sends the rest through 8 different all-pass copies, so neighbouring speakers play uncorrelated versions: a wide, enveloping source instead of a point. All-pass changes phase only, not level. The reverb is an 8-line FDN with mutually uncorrelated tails (a decorrelated pair on headphones). DOPPLER turns distance into a delay, so the pitch bends; a small pre-delay keeps the delay above 0 ms when an object moves away.</li>
+  </ul>
+  <div class="note"><b>TIP</b>In speaker mode each track is summed to mono before rendering. Out-of-phase content in a track (stereo wideners, phase-flip effects) can shrink or vanish: listen to it in mono before the Spatial Object.</div>
   <h3>Display</h3>
   <p>VIEW → <strong>ROOM</strong> shows the room, its reflections and the reverb. <strong>TRAIL</strong> leaves fading dots behind objects with Doppler on; wider spacing means higher speed.</p>
 </section>
@@ -741,7 +750,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <h2>Orbit Link</h2>
   <p class="tl"><span>Step by step →</span> <a href="/orbitscore/tutorials/#16-orbit-link">Tutorial 16 Orbit Link</a></p>
   <p>Orbit Link sends the objects' positions, levels, colours and the scene state as OSC to other projects, and receives positions and settings from them. Both components have an About page (product, version, author, copyright) with <strong>Open Wiki</strong>, which opens this page.</p>
-  <h3>OrbitLink_In.tox</h3>
+  <h3>OrbitLink_In 0.9 beta.tox</h3>
   <p>A TouchDesigner component that receives Orbit Score's data. Output <strong>objects_chop</strong> is a CHOP with <code>count</code> and <code>o1_x o1_y o1_z</code>, <code>o2_x</code> … per object, in Live's track order. Status shows <span class="mono">3 objects · live</span> while data arrives.</p>
   <p>Hover over an output to see its name: <code>names_dat</code>, <code>objects_chop</code>, <code>scenes_dat</code>, <code>points_pop</code>. The POP output (<code>points_pop</code>) gives one point per object (point 0 = object 1) with <code>P</code> (position), <code>Color</code> (track colour), <code>level</code>, <code>speed</code> and <code>id</code> (object number). It is always on and can go straight into instancing or any POP.</p>
   <p>The node's viewer shows one row per track, with its name and a colour dot. Above the rows, <span class="mono">each object:</span> lists the values that are arriving (pos · aed · level · colour · speed · vel · chaos · shape · size · rot · active · motion); at the bottom, <span class="mono">set:</span> lists the set-wide ones (scene · transport · groups · room · morph). With more objects than fit, the mouse wheel over the active viewer scrolls it (Preview page → Scroll), and the last row shows <span class="mono">↑ n above · ↓ n more</span>. Each row also says what sets the object's position: <span class="mono">position: Orbit Score</span> (its own motion and scenes) or <span class="mono">position: Orbit Out</span> (a position stream from an OrbitLink_Out or another program). <code>names_dat</code> gives each object's track name and shape (point / line / box / plane).</p>
@@ -764,7 +773,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   </table></div>
   <p>Read channels by name, e.g. <code>op('orbit_in')['o1_x']</code>, not by number: the Out toggles change the order and number of channels.</p>
   <p>Positions are in ring radii: 1 = the speaker ring, X right, Y up, −Z front.</p>
-  <h3>OrbitLink_Out.tox</h3>
+  <h3>OrbitLink_Out 0.9 beta.tox</h3>
   <p>A TouchDesigner component that moves objects from another project. It has two inputs, <code>chop_in</code> and <code>pop_in</code> (shown when you hover over them).</p>
   <ul>
     <li><strong>CHOP (left)</strong>: channels named as in OrbitLink_In (<code>o1_x o1_y o1_z</code> …), or one sample per object (<code>tx ty tz</code>, <code>x y z</code>, <code>P_0 P_1 P_2</code> or <code>az el dist</code>; sample 0 = object 1).</li>
@@ -822,9 +831,9 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <thead><tr><th>Connection</th><th>Set it here</th></tr></thead>
     <tbody>
       <tr><td>Live → Orbit Score</td><td>Live, <strong>Spatial Master</strong> → <strong>host</strong> (next to the port) = the Orbit Score computer's IP address, then Enter. Saved with the Live set; every Spatial Object and Spatial Renderer follows it. Port 9001</td></tr>
-      <tr><td>Orbit Score → Live</td><td>Orbit Score component, <strong>OSC</strong> page → <strong>Live computer (host)</strong> = the Live computer's IP address. Port 9002</td></tr>
-      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC out</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In.tox</code> or any OSC software on port 9010</td></tr>
-      <tr><td>Visuals → Orbit Score</td><td><code>OrbitLink_Out.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
+      <tr><td>Orbit Score → Live</td><td>Orbit Score component, <strong>OSC</strong> page → <strong>Live computer (host)</strong> = the Live computer's IP address. Port 9002. Orbit Score also listens only to the Live on that computer (127.0.0.1 or this computer's own address = the Live on this computer); others show in LOG as <em>ignored</em>. Remote control from Orbit Link Out (port 9011) is still taken from any computer</td></tr>
+      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC out</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In 0.9 beta.tox</code> or any OSC software on port 9010</td></tr>
+      <tr><td>Visuals → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
     </tbody>
   </table>
   <p>On one computer every host stays 127.0.0.1. Use a wired network for shows, and allow TouchDesigner and Live when the macOS firewall asks.</p>
@@ -841,7 +850,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><td>LIVE</td><td><strong>MONITOR</strong> Off / headphones / speakers · <strong>MASTER</strong> volume and MUTE · connection status · <strong>TRACKS</strong>: show / hide, name label, mute, colour, level</td></tr>
     <tr><td>SPACE</td><td>Panning model · room (preset and saved rooms, reverb, reflections with walls · depth · height, ear height)</td></tr>
     <tr><td>VIEW</td><td>AUTO ORBIT · RESET VIEW (back to the starting view, auto orbit off) · THEME: WHITE / BLACK · show names, ears, head, dome guide (the speaker positions as a dashed outline), room, trails, speaker numbers · <span class="pill">▲</span> <span class="pill">▼</span> at the left edge of the 3D view slide the picture up or down.</td></tr>
-    <tr><td>LOG</td><td><strong>CONNECTIONS</strong>: Ableton Live (address) · OSC out (on / off, host, port, rate, what is being sent) · OSC in (port 9011, what is arriving) · below it the log, using the rest of the height (trackpad scrolls): connection, warnings (⚠ on the tab), device messages · COPY · CLEAR · RESEND</td></tr>
+    <tr><td>LOG</td><td><strong>CONNECTIONS</strong>: Ableton Live (address; Live on other computers shows as <em>ignored</em>) · OSC out (on / off, host, port, rate, what is being sent) · OSC in (port 9011, what is arriving) · below it the log, using the rest of the height (trackpad scrolls): connection, warnings (⚠ on the tab), device messages · COPY · CLEAR · RESEND</td></tr>
   </table></div>
   <figure><img src="media/ui-live.jpg?v=1201b" alt="LIVE tab: MONITOR with MASTER and MUTE, SOURCE with PORT, TRACKS" loading="lazy" width="362" height="335"><figcaption>FIG. 7.2 — LIVE tab</figcaption></figure>
   <h3>Track colour</h3>
@@ -891,6 +900,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><th>Problem</th><th>Try this</th></tr>
     <tr><td>A track doesn't appear on the screen</td><td>It needs a Spatial Object. Check that the set has a Spatial Master, then LOG tab → RESEND</td></tr>
     <tr><td>Nothing appears at all</td><td>LIVE tab: PORT should be 9001. Only one TouchDesigner project can listen on it at a time</td></tr>
+    <tr><td>Live is running but nothing comes in</td><td>LOG → CONNECTIONS: <em>ignored: Live on &lt;address&gt; (not the Live computer on the OSC page)</em> means Live is on another computer. Set the Orbit Score component's OSC page → <strong>Live computer (host)</strong> to that address (<a href="#several-computers">several computers</a>)</td></tr>
     <tr><td>No sound in speaker mode</td><td>Is there a Spatial Renderer on ORBIT RENDER? Is the SPEAKERS status ✓? Is the interface Live's Output Device, with the pairs enabled in Output Config? Is MASTER muted?</td></tr>
     <tr><td>Live shows only outputs 1/2</td><td>The interface is in 2-channel mode: set its Format (macOS) or install its ASIO driver (Windows), then choose it again in Live</td></tr>
     <tr><td>Some tracks go silent in speaker mode</td><td>Tracks without a Spatial Object are muted in speaker mode. Add one</td></tr>
@@ -1228,6 +1238,15 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <p>도플러는 거리 변화에만 반응하므로 청취자 주위를 도는 원에서는 생기지 않습니다. <strong>SPEED FX</strong>는 빠르게 움직일수록 소리를 크고 밝게 합니다.</p>
   <h3>Headphones</h3>
   <p>바이노럴 재생은 실측 머리전달함수(KEMAR 더미헤드)로 좌우, 앞뒤, 위아래 단서를 만듭니다. 44.1, 48, 88.2, 96 kHz를 지원합니다. 3D 뷰의 귀는 <span class="L">L 파랑</span> / <span class="R">R 빨강</span>으로 표시됩니다.</p>
+  <h3 id="ko-phase">위상</h3>
+  <p>직접음은 위상을 맞춥니다. 넓이와 공간감만 일부러 비상관으로 만듭니다.</p>
+  <ul>
+    <li><strong>헤드폰</strong>: 실측 KEMAR 응답을 최소 위상(약 1.3 ms)으로 바꿔 씁니다. 필터에는 귀마다의 음색만 담고, 두 귀의 시간 차는 그 앞에 따로 지연으로 줍니다. 그래서 방향이 바뀌어도 필터끼리 섞일 때 상쇄되지 않고 시간 차도 부드럽게 움직입니다. 격자는 수평 5° × 수직 10°이며, 다음 점으로 넘어갈 때 두 필터를 20 ms 동안 크로스페이드합니다. 초기 반사음도 반사마다 두 귀의 시간 차와 레벨을 따로 받습니다.</li>
+    <li><strong>스피커 · VBAP, DBAP, AMBI</strong>: 지연 없이 게인만 바꾸므로 모든 스피커가 같은 신호를 같은 순간에 냅니다. 모든 방식은 에너지가 같도록 맞춰져 있어, 방식을 바꾸거나 움직여도 크기가 유지됩니다. 스피커 거리가 서로 다르면(커스텀 배치) 가까운 스피커를 늦추고 줄여서 모두 가장 먼 스피커처럼 도착하게 하고, 이것으로 중앙에서 위상이 맞습니다. 중앙(스위트 스폿)에서 벗어나면 스피커마다 도착 시간이 달라져 콤 필터 같은 음색 변화가 생기는데, 진폭 패닝에 공통인 한계입니다.</li>
+    <li><strong>스피커 · WFS</strong>: 파면을 만들기 위해 스피커마다 지연과 게인을 따로 줍니다. 배열 밖의 음원은 지연 = 거리 ÷ 음속, 배열 안의 음원(포커스)은 먼 스피커가 먼저 울려 파면이 그 점으로 모입니다. 프리필터는 80 Hz부터 공간 앨리어싱 주파수(음속 ÷ (2 × 스피커 간격))까지 옥타브당 +3 dB이고, 그 위는 평탄합니다. WFS는 스스로 시간을 맞추므로 거리 보정은 꺼집니다.</li>
+    <li><strong>일부러 비상관으로 만드는 것</strong>: SPREAD는 오브젝트의 일부를 그대로 두고 나머지를 서로 다른 올패스 8개로 보내, 이웃 스피커가 서로 상관없는 소리를 냅니다. 그래서 한 점이 아니라 넓게 감싸는 음원이 됩니다. 올패스는 위상만 바꾸고 크기는 바꾸지 않습니다. 리버브는 8라인 FDN으로 꼬리끼리 상관이 없고, 헤드폰에서는 비상관 스테레오로 나옵니다. DOPPLER는 거리를 지연으로 바꿔 음높이를 휘게 하며, 오브젝트가 멀어질 때 지연이 0 ms가 되지 않도록 작은 프리딜레이를 둡니다.</li>
+  </ul>
+  <div class="note"><b>TIP</b>스피커 모드에서는 트랙을 모노로 합친 뒤 렌더링합니다. 트랙 안의 역상 성분(스테레오 와이드너, 위상 반전 효과)은 줄거나 사라질 수 있으니, Spatial Object 앞에서 모노로 들어 보세요.</div>
   <h3>Display</h3>
   <p>VIEW → <strong>ROOM</strong>은 룸, 반사음, 리버브를 보여 줍니다. <strong>TRAIL</strong>은 도플러가 켜진 오브젝트 뒤에 사라지는 점을 남기며, 간격이 넓을수록 빠릅니다.</p>
 </section>
@@ -1301,7 +1320,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   <h2>Orbit Link</h2>
   <p class="tl"><span>따라 하기 →</span> <a href="/orbitscore/tutorials/#16-orbit-link">튜토리얼 16 Orbit Link</a></p>
   <p>Orbit Link는 오브젝트의 위치, 레벨, 색, 씬 상태를 OSC로 다른 프로젝트에 보내고, 다른 프로젝트에서 위치와 설정을 받습니다. 두 컴포넌트에는 About 페이지(제품, 버전, 제작자, 저작권)가 있고, <strong>Open Wiki</strong>를 누르면 이 위키가 열립니다.</p>
-  <h3>OrbitLink_In.tox</h3>
+  <h3>OrbitLink_In 0.9 beta.tox</h3>
   <p>Orbit Score의 데이터를 받는 TouchDesigner 컴포넌트입니다. 출력 <strong>objects_chop</strong>은 <code>count</code>와 오브젝트별 <code>o1_x o1_y o1_z</code>, <code>o2_x</code> …가 담긴 CHOP입니다(Live 트랙 순서). 데이터가 들어오는 동안 Status에 <span class="mono">3 objects · live</span>가 표시됩니다.</p>
   <p>출력에 마우스를 올리면 이름이 보입니다: <code>names_dat</code>, <code>objects_chop</code>, <code>scenes_dat</code>, <code>points_pop</code>. POP 출력(<code>points_pop</code>)은 오브젝트마다 점 하나(점 0 = 오브젝트 1)를 내보내며 <code>P</code>(위치), <code>Color</code>(트랙 색), <code>level</code>, <code>speed</code>, <code>id</code>(오브젝트 번호)를 담습니다. 항상 켜져 있고 인스턴싱이나 다른 POP에 바로 연결할 수 있습니다.</p>
   <p>노드 뷰어에는 트랙마다 한 줄씩 이름과 색 점이 표시됩니다. 줄들 위의 <span class="mono">each object:</span>는 들어오고 있는 값을 보여 주고(pos · aed · level · colour · speed · vel · chaos · shape · size · rot · active · motion), 맨 아래의 <span class="mono">set:</span>은 세트 전체 값을 보여 줍니다(scene · transport · groups · room · morph). 오브젝트가 많아 다 보이지 않으면 활성화된 뷰어 위에서 마우스 휠로 스크롤하며(Preview 페이지 → Scroll), 마지막 줄에 <span class="mono">↑ n above · ↓ n more</span>가 표시됩니다. 줄마다 그 오브젝트의 위치를 무엇이 정하는지도 표시됩니다: <span class="mono">position: Orbit Score</span>(자신의 움직임과 씬) 또는 <span class="mono">position: Orbit Out</span>(OrbitLink_Out이나 다른 프로그램이 보내는 위치 스트림). <code>names_dat</code>에는 오브젝트마다 트랙 이름과 모양(point / line / box / plane)이 담깁니다.</p>
@@ -1324,7 +1343,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   </table></div>
   <p>채널은 번호가 아니라 이름으로 읽으세요. 예: <code>op('orbit_in')['o1_x']</code>. Out 토글에 따라 채널 순서와 개수가 바뀝니다.</p>
   <p>위치 단위는 링 반지름입니다: 1 = 스피커 링, X 오른쪽, Y 위, −Z 정면.</p>
-  <h3>OrbitLink_Out.tox</h3>
+  <h3>OrbitLink_Out 0.9 beta.tox</h3>
   <p>다른 프로젝트에서 오브젝트를 움직이는 TouchDesigner 컴포넌트입니다. 입력은 <code>chop_in</code>과 <code>pop_in</code> 두 개입니다(마우스를 올리면 이름이 보입니다).</p>
   <ul>
     <li><strong>CHOP(왼쪽)</strong>: OrbitLink_In과 같은 이름의 채널(<code>o1_x o1_y o1_z</code> …), 또는 오브젝트당 샘플 하나(<code>tx ty tz</code>, <code>x y z</code>, <code>P_0 P_1 P_2</code>, <code>az el dist</code>; 샘플 0 = 오브젝트 1).</li>
@@ -1382,9 +1401,9 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <thead><tr><th>연결</th><th>설정하는 곳</th></tr></thead>
     <tbody>
       <tr><td>Live → Orbit Score</td><td>Live의 <strong>Spatial Master</strong> → 포트 옆 <strong>host</strong>에 Orbit Score 컴퓨터의 IP 주소를 입력하고 Enter. Live 세트에 저장되고, 모든 Spatial Object와 Spatial Renderer가 따라갑니다. 포트 9001</td></tr>
-      <tr><td>Orbit Score → Live</td><td>Orbit Score 컴포넌트의 <strong>OSC</strong> 페이지 → <strong>Live computer (host)</strong>에 Live 컴퓨터의 IP 주소. 포트 9002</td></tr>
-      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC out</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
-      <tr><td>비주얼 → Orbit Score</td><td><code>OrbitLink_Out.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
+      <tr><td>Orbit Score → Live</td><td>Orbit Score 컴포넌트의 <strong>OSC</strong> 페이지 → <strong>Live computer (host)</strong>에 Live 컴퓨터의 IP 주소. 포트 9002. Orbit Score는 이 컴퓨터의 Live만 받습니다(127.0.0.1이나 이 컴퓨터 자신의 주소 = 이 컴퓨터의 Live). 다른 컴퓨터는 LOG에 <em>ignored</em>로 표시됩니다. Orbit Link Out의 원격 조작(9011 포트)은 어느 컴퓨터에서든 받습니다</td></tr>
+      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC out</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In 0.9 beta.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
+      <tr><td>비주얼 → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
     </tbody>
   </table>
   <p>컴퓨터 한 대에서는 모든 호스트를 127.0.0.1로 둡니다. 공연에서는 유선 네트워크를 쓰고, macOS 방화벽이 물으면 TouchDesigner와 Live를 허용하세요.</p>
@@ -1401,7 +1420,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><td>LIVE</td><td><strong>MONITOR</strong> 끔 / 헤드폰 / 스피커 · <strong>MASTER</strong> 볼륨과 MUTE · 연결 상태 · <strong>TRACKS</strong>: 표시, 이름표, 뮤트, 색, 레벨</td></tr>
     <tr><td>SPACE</td><td>패닝 모델 · 룸(프리셋과 저장한 룸, 리버브, 반사음과 폭 · 깊이 · 높이, 귀 높이)</td></tr>
     <tr><td>VIEW</td><td>AUTO ORBIT · RESET VIEW(처음 시점으로, 자동 회전 끔) · THEME: WHITE / BLACK · 이름, 귀, 머리, 돔 가이드(스피커 위치를 점선으로), 룸, 궤적, 스피커 번호 표시 · 3D 뷰 왼쪽 가장자리의 <span class="pill">▲</span> <span class="pill">▼</span>로 그림을 위아래로 이동</td></tr>
-    <tr><td>LOG</td><td><strong>CONNECTIONS</strong>: Ableton Live(주소) · OSC out(켜기/끄기, 호스트, 포트, 초당 횟수, 보내는 내용) · OSC in(9011 포트, 받는 상태) · 그 아래 로그 칸이 남는 높이를 다 씀(트랙패드 스크롤): 연결 상태, 경고(탭에 ⚠), 디바이스 메시지 · COPY · CLEAR · RESEND</td></tr>
+    <tr><td>LOG</td><td><strong>CONNECTIONS</strong>: Ableton Live(주소, 다른 컴퓨터의 Live는 <em>ignored</em>로 표시) · OSC out(켜기/끄기, 호스트, 포트, 초당 횟수, 보내는 내용) · OSC in(9011 포트, 받는 상태) · 그 아래 로그 칸이 남는 높이를 다 씀(트랙패드 스크롤): 연결 상태, 경고(탭에 ⚠), 디바이스 메시지 · COPY · CLEAR · RESEND</td></tr>
   </table></div>
   <figure><img src="media/ui-live.jpg?v=1201b" alt="LIVE 탭: MONITOR(MASTER, MUTE), SOURCE(PORT), TRACKS" loading="lazy" width="362" height="335"><figcaption>FIG. 7.2 — LIVE 탭</figcaption></figure>
   <h3>Track colour</h3>
@@ -1451,6 +1470,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><th>증상</th><th>확인할 것</th></tr>
     <tr><td>트랙이 화면에 나타나지 않음</td><td>트랙에 Spatial Object가 있어야 합니다. 세트에 Spatial Master가 있는지 확인하고 LOG 탭 → RESEND</td></tr>
     <tr><td>아무것도 나타나지 않음</td><td>LIVE 탭의 PORT가 9001인지 확인합니다. 이 포트는 TouchDesigner 프로젝트 하나만 쓸 수 있습니다</td></tr>
+    <tr><td>Live는 켜져 있는데 아무것도 안 들어옴</td><td>LOG → CONNECTIONS에 <em>ignored: Live on &lt;주소&gt; (not the Live computer on the OSC page)</em>가 보이면 Live가 다른 컴퓨터에 있는 것입니다. Orbit Score 컴포넌트의 OSC 페이지 → <strong>Live computer (host)</strong>에 그 주소를 입력합니다(<a href="#ko-several-computers">여러 컴퓨터</a>)</td></tr>
     <tr><td>스피커 모드에서 소리가 안 남</td><td>ORBIT RENDER 트랙에 Spatial Renderer가 있는지, SPEAKERS 상태가 ✓인지, 인터페이스가 Live의 Output Device이고 Output Config에서 출력 쌍이 켜져 있는지, MASTER가 뮤트되지 않았는지</td></tr>
     <tr><td>Live 출력이 1/2뿐임</td><td>인터페이스가 2채널 모드입니다. 포맷을 바꾸거나(macOS) ASIO 드라이버를 설치한 뒤(Windows) Live에서 다시 선택합니다</td></tr>
     <tr><td>스피커 모드에서 일부 트랙이 안 들림</td><td>Spatial Object가 없는 트랙은 스피커 모드에서 꺼집니다. 필요한 트랙에 디바이스를 추가합니다</td></tr>

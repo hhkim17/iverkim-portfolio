@@ -27,6 +27,9 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
 
 ## Done
 
+- 2026-12-06 · Orbit Link file names `OrbitLink_In 0.9 beta.tox` / `OrbitLink_Out 0.9 beta.tox` in the wiki, tutorial 16 and the download page.
+- 2026-12-06 · Live computer (host) filter: several-computers table (row Orbit Score → Live), LOG CONNECTIONS row, troubleshooting row "Live is running but nothing comes in" (EN + KO). Nothing written about locked components.
+- 2026-12-06 · New "Phase" section in 04 Room and distance (`#phase` / `#ko-phase`), EN + KO, with the mono tip.
 - 2026-12-03 · The new logo is now in the software too: Orbit Score sidebar, Orbit Link In / Out, and a small grey logo beside the version on Spatial Object, Spatial Master and Spatial Renderer. **Screenshots:** every device picture and every Orbit Score / Orbit Link picture.
 - 2026-12-03 · **New logo (drawn by the user).** Source files in the project folder: `logos/orbs_LOGO.ai`, `orbs_LOGO_b.png` (black), `orbs_LOGO_w.png` (white), 8000x4500; ready-made 2080x992 copies `logos/orbs-logo-black-2080.png` / `orbs-logo-white-2080.png`. Replace the wiki logo (media/orbs-logo.png and any favicon / header use) and retake every screenshot that shows the logo once the software has it.
 - 2026-12-03 · **LOG tab has a new section ABLETON LIVE** above OSC OUT: "Ableton computer" = the address Orbit Score sends to Ableton Live at (127.0.0.1 = this computer; double-click to type the Live computer's IP). So the LOG tab now holds both addresses: ABLETON LIVE (to Live) and OSC OUT (positions to other software / Orbit Link). Update the two-computers steps: the Orbit Score side is set here, no longer only in the component's OSC page. **Screenshot:** LOG tab.
@@ -94,43 +97,3 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
   - Deleting a scene while Live plays: "Stop Live first to delete a scene" (its locator can only be removed while stopped).
   - Spatial Object warns when its HRTF files are missing: device line "HRTF not found: keep the support folder next to the devices", LOG > WARNINGS.
   - **Screenshots needed:** Object Editor MOTION (the Around row) and SOUND (RESET), the editor list column (UNDO / REDO), SCENES tab of the beta (EXPORT / IMPORT greyed).
-
-## 2026-12-05 · Orbit Link file names
-- The Orbit Link files now carry the version, like the editor: **OrbitLink_In 0.9 beta.tox** / **OrbitLink_Out 0.9 beta.tox** (both packages, in `OrbitScore TD 0.9 beta/`). Update every place in the wiki, tutorial and download page that says `OrbitLink_In.tox` / `OrbitLink_Out.tox`.
-- Dropped into TouchDesigner the editor shows as `OrbitScore_beta_v0_9`. Its OSC page (Live ports, host, timeout, Orbit Link, remote control) works the same as before.
-
-## 2026-12-05 · Live computer (host) now chooses which Live drives Orbit Score
-- Orbit Score takes Live's messages (port 9001) only from the computer set in **OSC > Live computer (host)**. 127.0.0.1 (default) or this computer's own address = only the Live on this computer. Another address = only the Live on that computer. Before, any computer whose Spatial Master pointed here was mixed in.
-- Remote control (Orbit Link Out, port 9011) still comes from any computer.
-- Ignored senders show in **LOG > CONNECTION** as "ignored: Live on <address> (not the Live computer on the OSC page)". Worth a line in troubleshooting ("Live is running but nothing comes in").
-- ~~Orbit Score, Orbit Link In and Orbit Link Out in the beta download are locked~~ (2026-12-05 18:19: back to unlocked — the beta download ships unlocked; do not write that they are locked).
-
-## 2026-12-06 · New section: how Orbit Score handles phase (Iver: "이거 위키에 넣자")
-Suggested place: a short "How it sounds / Phase" section after the rendering or speaker pages (EN + KO). Source: device code as of late November (structure unchanged since). Keep it factual, no comparisons with other tools.
-
-**Short version:** the direct sound is kept in phase (minimum-phase HRTF with the time difference given separately, amplitude panning, distance compensation). Only width and room (SPREAD, reverb) are decorrelated on purpose. WFS uses time differences on purpose to build a wavefront.
-
-**Headphones (binaural)**
-- Measured MIT KEMAR HRIRs, converted to minimum phase (about 1.33 ms). The filter carries the ear colouring only; the interaural time difference (ITD) is a separate delay before it. So when the direction changes, filters mix without cancelling each other and the time difference moves smoothly.
-- HRTF grid 5° (azimuth) × 10° (elevation). Moving to the next grid point crossfades old and new filter over 20 ms.
-- Early reflections on headphones: each reflection gets its own time difference (Woodworth formula) and level per ear.
-
-**Speakers — amplitude panning (VBAP / DBAP / AMBI)**
-- Gains only, no delay: every speaker plays the same signal at the same moment, so the speakers stay in phase.
-- Every model is normalised to the same energy (sum of squares = 1): switching models or moving keeps the level.
-- Distance compensation: with speakers at different distances (custom layouts), the nearer speakers are delayed and turned down so all arrive like the farthest one. Aligns phase at the centre.
-- Limit (common to amplitude panning): away from the centre (sweet spot) the speakers arrive at different times and some comb-filter colouring appears.
-
-**Speakers — WFS**
-- Each speaker gets its own delay and gain, to build a real wavefront. Source outside the array: delay = distance / speed of sound. Source inside (focused): the far speakers fire first so the wave converges on the point.
-- Pre-filter: +3 dB per octave from 80 Hz up to the spatial aliasing frequency c / (2 × speaker spacing), flat above.
-- Distance compensation is off in WFS (it times itself).
-
-**Decorrelated on purpose**
-- SPREAD: part of a spread object stays coherent, the rest goes through 8 different all-pass copies, so neighbouring speakers play uncorrelated versions: a wide, enveloping source instead of a phantom point. All-pass changes phase only, not level.
-- Reverb: 8-line FDN, mutually uncorrelated tails; on headphones a decorrelated stereo pair.
-- DOPPLER: the distance becomes a delay, so the pitch bends; a small pre-delay keeps the delay from reaching 0 ms when an object moves away.
-
-**Tip for users:** in speaker mode a track's stereo is summed to mono before rendering. Out-of-phase content in a track (stereo wideners, phase-flip effects) can shrink or vanish in the sum: check the sound in mono in front of Spatial Object.
-
-KO (요약, 본문은 위 내용을 번역): 직접음은 위상을 맞추고(최소 위상 HRTF + 두 귀 시간 차 분리, 진폭 패닝, 거리 보정), 넓이와 공간감(SPREAD, 리버브)만 일부러 비상관으로 만든다. WFS는 파면을 만들려고 시간 차를 일부러 쓴다. 스피커 모드에서는 트랙을 모노로 합치므로 역상 성분은 Spatial Object 앞에서 모노로 확인할 것.

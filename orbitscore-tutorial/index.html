@@ -1077,14 +1077,14 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   </figure>
 
   <h2><span class="n">01</span>Receive in TouchDesigner</h2>
-  <p>First turn Orbit Score's output on: <strong>LOG</strong> tab → <strong>CONNECTIONS</strong> → <strong>OSC out</strong> → ON (it starts off). Then drop <strong>OrbitLink_In.tox</strong> into your TouchDesigner project. Its Status reads, for example, <em>4 objects · live</em> while data arrives. Hover over its outputs to see their names. The quickest start is <strong>points_pop</strong>: one point per object (point 0 = object 1) with its position, its track colour, level and speed.</p>
+  <p>First turn Orbit Score's output on: <strong>LOG</strong> tab → <strong>CONNECTIONS</strong> → <strong>OSC out</strong> → ON (it starts off). Then drop <strong>OrbitLink_In 0.9 beta.tox</strong> into your TouchDesigner project. Its Status reads, for example, <em>4 objects · live</em> while data arrives. Hover over its outputs to see their names. The quickest start is <strong>points_pop</strong>: one point per object (point 0 = object 1) with its position, its track colour, level and speed.</p>
   <p>Point a Geometry COMP's instancing at that POP: <strong>P(0) P(1) P(2)</strong> for translate and <strong>Color(0) Color(1) Color(2)</strong> for colour. Each object becomes one instance in its track colour.</p>
 
   <h2><span class="n">02</span>Channel names</h2>
   <p><strong>objects_chop</strong> has a channel per value: <code>o1_x o1_y o1_z</code> for object 1, <code>o2_…</code> for object 2, in Live's track order. The Out toggles add level, colour, speed, shape, transport and more. Read channels by name, such as <code>op('orbit_in')['o1_x']</code>, because the toggles change their order. Positions are in ring radii: 1 is the speaker ring, X right, Y up, −Z front.</p>
 
   <h2><span class="n">03</span>Send from a CHOP</h2>
-  <p>To move objects from a visual, drop in <strong>OrbitLink_Out.tox</strong>. Name your channels <code>o1_x o1_y o1_z</code> (<code>o2_…</code> for object 2) and wire them into its left input.</p>
+  <p>To move objects from a visual, drop in <strong>OrbitLink_Out 0.9 beta.tox</strong>. Name your channels <code>o1_x o1_y o1_z</code> (<code>o2_…</code> for object 2) and wire them into its left input.</p>
   <figure>
     <div class="shot"><img src="media/link-send-chop.jpg" alt="Two LFO CHOPs and a Constant named o1_x o1_y o1_z, merged into the left input of OrbitLink_Out" width="1016" height="576" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
     <figcaption>FIG. 16.2 · Sending from a CHOP: object 1 on a circle.</figcaption>
@@ -1122,17 +1122,17 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <tbody>
       <tr><td>Live → Orbit Score</td><td>Live, <strong>Spatial Master</strong> → <strong>host</strong> (next to the port) = the Orbit Score computer's IP address, then Enter. Saved with the Live set; every Spatial Object and Spatial Renderer follows it. Port 9001</td></tr>
       <tr><td>Orbit Score → Live</td><td>Orbit Score component, <strong>OSC</strong> page → <strong>Live computer (host)</strong> = the Live computer's IP address. Port 9002</td></tr>
-      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC out</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In.tox</code> or any OSC software on port 9010</td></tr>
-      <tr><td>Visuals → Orbit Score</td><td><code>OrbitLink_Out.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
+      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC out</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In 0.9 beta.tox</code> or any OSC software on port 9010</td></tr>
+      <tr><td>Visuals → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
     </tbody>
   </table>
   <p>On one computer every host stays 127.0.0.1. Use a wired network for shows, and allow TouchDesigner and Live when the macOS firewall asks.</p>
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
-    <li>OrbitLink_In.tox → points_pop → instancing.</li>
+    <li>OrbitLink_In 0.9 beta.tox → points_pop → instancing.</li>
     <li>Read objects_chop channels by name.</li>
-    <li>OrbitLink_Out.tox: o1_x o1_y o1_z into the left input, or a POP into the right.</li>
+    <li>OrbitLink_Out 0.9 beta.tox: o1_x o1_y o1_z into the left input, or a POP into the right.</li>
     <li>Other software: OSC, port 9010 out and 9011 in.</li>
     <li>Several computers: Spatial Master host, the OSC page's Live computer, OSC out host.</li>
   </ol>
@@ -1928,14 +1928,14 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   </figure>
 
   <h2><span class="n">01</span>Receive in TouchDesigner</h2>
-  <p>먼저 Orbit Score의 내보내기를 켭니다: <strong>LOG</strong> 탭 → <strong>CONNECTIONS</strong> → <strong>OSC out</strong> → ON (처음에는 꺼져 있습니다). 그다음 <strong>OrbitLink_In.tox</strong>를 TouchDesigner 프로젝트에 끌어다 놓습니다. 데이터가 들어오면 Status에 <em>4 objects · live</em>처럼 표시됩니다. 출력에 마우스를 올리면 이름이 보입니다. 가장 쉬운 시작은 <strong>points_pop</strong>입니다. 오브젝트마다 점이 하나씩(점 0 = 오브젝트 1) 있고, 위치, 트랙 색, 레벨, 속도가 들어 있습니다.</p>
+  <p>먼저 Orbit Score의 내보내기를 켭니다: <strong>LOG</strong> 탭 → <strong>CONNECTIONS</strong> → <strong>OSC out</strong> → ON (처음에는 꺼져 있습니다). 그다음 <strong>OrbitLink_In 0.9 beta.tox</strong>를 TouchDesigner 프로젝트에 끌어다 놓습니다. 데이터가 들어오면 Status에 <em>4 objects · live</em>처럼 표시됩니다. 출력에 마우스를 올리면 이름이 보입니다. 가장 쉬운 시작은 <strong>points_pop</strong>입니다. 오브젝트마다 점이 하나씩(점 0 = 오브젝트 1) 있고, 위치, 트랙 색, 레벨, 속도가 들어 있습니다.</p>
   <p>Geometry COMP의 인스턴싱을 이 POP에 연결하고, 위치에 <strong>P(0) P(1) P(2)</strong>, 색에 <strong>Color(0) Color(1) Color(2)</strong>를 넣습니다. 오브젝트 하나가 트랙 색의 인스턴스 하나가 됩니다.</p>
 
   <h2><span class="n">02</span>Channel names</h2>
   <p><strong>objects_chop</strong>에는 값마다 채널이 있습니다. 오브젝트 1은 <code>o1_x o1_y o1_z</code>, 오브젝트 2는 <code>o2_…</code>이고, 순서는 Live 트랙 순서입니다. Out 토글을 켜면 레벨, 색, 속도, 모양, 트랜스포트 등이 더해집니다. 토글에 따라 채널 순서가 바뀌므로 <code>op('orbit_in')['o1_x']</code>처럼 이름으로 읽으세요. 위치 단위는 링 반지름입니다. 1이 스피커 링이고, X 오른쪽, Y 위, −Z가 앞입니다.</p>
 
   <h2><span class="n">03</span>Send from a CHOP</h2>
-  <p>비주얼에서 오브젝트를 움직이려면 <strong>OrbitLink_Out.tox</strong>를 넣습니다. 채널 이름을 <code>o1_x o1_y o1_z</code>(오브젝트 2는 <code>o2_…</code>)로 짓고 왼쪽 입력에 연결합니다.</p>
+  <p>비주얼에서 오브젝트를 움직이려면 <strong>OrbitLink_Out 0.9 beta.tox</strong>를 넣습니다. 채널 이름을 <code>o1_x o1_y o1_z</code>(오브젝트 2는 <code>o2_…</code>)로 짓고 왼쪽 입력에 연결합니다.</p>
   <figure>
     <div class="shot"><img src="media/link-send-chop.jpg" alt="o1_x o1_y o1_z라는 이름의 LFO CHOP 둘과 Constant를 합쳐 OrbitLink_Out 왼쪽 입력에 연결" width="1016" height="576" loading="lazy"><span class="tag">TOUCHDESIGNER</span></div>
     <figcaption>그림 16.2 · CHOP으로 보내기: 원을 그리는 오브젝트 1.</figcaption>
@@ -1973,17 +1973,17 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
     <tbody>
       <tr><td>Live → Orbit Score</td><td>Live의 <strong>Spatial Master</strong> → 포트 옆 <strong>host</strong>에 Orbit Score 컴퓨터의 IP 주소를 입력하고 Enter. Live 세트에 저장되고, 모든 Spatial Object와 Spatial Renderer가 따라갑니다. 포트 9001</td></tr>
       <tr><td>Orbit Score → Live</td><td>Orbit Score 컴포넌트의 <strong>OSC</strong> 페이지 → <strong>Live computer (host)</strong>에 Live 컴퓨터의 IP 주소. 포트 9002</td></tr>
-      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC out</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
-      <tr><td>비주얼 → Orbit Score</td><td><code>OrbitLink_Out.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
+      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC out</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In 0.9 beta.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
+      <tr><td>비주얼 → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
     </tbody>
   </table>
   <p>컴퓨터 한 대에서는 모든 호스트를 127.0.0.1로 둡니다. 공연에서는 유선 네트워크를 쓰고, macOS 방화벽이 물으면 TouchDesigner와 Live를 허용하세요.</p>
 
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
-    <li>OrbitLink_In.tox → points_pop → 인스턴싱</li>
+    <li>OrbitLink_In 0.9 beta.tox → points_pop → 인스턴싱</li>
     <li>objects_chop 채널은 이름으로 읽기</li>
-    <li>OrbitLink_Out.tox: 왼쪽에 o1_x o1_y o1_z, 오른쪽에 POP</li>
+    <li>OrbitLink_Out 0.9 beta.tox: 왼쪽에 o1_x o1_y o1_z, 오른쪽에 POP</li>
     <li>다른 프로그램은 OSC, 보내기 9010 · 받기 9011</li>
     <li>여러 컴퓨터: Spatial Master host, OSC 페이지의 Live computer, OSC out 호스트.</li>
   </ol>
