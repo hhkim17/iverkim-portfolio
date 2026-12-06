@@ -611,6 +611,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <div class="card"><div class="k">macOS</div><div class="v">Core Audio</div><p>Manufacturer's driver if required. <strong>Audio MIDI Setup</strong>: output <strong>Format</strong> set to the multichannel mode, 48 kHz (some interfaces default to 2 channels). Live → Settings → Audio: the interface as <strong>Output Device</strong>. Several interfaces: an Aggregate Device.</p></div>
     <div class="card"><div class="k">Windows</div><div class="v">ASIO</div><p>The interface's <strong>ASIO driver</strong> (MME/WDM usually provide 2 channels). Live → Settings → Audio: <strong>Driver Type ASIO</strong>, the interface as Audio Device, 48 kHz.</p></div>
   </div>
+  <div class="card" style="margin-top:12px"><div class="k">Network audio</div><div class="v">Dante</div><p>A Dante card in the interface, or <strong>Dante Virtual Soundcard</strong> on the computer (Core Audio on macOS, ASIO on Windows), chosen in Live like any interface. Set its channel count to at least the number of speakers: Virtual Soundcard gives up to 64 channels at 44.1/48 kHz (32 at 88.2/96 kHz) and needs a gigabit network above 32 channels. The sample rate is set in <strong>Dante Controller</strong> (Device Config) and must match Live's. Then route the computer's transmit channels to the speakers' amplifiers or processors in Dante Controller. Dante Via is limited to 16 channels at 48 kHz.</p></div>
   <p>Live → Settings → Audio → <strong>Output Config</strong>: all output pairs used by the speakers enabled.</p>
   <h3>SPEAKERS tab</h3>
   <div class="tw"><table>
@@ -902,6 +903,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><td>Live is running but nothing comes in</td><td>LOG → CONNECTIONS: <em>ignored: Live on &lt;address&gt; (not the Live computer on the OSC page)</em> means Live is on another computer. Set the Orbit Score component's OSC page → <strong>Live computer (host)</strong> to that address (<a href="#several-computers">several computers</a>)</td></tr>
     <tr><td>No sound in speaker mode</td><td>Is there a Spatial Renderer on ORBIT RENDER? Is the SPEAKERS status ✓? Is the interface Live's Output Device, with the pairs enabled in Output Config? Is MASTER muted?</td></tr>
     <tr><td>Live shows only outputs 1/2</td><td>The interface is in 2-channel mode: set its Format (macOS) or install its ASIO driver (Windows), then choose it again in Live</td></tr>
+    <tr><td>No sound over Dante</td><td>In Dante Controller: Virtual Soundcard started, its sample rate the same as Live's, and its transmit channels routed to the speakers' devices (green ticks). In Live, enough output channels enabled in Output Config</td></tr>
     <tr><td>Some tracks go silent in speaker mode</td><td>Tracks without a Spatial Object are muted in speaker mode. Add one</td></tr>
     <tr><td>No room on headphones</td><td>The ORBIT RENDER track must be in the set, playing to Main</td></tr>
     <tr><td>⚠ on the LOG tab</td><td>The warning says which check failed — usually too few outputs for the layout, or a sample-rate mismatch</td></tr>
@@ -1180,6 +1182,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <div class="card"><div class="k">macOS</div><div class="v">Core Audio</div><p>필요 시 제조사 드라이버. <strong>오디오 MIDI 설정</strong>: 출력 <strong>포맷</strong>을 다채널 모드, 48 kHz로 (기본값이 2채널인 장비가 있음). Live → 설정 → Audio: 인터페이스를 <strong>Output Device</strong>로. 인터페이스가 여러 대이면 통합 기기(Aggregate Device).</p></div>
     <div class="card"><div class="k">Windows</div><div class="v">ASIO</div><p>인터페이스의 <strong>ASIO 드라이버</strong> (MME/WDM은 보통 2채널). Live → 설정 → Audio: <strong>Driver Type ASIO</strong>, Audio Device = 인터페이스, 48 kHz.</p></div>
   </div>
+  <div class="card" style="margin-top:12px"><div class="k">네트워크 오디오</div><div class="v">Dante</div><p>Dante 카드가 달린 인터페이스나 컴퓨터의 <strong>Dante Virtual Soundcard</strong>(macOS는 Core Audio, Windows는 ASIO)를 다른 인터페이스처럼 Live에서 고릅니다. 채널 수는 스피커 수 이상으로 맞춥니다. Virtual Soundcard는 44.1/48 kHz에서 최대 64채널(88.2/96 kHz에서 32채널)이고, 32채널을 넘으면 기가비트 네트워크가 필요합니다. 샘플레이트는 <strong>Dante Controller</strong>(Device Config)에서 정하며 Live와 같아야 합니다. 그다음 Dante Controller에서 컴퓨터의 송신 채널을 스피커 쪽 앰프나 프로세서로 라우팅합니다. Dante Via는 48 kHz, 16채널까지입니다.</p></div>
   <p>Live → 설정 → Audio → <strong>Output Config</strong>: 스피커가 쓰는 출력 쌍을 모두 활성화.</p>
   <h3>SPEAKERS tab</h3>
   <div class="tw"><table>
@@ -1471,6 +1474,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><td>Live는 켜져 있는데 아무것도 안 들어옴</td><td>LOG → CONNECTIONS에 <em>ignored: Live on &lt;주소&gt; (not the Live computer on the OSC page)</em>가 보이면 Live가 다른 컴퓨터에 있는 것입니다. Orbit Score 컴포넌트의 OSC 페이지 → <strong>Live computer (host)</strong>에 그 주소를 입력합니다(<a href="#ko-several-computers">여러 컴퓨터</a>)</td></tr>
     <tr><td>스피커 모드에서 소리가 안 남</td><td>ORBIT RENDER 트랙에 Spatial Renderer가 있는지, SPEAKERS 상태가 ✓인지, 인터페이스가 Live의 Output Device이고 Output Config에서 출력 쌍이 켜져 있는지, MASTER가 뮤트되지 않았는지</td></tr>
     <tr><td>Live 출력이 1/2뿐임</td><td>인터페이스가 2채널 모드입니다. 포맷을 바꾸거나(macOS) ASIO 드라이버를 설치한 뒤(Windows) Live에서 다시 선택합니다</td></tr>
+    <tr><td>Dante로 소리가 안 나옴</td><td>Dante Controller에서 Virtual Soundcard가 켜져 있는지, 샘플레이트가 Live와 같은지, 송신 채널이 스피커 쪽 장비로 라우팅되어 있는지(초록 체크) 확인합니다. Live의 Output Config에서도 출력 채널이 충분히 켜져 있어야 합니다</td></tr>
     <tr><td>스피커 모드에서 일부 트랙이 안 들림</td><td>Spatial Object가 없는 트랙은 스피커 모드에서 꺼집니다. 필요한 트랙에 디바이스를 추가합니다</td></tr>
     <tr><td>헤드폰에서 룸이 안 들림</td><td>ORBIT RENDER 트랙이 세트에 있고 Main으로 나가야 합니다</td></tr>
     <tr><td>LOG 탭에 ⚠</td><td>어떤 검사가 실패했는지 적혀 있습니다. 보통 레이아웃보다 출력이 적거나 샘플레이트가 맞지 않는 경우입니다</td></tr>
