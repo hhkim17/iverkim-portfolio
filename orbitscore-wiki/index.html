@@ -328,22 +328,6 @@ html{scrollbar-gutter:stable}  /* same page width with or without a scrollbar: t
 .ov-illo .il-face{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ov-illo .il-roomg{opacity:.32}:root:not([data-theme="light"]) .ov-illo .il-sh{opacity:.6}}
 :root[data-view="classic"] .ov-illo{filter:grayscale(1)}
-/* report-a-problem form at the end of the page: sent by email through FormSubmit (formsubmit.co); styled like the tool's fields */
-.report{margin-top:56px;padding-top:28px;border-top:1px solid var(--hair)}
-.rform{display:flex;flex-direction:column;gap:14px;margin-top:14px}
-.rform .rrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rform label{display:flex;flex-direction:column;gap:6px;font:400 10px/1.2 var(--f-title);letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
-.rform input,.rform select,.rform textarea{font:400 13px/1.5 var(--f-body);letter-spacing:0;text-transform:none;color:var(--ink);background:color-mix(in srgb,var(--btn) 70%,transparent);border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:3px;padding:8px 10px;outline:none}
-.rform textarea{resize:vertical;min-height:110px}
-.rform select{appearance:none;-webkit-appearance:none;padding-right:30px;background:color-mix(in srgb,var(--btn) 70%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23777'/%3E%3C/svg%3E") no-repeat right 12px center}
-.rform input:focus,.rform select:focus,.rform textarea:focus{border-color:var(--drop);box-shadow:0 0 0 2px color-mix(in srgb,var(--drop) 25%,transparent)}
-.rform .rhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.rform .rsend{display:flex;align-items:center;gap:14px}
-.rform .btn{width:auto;flex:0 0 auto;padding:9px 26px;cursor:pointer}
-.rform .btn[disabled]{opacity:.5;cursor:default}
-.rform .rstatus{font:400 12px/1.4 var(--f-body);color:var(--mid)}
-.rform .rstatus.ok{color:var(--ink)}
-@media (max-width:900px){.rform .rrow{grid-template-columns:1fr}}
 /* CLASSIC view (top bar COLOUR / CLASSIC, saved for every Orbit Score page): plain black and white, nothing moving, square edges, one typeface */
 :root[data-view="classic"]{--sheet:#fff;--bg:#fff;--card:#fff;--ink:#000;--mid:#555;--faint:#bbb;--hair:#d6d6d6;--fill:#f1f1f1;--btn:#fff;--on:#000;--drop:#000;--tint:#999;--touch:#000;--l:#000;--r:#000;--grad:none;--f-title:var(--f-mono);--f-body:var(--f-mono);color-scheme:light}
 @media (prefers-color-scheme: dark){:root[data-view="classic"]:not([data-theme="light"]){--sheet:#000;--bg:#000;--card:#000;--ink:#fff;--mid:#aaa;--faint:#555;--hair:#2c2c2c;--fill:#141414;--btn:#000;--on:#fff;--drop:#fff;--tint:#777;--touch:#fff;--l:#fff;--r:#fff;color-scheme:dark}}
@@ -917,7 +901,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><td>Paths, groups or scenes are gone after reopening a set</td><td>Save the Live set after editing (the screen's own save does not save Live). The backup in <code>spatialize_snapshots/</code> still holds the object settings and paths</td></tr>
     <tr><td>The picture is limited to 1280 pixels</td><td>TouchDesigner Non-Commercial renders at most 1280 × 1280</td></tr>
   </table></div>
-  <p>Not listed here? Use <a href="#report">Report a Problem</a> at the end of this page.</p>
+  <p>Not listed here? Use <a href="/orbitscore/download/#report">Report a Problem</a> at the bottom of the Download page.</p>
 </section>
 
 <!-- 10 -->
@@ -962,24 +946,6 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   </table></div>
 </section>
 
-<section id="report" class="report">
-  <h3>Report a Problem</h3>
-  <form class="rform" data-lang="en" novalidate>
-    <div class="rrow">
-      <label>Category<select name="topic">
-        <option>Installation</option><option>Audio</option><option>Display</option><option>Other</option>
-      </select></label>
-      <label>Environment<input name="setup" type="text" placeholder="OS, Live and TouchDesigner versions, output"></label>
-    </div>
-    <label>Description<textarea name="message" rows="5" required></textarea></label>
-    <div class="rrow">
-      <label>Name (optional)<input name="name" type="text" autocomplete="name"></label>
-      <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
-    </div>
-    <input type="text" name="_honey" class="rhp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="rsend"><button type="submit" class="btn">SUBMIT</button><span class="rstatus" role="status"></span></div>
-  </form>
-</section>
 
 <footer>
   <div class="foot"><span>Orbit Score · Designed &amp; developed by <a href="/orbitscore/overview/#contact">Studio IVER</a></span><a href="mailto:orbitscore@iverkim.com">orbitscore@iverkim.com</a><a href="https://www.instagram.com/orbs.around.you/" rel="noopener" target="_blank">Instagram @orbs.around.you</a><a href="https://www.instagram.com/iverhkim/" rel="noopener" target="_blank">@iverhkim</a><span>© 2026 Studio IVER</span></div>
@@ -1488,7 +1454,7 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
     <tr><td>세트를 다시 열면 경로, 그룹, 씬이 사라짐</td><td>편집 후 Live 세트를 저장합니다(화면의 저장은 Live를 저장하지 않음). 오브젝트 설정과 경로는 <code>spatialize_snapshots/</code>의 백업에 남아 있습니다</td></tr>
     <tr><td>화면이 1280픽셀로 제한됨</td><td>TouchDesigner Non-Commercial은 최대 1280 × 1280으로 렌더링합니다</td></tr>
   </table></div>
-  <p>여기에 없는 문제는 페이지 맨 아래의 <a href="#ko-report">Report a Problem</a>으로 알려 주세요.</p>
+  <p>여기에 없는 문제는 다운로드 페이지 맨 아래의 <a href="/orbitscore/download/#ko-report">Report a Problem</a>으로 알려 주세요.</p>
 </section>
 
 <!-- 10 -->
@@ -1533,24 +1499,6 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   </table></div>
 </section>
 
-<section id="ko-report" class="report">
-  <h3>Report a Problem</h3>
-  <form class="rform" data-lang="ko" novalidate>
-    <div class="rrow">
-      <label>분류<select name="topic">
-        <option>설치</option><option>오디오</option><option>화면</option><option>기타</option>
-      </select></label>
-      <label>환경<input name="setup" type="text" placeholder="OS, Live · TouchDesigner 버전, 출력 방식"></label>
-    </div>
-    <label>내용<textarea name="message" rows="5" required></textarea></label>
-    <div class="rrow">
-      <label>이름 (선택)<input name="name" type="text" autocomplete="name"></label>
-      <label>이메일 (선택)<input name="email" type="email" autocomplete="email"></label>
-    </div>
-    <input type="text" name="_honey" class="rhp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="rsend"><button type="submit" class="btn">제출</button><span class="rstatus" role="status"></span></div>
-  </form>
-</section>
 
 <footer>
   <div class="foot"><span>Orbit Score · Designed &amp; developed by <a href="/orbitscore/overview/#contact">Studio IVER</a></span><a href="mailto:orbitscore@iverkim.com">orbitscore@iverkim.com</a><a href="https://www.instagram.com/orbs.around.you/" rel="noopener" target="_blank">Instagram @orbs.around.you</a><a href="https://www.instagram.com/iverhkim/" rel="noopener" target="_blank">@iverhkim</a><span>© 2026 Studio IVER</span></div>
@@ -1567,24 +1515,6 @@ nav.side::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:tran
   links.forEach(function(a){a.dataset.id=a.getAttribute('href').slice(1);});
   var sel=document.getElementById('langSel');
 
-  // report-a-problem forms: post to FormSubmit, which emails the wiki's author
-  document.querySelectorAll('form.rform').forEach(function(f){
-    var ko=f.dataset.lang==='ko', st=f.querySelector('.rstatus'), bt=f.querySelector('button');
-    f.addEventListener('submit',function(e){
-      e.preventDefault();
-      var msg=f.message.value.trim();
-      if(!msg){st.className='rstatus';st.textContent=ko?'내용을 입력하세요.':'Description is required.';f.message.focus();return;}
-      if(f._honey.value) return;
-      var data={_subject:'Orbit Score wiki · '+f.topic.value,_template:'table',_captcha:'false',
-                topic:f.topic.value,setup:f.setup.value,message:msg,name:f.name.value,email:f.email.value,page:location.href,language:ko?'ko':'en'};
-      bt.disabled=true; st.className='rstatus'; st.textContent=ko?'전송 중…':'Sending…';
-      fetch('https://formsubmit.co/ajax/orbitscore@iverkim.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;});})
-        .then(function(){f.reset();st.className='rstatus ok';st.textContent=ko?'전송됨':'Sent';})
-        .catch(function(){st.className='rstatus';st.innerHTML=(ko?'전송 실패. ':'Failed to send. ')+'<a href="mailto:orbitscore@iverkim.com?subject=Orbit%20Score">orbitscore@iverkim.com</a>';})
-        .finally(function(){bt.disabled=false;});
-    });
-  });
   var vsel=document.getElementById('viewSel');
   vsel.value=root.dataset.view==='classic'?'classic':'color';
   vsel.addEventListener('change',function(){

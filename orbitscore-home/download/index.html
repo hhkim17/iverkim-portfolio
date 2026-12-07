@@ -210,6 +210,22 @@ td:first-child{width:30%;font-weight:400}
 .cmp td:nth-child(2){width:42%}
 .cmp td:nth-child(n+2){color:var(--ink)}
 @media (max-width:760px){.tree td:first-child{white-space:normal}}
+/* report-a-problem form at the end of the page: sent by email through FormSubmit (formsubmit.co); styled like the tool's fields */
+.report{margin-top:48px;padding-top:28px;border-top:1px solid var(--hair)}
+.rform{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.rform .rrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rform label{display:flex;flex-direction:column;gap:6px;font:400 10px/1.2 var(--f-title);letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.rform input,.rform select,.rform textarea{font:400 13px/1.5 var(--f-body);letter-spacing:0;text-transform:none;color:var(--ink);background:color-mix(in srgb,var(--btn) 70%,transparent);border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:3px;padding:8px 10px;outline:none}
+.rform textarea{resize:vertical;min-height:110px}
+.rform select{appearance:none;-webkit-appearance:none;padding-right:30px;background:color-mix(in srgb,var(--btn) 70%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23777'/%3E%3C/svg%3E") no-repeat right 12px center}
+.rform input:focus,.rform select:focus,.rform textarea:focus{border-color:var(--drop);box-shadow:0 0 0 2px color-mix(in srgb,var(--drop) 25%,transparent)}
+.rform .rhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rform .rsend{display:flex;align-items:center;gap:14px}
+.rform .btn{width:auto;font-size:11px;flex:0 0 auto;padding:9px 26px;cursor:pointer}
+.rform .btn[disabled]{opacity:.5;cursor:default}
+.rform .rstatus{font:400 12px/1.4 var(--f-body);color:var(--mid)}
+.rform .rstatus.ok{color:var(--ink)}
+@media (max-width:900px){.rform .rrow{grid-template-columns:1fr}}
 </style>
 <script>try{if(localStorage.getItem('orbit-score-view')==='classic')document.documentElement.dataset.view='classic';}catch(e){}</script>
 </head>
@@ -236,6 +252,24 @@ td:first-child{width:30%;font-weight:400}
   </div>
   <p class="note" style="margin-top:12px">Free for non-commercial use. For paid performances, commissions, or recordings and videos that earn money, please <a href="mailto:orbitscore@iverkim.com">email first</a>. The files may not be modified or redistributed; the full terms are in LICENSE_FREE.txt.</p>
   <p class="note">Installation: <a href="../tutorials/#02-install">Tutorial 02</a> · <a href="../wiki/#log">Version history</a></p>
+  <div id="report" class="report">
+  <h3>Report a Problem</h3>
+  <form class="rform" data-lang="en" novalidate>
+    <div class="rrow">
+      <label>Category<select name="topic">
+        <option>Installation</option><option>Audio</option><option>Display</option><option>Other</option>
+      </select></label>
+      <label>Environment<input name="setup" type="text" placeholder="OS, Live and TouchDesigner versions, output"></label>
+    </div>
+    <label>Description<textarea name="message" rows="5" required></textarea></label>
+    <div class="rrow">
+      <label>Name (optional)<input name="name" type="text" autocomplete="name"></label>
+      <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+    </div>
+    <input type="text" name="_honey" class="rhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="rsend"><button type="submit" class="btn">SUBMIT</button><span class="rstatus" role="status"></span></div>
+  </form>
+</div>
 </section>
 </main>
 <main data-lang="ko" lang="ko" hidden>
@@ -248,6 +282,24 @@ td:first-child{width:30%;font-weight:400}
   </div>
   <p class="note" style="margin-top:12px">비상업적 용도로 무료입니다. 입장료를 받는 공연, 의뢰 작업, 수익을 내는 음원·영상에 쓰려면 먼저 <a href="mailto:orbitscore@iverkim.com">메일로 문의</a>해 주세요. 파일은 수정하거나 재배포할 수 없으며, 자세한 조건은 LICENSE_FREE.txt에 있습니다.</p>
   <p class="note">설치: <a href="../tutorials/#02-install">튜토리얼 02</a> · <a href="../wiki/#ko-log">버전 기록</a></p>
+  <div id="ko-report" class="report">
+  <h3>Report a Problem</h3>
+  <form class="rform" data-lang="ko" novalidate>
+    <div class="rrow">
+      <label>분류<select name="topic">
+        <option>설치</option><option>오디오</option><option>화면</option><option>기타</option>
+      </select></label>
+      <label>환경<input name="setup" type="text" placeholder="OS, Live · TouchDesigner 버전, 출력 방식"></label>
+    </div>
+    <label>내용<textarea name="message" rows="5" required></textarea></label>
+    <div class="rrow">
+      <label>이름 (선택)<input name="name" type="text" autocomplete="name"></label>
+      <label>이메일 (선택)<input name="email" type="email" autocomplete="email"></label>
+    </div>
+    <input type="text" name="_honey" class="rhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="rsend"><button type="submit" class="btn">제출</button><span class="rstatus" role="status"></span></div>
+  </form>
+</div>
 </section>
 </main>
 </div>
@@ -271,5 +323,26 @@ td:first-child{width:30%;font-weight:400}
 <script>(function(){var r=document.documentElement,b=[].slice.call(document.querySelectorAll('.osnav .vw button'));
 function sync(){var v=r.dataset.view==='classic'?'classic':'color';b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false');});var s=document.getElementById('viewSel');if(s)s.value=v;}
 b.forEach(function(x){x.addEventListener('click',function(){if(x.dataset.v==='classic')r.dataset.view='classic';else delete r.dataset.view;try{localStorage.setItem('orbit-score-view',x.dataset.v);}catch(e){}sync();});});sync();})();</script>
+<script>(function(){
+  // report-a-problem forms: post to FormSubmit, which emails the wiki's author
+  document.querySelectorAll('form.rform').forEach(function(f){
+    var ko=f.dataset.lang==='ko', st=f.querySelector('.rstatus'), bt=f.querySelector('button');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var msg=f.message.value.trim();
+      if(!msg){st.className='rstatus';st.textContent=ko?'내용을 입력하세요.':'Description is required.';f.message.focus();return;}
+      if(f._honey.value) return;
+      var data={_subject:'Orbit Score · '+f.topic.value,_template:'table',_captcha:'false',
+                topic:f.topic.value,setup:f.setup.value,message:msg,name:f.name.value,email:f.email.value,page:location.href,language:ko?'ko':'en'};
+      bt.disabled=true; st.className='rstatus'; st.textContent=ko?'전송 중…':'Sending…';
+      fetch('https://formsubmit.co/ajax/orbitscore@iverkim.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0;});})
+        .then(function(){f.reset();st.className='rstatus ok';st.textContent=ko?'전송됨':'Sent';})
+        .catch(function(){st.className='rstatus';st.innerHTML=(ko?'전송 실패. ':'Failed to send. ')+'<a href="mailto:orbitscore@iverkim.com?subject=Orbit%20Score">orbitscore@iverkim.com</a>';})
+        .finally(function(){bt.disabled=false;});
+    });
+  });
+  if(/^#ko-/.test(location.hash)){var kb=document.querySelector('.osnav [data-l=ko]');if(kb){kb.click();setTimeout(function(){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();},50);}}
+})();</script>
 </body>
 </html>
