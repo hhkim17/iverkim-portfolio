@@ -1116,25 +1116,34 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <p>The full list is in the <a href="/orbitscore/wiki/">wiki</a>. The download includes <code>example/Orbit Link example.tox</code> in <code>OrbitScore TD 0.9 beta</code>, already wired to receive and send.</p>
 
   <h2><span class="n">07</span>Several computers</h2>
-  <p>Live, the Orbit Score screen (<code>Orbit Score 0.9 beta.tox</code>) and your visuals can run on one, two or three computers on the same network.</p>
+  <p>Live, the Orbit Score screen (<code>Orbit Score 0.9 beta.tox</code>) and your visuals can run on one, two or three computers on the same network. First note each computer's IP address. On a Mac it is in System Settings → Network → your connection → Details. On Windows it is in Settings → Network &amp; internet → your connection → Properties, under IPv4 address.</p>
+  <table>
+    <thead><tr><th>Setup</th><th>What to set</th></tr></thead>
+    <tbody>
+      <tr><td>One computer</td><td>Nothing. Every host stays 127.0.0.1</td></tr>
+      <tr><td>Visuals apart</td><td>3 and 4. Live and Orbit Score share a computer; the visuals run on another</td></tr>
+      <tr><td>Live apart</td><td>1 and 2. Live runs on its own computer; Orbit Score and the visuals share another</td></tr>
+      <tr><td>Three computers</td><td>1 to 4. Live, Orbit Score and the visuals each run on their own computer</td></tr>
+    </tbody>
+  </table>
   <table>
     <thead><tr><th>Connection</th><th>Set it here</th></tr></thead>
     <tbody>
-      <tr><td>Live → Orbit Score</td><td>Live, <strong>Spatial Master</strong> → <strong>host</strong> (next to the port) = the Orbit Score computer's IP address, then Enter. Saved with the Live set; every Spatial Object and Spatial Renderer follows it. Port 9001</td></tr>
-      <tr><td>Orbit Score → Live</td><td>Orbit Score component, <strong>OSC</strong> page → <strong>Live computer (host)</strong> = the Live computer's IP address. Port 9002</td></tr>
-      <tr><td>Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>OSC out</strong>: host = the visuals computer, port 9010, ON. There, <code>OrbitLink_In 0.9 beta.tox</code> or any OSC software on port 9010</td></tr>
-      <tr><td>Visuals → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
+      <tr><td>1 · Live → Orbit Score</td><td>Live, <strong>Spatial Master</strong> → <strong>host</strong> (next to the port) = the Orbit Score computer's IP address, then Enter. Saved with the Live set; every Spatial Object and Spatial Renderer follows it. Port 9001</td></tr>
+      <tr><td>2 · Orbit Score → Live</td><td>Orbit Score component parameters, <strong>OSC</strong> page → <strong>Live computer (host)</strong> = the Live computer's IP address. Port 9002. Orbit Score then listens only to the Live on that computer</td></tr>
+      <tr><td>3 · Orbit Score → visuals</td><td><strong>LOG</strong> tab → <strong>CONNECTIONS</strong> → <strong>OSC out</strong>: host = the visuals computer's IP address, port 9010, ON. On the visuals computer, <code>OrbitLink_In 0.9 beta.tox</code> or any OSC software receives on port 9010</td></tr>
+      <tr><td>4 · Visuals → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>, Orbit Out page: <strong>Orbit Score Host</strong> = the Orbit Score computer's IP address, <strong>Orbit Score Set Port</strong> = 9011, Send Enable on. Other software can send <code>/orbit/set/n/pos</code> there</td></tr>
     </tbody>
   </table>
-  <p>On one computer every host stays 127.0.0.1. Use a wired network for shows, and allow TouchDesigner and Live when the macOS firewall asks.</p>
-
+  <p>To check, open the <strong>LOG</strong> tab. <strong>OSC out</strong> shows <em>sending N objects</em>, and <strong>OSC in</strong> shows <em>receiving</em> when the visuals send back. If Live's objects don't appear, look for <em>ignored: Live on …</em>: the address in step 2 doesn't match the Live computer.</p>
+  <p>Use a wired network for shows, and keep each computer's IP address the same from rehearsal to show. Allow TouchDesigner and Live when the firewall asks, on every computer. To go back to one computer, set every host to 127.0.0.1.</p>
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
     <li>OrbitLink_In 0.9 beta.tox → points_pop → instancing.</li>
     <li>Read objects_chop channels by name.</li>
     <li>OrbitLink_Out 0.9 beta.tox: o1_x o1_y o1_z into the left input, or a POP into the right.</li>
     <li>Other software: OSC, port 9010 out and 9011 in.</li>
-    <li>Several computers: Spatial Master host, the OSC page's Live computer, OSC out host.</li>
+    <li>Several computers: set only the steps your setup needs, then check the LOG tab</li>
   </ol>
   <div class="next"><a href="#15-morph"><span class="k">PREVIOUS · 15</span><span class="t">← Morph pad</span></a><span class="end"><span class="k">16 · LAST POST</span><span class="t">End of the series</span></span></div>
 </article>
@@ -1967,25 +1976,34 @@ figure.vid video::cue{font-family:"Roboto","Noto Sans KR",system-ui,sans-serif;f
   <p>전체 목록은 <a href="/orbitscore/wiki/">위키</a>에 있습니다. 받은 파일의 <code>OrbitScore TD 0.9 beta</code> 폴더에 이 연결이 미리 되어 있는 <code>example/Orbit Link example.tox</code>가 들어 있습니다.</p>
 
   <h2><span class="n">07</span>Several computers</h2>
-  <p>Live, Orbit Score 화면(<code>Orbit Score 0.9 beta.tox</code>), 비주얼은 같은 네트워크의 컴퓨터 한 대, 두 대 또는 세 대에서 나눠 실행할 수 있습니다.</p>
+  <p>Live, Orbit Score 화면(<code>Orbit Score 0.9 beta.tox</code>), 비주얼은 같은 네트워크의 컴퓨터 한 대, 두 대 또는 세 대에서 나눠 실행할 수 있습니다. 먼저 각 컴퓨터의 IP 주소를 적어 두세요. Mac은 시스템 설정 → 네트워크 → 연결 중인 네트워크 → 세부사항에서, Windows는 설정 → 네트워크 및 인터넷 → 연결 중인 네트워크 → 속성의 IPv4 주소에서 볼 수 있습니다.</p>
+  <table>
+    <thead><tr><th>구성</th><th>설정할 것</th></tr></thead>
+    <tbody>
+      <tr><td>한 대</td><td>없음. 모든 호스트는 127.0.0.1 그대로</td></tr>
+      <tr><td>비주얼만 따로</td><td>3, 4. Live와 Orbit Score는 한 컴퓨터, 비주얼은 다른 컴퓨터</td></tr>
+      <tr><td>Live만 따로</td><td>1, 2. Live는 한 컴퓨터, Orbit Score와 비주얼은 다른 컴퓨터</td></tr>
+      <tr><td>세 대</td><td>1~4. Live, Orbit Score, 비주얼이 각각 다른 컴퓨터</td></tr>
+    </tbody>
+  </table>
   <table>
     <thead><tr><th>연결</th><th>설정하는 곳</th></tr></thead>
     <tbody>
-      <tr><td>Live → Orbit Score</td><td>Live의 <strong>Spatial Master</strong> → 포트 옆 <strong>host</strong>에 Orbit Score 컴퓨터의 IP 주소를 입력하고 Enter. Live 세트에 저장되고, 모든 Spatial Object와 Spatial Renderer가 따라갑니다. 포트 9001</td></tr>
-      <tr><td>Orbit Score → Live</td><td>Orbit Score 컴포넌트의 <strong>OSC</strong> 페이지 → <strong>Live computer (host)</strong>에 Live 컴퓨터의 IP 주소. 포트 9002</td></tr>
-      <tr><td>Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>OSC out</strong>: 호스트는 비주얼 컴퓨터, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In 0.9 beta.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
-      <tr><td>비주얼 → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
+      <tr><td>1 · Live → Orbit Score</td><td>Live의 <strong>Spatial Master</strong> → 포트 옆 <strong>host</strong>에 Orbit Score 컴퓨터의 IP 주소를 입력하고 Enter. Live 세트에 저장되고, 모든 Spatial Object와 Spatial Renderer가 따라갑니다. 포트 9001</td></tr>
+      <tr><td>2 · Orbit Score → Live</td><td>Orbit Score 컴포넌트 파라미터의 <strong>OSC</strong> 페이지 → <strong>Live computer (host)</strong>에 Live 컴퓨터의 IP 주소. 포트 9002. 이제 Orbit Score는 그 컴퓨터의 Live에서 오는 값만 받습니다</td></tr>
+      <tr><td>3 · Orbit Score → 비주얼</td><td><strong>LOG</strong> 탭 → <strong>CONNECTIONS</strong> → <strong>OSC out</strong>: 호스트는 비주얼 컴퓨터의 IP 주소, 포트 9010, ON. 비주얼 컴퓨터에서는 <code>OrbitLink_In 0.9 beta.tox</code>나 다른 OSC 프로그램이 9010번을 받습니다</td></tr>
+      <tr><td>4 · 비주얼 → Orbit Score</td><td><code>OrbitLink_Out 0.9 beta.tox</code>의 Orbit Out 페이지: <strong>Orbit Score Host</strong>는 Orbit Score 컴퓨터의 IP 주소, <strong>Orbit Score Set Port</strong>는 9011, Send Enable 켜기. 다른 프로그램은 같은 곳으로 <code>/orbit/set/n/pos</code>를 보냅니다</td></tr>
     </tbody>
   </table>
-  <p>컴퓨터 한 대에서는 모든 호스트를 127.0.0.1로 둡니다. 공연에서는 유선 네트워크를 쓰고, macOS 방화벽이 물으면 TouchDesigner와 Live를 허용하세요.</p>
-
+  <p>연결됐는지는 <strong>LOG</strong> 탭에서 확인합니다. <strong>OSC out</strong>에 <em>sending N objects</em>가, 비주얼에서 값을 보내면 <strong>OSC in</strong>에 <em>receiving</em>이 보입니다. Live의 오브젝트가 안 들어오면 <em>ignored: Live on …</em>이 떠 있는지 보세요. 2번에 넣은 주소가 Live 컴퓨터와 다르다는 뜻입니다.</p>
+  <p>공연에서는 유선 네트워크를 쓰고, 리허설부터 공연까지 각 컴퓨터의 IP 주소가 바뀌지 않게 하세요. 방화벽이 물으면 모든 컴퓨터에서 TouchDesigner와 Live를 허용하세요. 한 대로 돌아가려면 모든 호스트를 127.0.0.1로 되돌리면 됩니다.</p>
   <h2><span class="n">—</span>Recap</h2>
   <ol class="recap">
     <li>OrbitLink_In 0.9 beta.tox → points_pop → 인스턴싱</li>
     <li>objects_chop 채널은 이름으로 읽기</li>
     <li>OrbitLink_Out 0.9 beta.tox: 왼쪽에 o1_x o1_y o1_z, 오른쪽에 POP</li>
     <li>다른 프로그램은 OSC, 보내기 9010 · 받기 9011</li>
-    <li>여러 컴퓨터: Spatial Master host, OSC 페이지의 Live computer, OSC out 호스트.</li>
+    <li>여러 컴퓨터: 구성에 맞는 단계만 설정하고 LOG 탭에서 확인</li>
   </ol>
   <div class="next"><a href="#15-morph"><span class="k">PREVIOUS · 15</span><span class="t">← Morph pad</span></a><span class="end"><span class="k">16 · LAST POST</span><span class="t">End of the series</span></span></div>
 </article>
