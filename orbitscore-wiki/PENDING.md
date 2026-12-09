@@ -118,6 +118,6 @@ Not released yet; for the 1.0 pages once it ships. EN + KO.
 **Removed in 1.0**
 - The FIXED / RANDOM / SPIN / LFO menus of the shape's rotation and their MOD RANGE / MOD RATE: they are modulators now (old sets convert by themselves).
 - Scenes on the timeline are locators only (a name and a place: click to go there). AUTO SCENE and SAVE on the timeline are gone; the blocks decide what plays. (The SCENES tab and the morph pad: decision pending.)
-- Names: the shape's rotation is TURN X / Y / Z, the motion's figure turned is ORBIT X / Y / Z.
+- Names: RX / RY / RZ under MOTION turn the motion's figure; under SHAPE they turn the line or box itself (the group's RX / RY / RZ are gone with the group motion).
 
 KO (요약): 1.0에서는 트랙마다 타임라인에 블록을 두고 블록 하나씩 편집한다(빈 곳 더블클릭 = 새 블록, 끌기 = 옮기기, 끝 끌기 = 길이). 오브젝트 목록은 타임라인 줄 머리로 옮겼고, 그룹은 폴더(묶음)만 한다. 설정 오른쪽 클릭 = 모듈레이터(반복) 또는 곡선(블록 길이에 걸쳐 그린 값). 시간에 따른 변화는 Live 오토메이션 대신 곡선으로. 회전의 SPIN/LFO 메뉴는 모듈레이터로 바뀌었고, 타임라인의 씬은 로케이터(이름+위치)만 남았다. 블록은 Live 세트에 저장되므로 Live에서 저장할 것.
