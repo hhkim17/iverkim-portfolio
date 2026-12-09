@@ -97,3 +97,27 @@ Add new items under **Pending** with a date. The wiki conversation moves them to
   - Deleting a scene while Live plays: "Stop Live first to delete a scene" (its locator can only be removed while stopped).
   - Spatial Object warns when its HRTF files are missing: device line "HRTF not found: keep the support folder next to the devices", LOG > WARNINGS.
   - **Screenshots needed:** Object Editor MOTION (the Around row) and SOUND (RESET), the editor list column (UNDO / REDO), SCENES tab of the beta (EXPORT / IMPORT greyed).
+
+## 2026-12-09 · 1.0 changes for the manual (in progress, dev version)
+Not released yet; for the 1.0 pages once it ships. EN + KO.
+
+**Blocks (each track's own timeline)**
+- A track's row on the timeline holds blocks. A block = one way of moving: motion, shape, sound settings, path, modulators, curves. Clicking a block shows it in the editor; editing changes that block only.
+- Double-click an empty place on a row: a new block (from that bar to the next block, or 4 bars). Drag a block's middle to move it, its edges to make it longer or shorter; it stops at its neighbours. Double-click a block (or right click > Rename...) to name it.
+- Blocks live in the Live set (inside each Spatial Object). Save the Live set to keep them.
+
+**Lane headers and groups**
+- The object list moved into the timeline: each row starts with the track's colour and name (click = select, shift / cmd = add).
+- Groups are folders only: + GROUP makes an empty group, right click on a track's name > Into / Out of a group, right click on a group > Rename / Delete. A group no longer moves its members (no group motion, transform or modulators).
+
+**Modulator or curve (right click on a setting)**
+- Modulator: a repeating wave on the setting (sine, triangle, ramps, square, random).
+- Curve: the setting drawn over the length of the block (click = point, drag, double-click = delete; smooth or straight). It stretches with the block. A modulator on the same setting moves around the curve.
+- To change a setting over time, draw a curve rather than automating the device in Live: when a block starts, the device sets its dials again, which fights Live's automation.
+
+**Removed in 1.0**
+- The FIXED / RANDOM / SPIN / LFO menus of the shape's rotation and their MOD RANGE / MOD RATE: they are modulators now (old sets convert by themselves).
+- Scenes on the timeline are locators only (a name and a place: click to go there). AUTO SCENE and SAVE on the timeline are gone; the blocks decide what plays. (The SCENES tab and the morph pad: decision pending.)
+- Names: the shape's rotation is TURN X / Y / Z, the motion's figure turned is ORBIT X / Y / Z.
+
+KO (요약): 1.0에서는 트랙마다 타임라인에 블록을 두고 블록 하나씩 편집한다(빈 곳 더블클릭 = 새 블록, 끌기 = 옮기기, 끝 끌기 = 길이). 오브젝트 목록은 타임라인 줄 머리로 옮겼고, 그룹은 폴더(묶음)만 한다. 설정 오른쪽 클릭 = 모듈레이터(반복) 또는 곡선(블록 길이에 걸쳐 그린 값). 시간에 따른 변화는 Live 오토메이션 대신 곡선으로. 회전의 SPIN/LFO 메뉴는 모듈레이터로 바뀌었고, 타임라인의 씬은 로케이터(이름+위치)만 남았다. 블록은 Live 세트에 저장되므로 Live에서 저장할 것.
